@@ -10,3 +10,4 @@ stores/*/staff-login.txt
 passwords/
 .env
 .env.*
+!.env.example
