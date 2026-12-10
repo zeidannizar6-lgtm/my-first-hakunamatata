@@ -1,0 +1,12 @@
+.superpowers/
+node_modules/
+data/
+uploads/
+*.db
+demo-login.txt
+operator-login.txt
+stores/*/owner-login.txt
+stores/*/staff-login.txt
+passwords/
+.env
+.env.*

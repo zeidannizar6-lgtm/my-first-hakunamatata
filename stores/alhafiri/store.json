@@ -1,0 +1,508 @@
+{
+  "slug": "alhafiri",
+  "autoUpdate": true,
+  "name": "Al Hafiri",
+  "defaultLocale": "ar",
+  "domains": [],
+  "ownerEmail": "owner@alhafiri.local",
+  "logo": "logo.png",
+  "theme": {
+    "primary": "#151515",
+    "accent": "#7a2230",
+    "bg": "#f4f3f1",
+    "text": "#151515",
+    "fontHeading": "cardo",
+    "fontBody": "dmsans",
+    "radius": "round",
+    "heroStyle": "full",
+    "fontArHeading": "amiri",
+    "fontArBody": "plexar",
+    "headerStyle": "stack",
+    "logoPlace": "center",
+    "footerStyle": "dark",
+    "cardStyle": "plain",
+    "imageHover": "swap",
+    "buttonStyle": "solid",
+    "spacing": "airy",
+    "cardShape": "portrait",
+    "motion": "full",
+    "darkMode": "switch",
+    "iconStyle": "thin",
+    "socialStyle": "brand",
+    "fx3d": [
+      "tilt",
+      "ring",
+      "depth",
+      "float"
+    ],
+    "sectionsV": 2,
+    "homeSections": [
+      "features",
+      "intro",
+      "categories",
+      "collections",
+      "rail",
+      "coming",
+      "best",
+      "lookbook",
+      "sale",
+      "b_perks",
+      "service",
+      "reviews",
+      "insta"
+    ],
+    "homeBlocks": [
+      {
+        "id": "perks",
+        "kind": "features",
+        "textAr": "بطاقات هدايا | بتصميم الحفيري، تُستخدم أونلاين أو في المحل\nنقاط مع كل طلب | كل ₪100 = نقطة، و5 نقاط تخصم ₪50\nخياطة على مقاسك | تقصير وتضييق في المحل\nواتساب | ردّ سريع على كل سؤال",
+        "textEn": "Gift cards | Designed by Al Hafiri, use online or in store\nCredits on every order | Every ₪100 = 1 credit; 5 credits take ₪50 off\nTailored to you | Hemming and taking in, in store\nWhatsApp | Quick answers to every question",
+        "col": ""
+      }
+    ],
+    "sectionStyles": {
+      "best": {
+        "bg": "color",
+        "color": "#ebe6df",
+        "pad": "l",
+        "align": "start"
+      },
+      "b_perks": {
+        "bg": "color",
+        "color": "#151515",
+        "pad": "m",
+        "align": "center"
+      },
+      "reviews": {
+        "bg": "color",
+        "color": "#ebe6df",
+        "pad": "l",
+        "align": "center"
+      }
+    }
+  },
+  "settings": {
+    "whatsapp": "+972 59-506-7993",
+    "phone": "+972 59-506-7993",
+    "instagram": "al.hafiri",
+    "addressAr": "بيت جالا – المنشية، وسط البلد – بجانب مطعم RFC",
+    "addressEn": "Beit Jala, Al-Manshiyya, city centre, next to RFC restaurant",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Al-Hafiri+Men%27s+Wear+Beit+Jala",
+    "hoursAr": "السبت – الخميس: 9:30 صباحاً – 10:00 مساءً\nالجمعة: 2:00 – 10:00 مساءً",
+    "hoursEn": "Sat – Thu: 9:30am – 10pm\nFriday: 2pm – 10pm",
+    "mapQuery": "Al-Hafiri Men's Wear, Beit Jala",
+    "giftCardsOn": true,
+    "giftAmounts": [
+      10000,
+      20000,
+      30000,
+      50000
+    ],
+    "giftCustomMin": 5000,
+    "giftCustomMax": 200000,
+    "giftMonths": 12,
+    "creditsOn": true,
+    "creditEvery": 10000,
+    "creditRedeemN": 5,
+    "creditRedeemValue": 5000,
+    "giftShelf": [
+      {
+        "id": "eid",
+        "nameAr": "بطاقة هدية العيد",
+        "nameEn": "Eid gift card",
+        "design": "festive",
+        "amount": 20000,
+        "on": true
+      },
+      {
+        "id": "gold",
+        "nameAr": "البطاقة الذهبية",
+        "nameEn": "The golden card",
+        "design": "foil",
+        "amount": 50000,
+        "on": true
+      },
+      {
+        "id": "any",
+        "nameAr": "بطاقة هدية بالمبلغ الذي تختاره",
+        "nameEn": "Gift card, any amount",
+        "design": "brand",
+        "amount": 0,
+        "on": true
+      }
+    ],
+    "facebook": "Al.Hafiri",
+    "season": "christmas-5",
+    "seasonUntil": "2027-01-08",
+    "seasonTextAr": "كريسماس الحفيري… تنوع أكبر، خيارات أكثر!",
+    "seasonTextEn": "Christmas at Al Hafiri: more variety, more choice!"
+  },
+  "zones": [
+    {
+      "cityAr": "بيت جالا، بيت لحم، بيت ساحور",
+      "cityEn": "Beit Jala, Bethlehem, Beit Sahour",
+      "fee": 1000
+    },
+    {
+      "cityAr": "الخليل",
+      "cityEn": "Hebron",
+      "fee": 2000
+    },
+    {
+      "cityAr": "رام الله والبيرة",
+      "cityEn": "Ramallah & Al-Bireh",
+      "fee": 2000
+    },
+    {
+      "cityAr": "القدس",
+      "cityEn": "Jerusalem",
+      "fee": 3000
+    },
+    {
+      "cityAr": "نابلس، جنين، طولكرم",
+      "cityEn": "Nablus, Jenin, Tulkarm",
+      "fee": 3000
+    },
+    {
+      "cityAr": "الداخل (أراضي 48)",
+      "cityEn": "Inside 1948 areas",
+      "fee": 7000
+    }
+  ],
+  "pages": {
+    "hero_image": "hero-hd.jpg",
+    "hero_title": {
+      "ar": "أناقة الشتاء\nبتوقيع الحفيري",
+      "en": "Winter, sharpened\nthe Al Hafiri way"
+    },
+    "hero_subtitle": {
+      "ar": "سبورت وكلاسيك للرجال، من محلنا في بيت جالا إلى باب بيتك.",
+      "en": "Sport and classic menswear, from our Beit Jala shop to your door."
+    },
+    "home_intro": {
+      "ar": "محل عائلي في قلب بيت جالا: نختار كل قطعة بإيدنا، ونقصّرها ونضبطها على مقاسك قبل ما تطلع من المحل.",
+      "en": "A family shop in the heart of Beit Jala: we pick every piece by hand, and hem and fit it to you before you walk out the door."
+    },
+    "about_body": {
+      "ar": "الحفيري للألبسة الرجالية والخياطة.\n\nنختار تشكيلاتنا بين السبورت والكاجوال والكلاسيك، من الجاكيتات والبلايز إلى البناطيل والأحزمة والأحذية، ونوفر خدمة الخياطة والتعديل في المحل.\n\nزورونا في بيت جالا، المنشية وسط البلد بجانب مطعم RFC، أو اطلبوا أونلاين ونوصل لجميع المناطق.\n\nأكثر من 13 ألف متابع على فيسبوك، و100% من الذين قيّمونا ينصحون بالحفيري.",
+      "en": "Al Hafiri Men's Wear and Tailoring.\n\nWe pick our collections across sport, casual and classic: jackets and knitwear, trousers, belts and shoes, with tailoring and alterations in the shop.\n\nVisit us in Beit Jala's Al-Manshiyya, in the city centre, next to RFC restaurant, or order online and we deliver everywhere.\n\nMore than 13,000 people follow us on Facebook, and 100% of those who reviewed us recommend Al Hafiri."
+    },
+    "about_image": "puffer-1.jpg",
+    "announcement": {
+      "ar": "توصيل لجميع المناطق · الدفع عند الاستلام · بطاقات هدايا الحفيري · خياطة وتعديل في المحل",
+      "en": "Delivery to all cities · Cash on delivery · Al Hafiri gift cards · Tailoring and alterations in store"
+    },
+    "lookbook_title": {
+      "ar": "سبورت وكلاسيك\nبنفس الأناقة",
+      "en": "Sport and classic,\nequally sharp"
+    },
+    "lookbook_body": {
+      "ar": "قطع مختارة بتنسّقها للشغل وللمشاوير: تريكو مضفّر، جاكيتات جلد، وبناطيل بقصّات مرتبة.",
+      "en": "Pieces chosen to wear to work and out: cable knits, leather jackets and neatly cut trousers."
+    },
+    "lookbook_image": "lookbook-hd.jpg",
+    "service_title": {
+      "ar": "خياطة وتعديل في المحل",
+      "en": "Tailoring and alterations in store"
+    },
+    "service_body": {
+      "ar": "تقصير البناطيل، تضييق الجاكيتات والقمصان، وتفصيل حسب المقاس.\nزورنا أو احجز موعدك على واتساب.",
+      "en": "Trouser hemming, taking in jackets and shirts, and made-to-measure.\nVisit us or book on WhatsApp."
+    },
+    "service_image": "collar-1.jpg"
+  },
+  "categories": [
+    {
+      "slug": "jackets",
+      "ar": "جاكيتات",
+      "en": "Jackets"
+    },
+    {
+      "slug": "knitwear",
+      "ar": "كنزات وتريكو",
+      "en": "Knitwear"
+    },
+    {
+      "slug": "sweatshirts",
+      "ar": "سويت شيرت",
+      "en": "Sweatshirts"
+    }
+  ],
+  "products": [
+    {
+      "category": "jackets",
+      "ar": "جاكيت جلد بقصّة مرتبة",
+      "en": "Tailored leather jacket",
+      "descAr": "جاكيت جلد بقصّة مرتبة وياقة كلاسيكية وسحاب أمامي. ينسّق مع بلوزة نص جولف للشتوية.",
+      "descEn": "Leather jacket with a neat cut, classic collar and front zip. Pairs well with a high-neck knit.",
+      "price": 22000,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "أسود",
+        "بني غامق",
+        "بني فاتح"
+      ],
+      "photos": [
+        {
+          "file": "leather-1.jpg",
+          "color": "بني فاتح"
+        },
+        {
+          "file": "leather-2.jpg",
+          "color": "بني غامق"
+        },
+        {
+          "file": "leather-3.jpg",
+          "color": "بني فاتح"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت نفخ مبطّن حرارياً",
+      "en": "Thermal-lined puffer jacket",
+      "descAr": "دفء بأيام البرد بتصميم عملي، ياقة عالية وسحاب مخفي وجيوب جانبية.",
+      "descEn": "Warm on cold days with a practical design: high collar, hidden zip and side pockets.",
+      "price": 18000,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "أبيض",
+        "أخضر",
+        "رمادي"
+      ],
+      "photos": [
+        {
+          "file": "puffer-1.jpg",
+          "color": "أبيض"
+        },
+        {
+          "file": "puffer-2.jpg",
+          "color": "أخضر"
+        },
+        {
+          "file": "puffer-3.jpg",
+          "color": "رمادي"
+        }
+      ]
+    },
+    {
+      "category": "knitwear",
+      "ar": "كنزة تريكو مضفّرة بسحاب نصّي",
+      "en": "Cable-knit half-zip sweater",
+      "descAr": "تريكو مضفّر سميك بياقة عالية وسحاب نصّي. بتلبسها فوق قميص لإطلالة مرتبة.",
+      "descEn": "Thick cable knit with a high collar and half zip. Wear it over a shirt for a neat look.",
+      "price": 14000,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "بني",
+        "خمري",
+        "أصفر"
+      ],
+      "photos": [
+        {
+          "file": "cable-1.jpg",
+          "color": "بني"
+        },
+        {
+          "file": "cable-2.jpg",
+          "color": "خمري"
+        },
+        {
+          "file": "cable-3.jpg",
+          "color": "أصفر"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت صوف بجيوب أمامية",
+      "en": "Wool jacket with flap pockets",
+      "descAr": "قصّة مرتبة وخامة صوف دافئة، سحاب أمامي وجيبين بغطاء. من آخر القطع بسعر العرض.",
+      "descEn": "Neat cut in warm wool, front zip and two flap pockets. One of the last pieces at the offer price.",
+      "price": 10000,
+      "oldPrice": 16000,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "أخضر زيتي",
+        "بيج"
+      ],
+      "photos": [
+        {
+          "file": "woolzip-green.jpg",
+          "color": "أخضر زيتي"
+        },
+        {
+          "file": "woolzip-beige.jpg",
+          "color": "بيج"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت صوف بياقة رياضية",
+      "en": "Wool jacket with baseball collar",
+      "descAr": "جاكيت صوف بياقة رياضية قصيرة وسحاب مخفي. من آخر القطع بسعر العرض.",
+      "descEn": "Wool jacket with a short baseball collar and hidden zip. One of the last pieces at the offer price.",
+      "price": 10000,
+      "oldPrice": 16000,
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "أخضر زيتي"
+      ],
+      "photos": [
+        {
+          "file": "bomber-green.jpg",
+          "color": "أخضر زيتي"
+        }
+      ]
+    },
+    {
+      "category": "sweatshirts",
+      "ar": "سويت شيرت قطن بياقة دائرية",
+      "en": "Crew-neck cotton sweatshirt",
+      "descAr": "قطعة أساسية بتصميم مميز، بتنسّقها بأكثر من طريقة. متوفرة بـ8 ألوان.",
+      "descEn": "An essential with a distinct look that works in many outfits. Available in 8 colors.",
+      "price": 9000,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "مرجاني",
+        "أخضر"
+      ],
+      "photos": [
+        {
+          "file": "sweat-1.jpg",
+          "color": "مرجاني"
+        },
+        {
+          "file": "sweat-2.jpg",
+          "color": "أخضر"
+        }
+      ]
+    },
+    {
+      "category": "knitwear",
+      "ar": "بلوزة تريكو بياقة بلون مختلف",
+      "en": "Contrast-collar knit sweater",
+      "descAr": "بتجمع بين اللمسة الكلاسيكية والتفاصيل العصرية: ياقة بلون مختلف ونقشة مميزة. متوفرة بـ5 ألوان.",
+      "descEn": "Classic meets modern: a contrast collar and textured pattern. Available in 5 colors.",
+      "price": 12000,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "كحلي",
+        "خمري"
+      ],
+      "photos": [
+        {
+          "file": "collar-1.jpg",
+          "color": "كحلي"
+        },
+        {
+          "file": "collar-2.jpg",
+          "color": "خمري"
+        }
+      ]
+    },
+    {
+      "category": "knitwear",
+      "ar": "بلوزة بولو تريكو مضفّرة",
+      "en": "Cable-knit polo sweater",
+      "descAr": "نقشة كلاسيكية وقصّة أنيقة، مناسبة للبس اليومي والمشاوير. متوفرة بـ6 ألوان.",
+      "descEn": "Classic pattern and an elegant cut for everyday wear and outings. Available in 6 colors.",
+      "price": 12000,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "سكري",
+        "خمري"
+      ],
+      "photos": [
+        {
+          "file": "polo-1.jpg",
+          "color": "سكري"
+        },
+        {
+          "file": "polo-2.jpg",
+          "color": "خمري"
+        }
+      ]
+    }
+  ],
+  "designVersion": 3,
+  "collections": [
+    {
+      "slug": "winter-essentials",
+      "ar": "أساسيات الشتاء",
+      "en": "Winter essentials",
+      "descAr": "جاكيتات جلد وصوف ونفخ: الطبقة الأخيرة اللي بتكمّل اللبسة.",
+      "descEn": "Leather, wool and puffer jackets: the last layer that finishes the look.",
+      "cover": "leather-2.jpg",
+      "products": [
+        "Tailored leather jacket",
+        "Thermal-lined puffer jacket",
+        "Wool jacket with flap pockets",
+        "Wool jacket with baseball collar"
+      ],
+      "onHome": true
+    },
+    {
+      "slug": "knit-edit",
+      "ar": "تشكيلة التريكو",
+      "en": "The knit edit",
+      "descAr": "تريكو مضفّر وياقات بولو وسويت شيرت قطن، للشغل وللمشاوير.",
+      "descEn": "Cable knits, polo collars and cotton sweatshirts, for work and weekends.",
+      "cover": "cable-2.jpg",
+      "products": [
+        "Cable-knit half-zip sweater",
+        "Contrast-collar knit sweater",
+        "Cable-knit polo sweater",
+        "Crew-neck cotton sweatshirt"
+      ],
+      "onHome": true
+    },
+    {
+      "slug": "spring-2027",
+      "ar": "تشكيلة ربيع 2027",
+      "en": "Spring 2027",
+      "descAr": "قطع أخف وألوان أفتح. سجّل رقمك ونخبرك أول ما تنزل.",
+      "descEn": "Lighter pieces, lighter colours. Leave your number and we'll tell you the day it lands.",
+      "cover": "lookbook-hd.jpg",
+      "products": [],
+      "launchInDays": 45,
+      "onHome": true
+    }
+  ]
+}

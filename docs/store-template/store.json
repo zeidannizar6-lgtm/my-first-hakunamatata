@@ -1,0 +1,215 @@
+{
+  "slug": "layla",
+  "autoUpdate": true,
+  "name": "[Shop name, e.g. Layla Boutique]",
+  "defaultLocale": "ar",
+  "domains": [
+    "layla.localhost"
+  ],
+  "ownerEmail": "owner@layla.local",
+  "logo": "logo.png",
+  "designVersion": 1,
+  "theme": {
+    "primary": "#151515",
+    "accent": "#7a2230",
+    "bg": "#f4f3f1",
+    "text": "#151515",
+    "fontHeading": "cardo",
+    "fontBody": "dmsans",
+    "radius": "round",
+    "heroStyle": "full",
+    "fontArHeading": "amiri",
+    "fontArBody": "plexar",
+    "headerStyle": "stack",
+    "logoPlace": "center",
+    "footerStyle": "dark",
+    "cardStyle": "plain",
+    "imageHover": "swap",
+    "buttonStyle": "solid",
+    "spacing": "airy",
+    "cardShape": "portrait",
+    "motion": "full",
+    "darkMode": "switch",
+    "iconStyle": "thin",
+    "socialStyle": "brand",
+    "fx3d": [
+      "tilt",
+      "ring",
+      "depth",
+      "float"
+    ],
+    "sectionsV": 2,
+    "homeSections": [
+      "features",
+      "intro",
+      "categories",
+      "collections",
+      "rail",
+      "coming",
+      "best",
+      "lookbook",
+      "sale",
+      "service",
+      "reviews",
+      "insta"
+    ],
+    "homeBlocks": [],
+    "sectionStyles": {
+      "best": {
+        "bg": "color",
+        "color": "#ebe6df",
+        "pad": "l",
+        "align": "start"
+      },
+      "reviews": {
+        "bg": "color",
+        "color": "#ebe6df",
+        "pad": "l",
+        "align": "center"
+      }
+    }
+  },
+  "settings": {
+    "addressAr": "[المدينة – الشارع – علامة قريبة]",
+    "addressEn": "[City – street – nearby landmark]",
+    "hoursAr": "[السبت – الخميس: ...]",
+    "hoursEn": "[Sat – Thu: ...]",
+    "mapQuery": "[Shop name, City]",
+    "giftCardsOn": true,
+    "giftAmounts": [
+      10000,
+      20000,
+      30000,
+      50000
+    ],
+    "giftCustomMin": 5000,
+    "giftCustomMax": 200000,
+    "giftMonths": 12,
+    "creditsOn": true,
+    "creditEvery": 10000,
+    "creditRedeemN": 5,
+    "creditRedeemValue": 5000,
+    "whatsapp": "+970 5X-XXX-XXXX",
+    "phone": "+970 5X-XXX-XXXX",
+    "instagram": "[instagram handle]"
+  },
+  "zones": [
+    {
+      "cityAr": "بيت جالا، بيت لحم، بيت ساحور",
+      "cityEn": "Beit Jala, Bethlehem, Beit Sahour",
+      "fee": 1000
+    },
+    {
+      "cityAr": "الخليل",
+      "cityEn": "Hebron",
+      "fee": 2000
+    },
+    {
+      "cityAr": "رام الله والبيرة",
+      "cityEn": "Ramallah & Al-Bireh",
+      "fee": 2000
+    },
+    {
+      "cityAr": "القدس",
+      "cityEn": "Jerusalem",
+      "fee": 3000
+    },
+    {
+      "cityAr": "نابلس، جنين، طولكرم",
+      "cityEn": "Nablus, Jenin, Tulkarm",
+      "fee": 3000
+    },
+    {
+      "cityAr": "الداخل (أراضي 48)",
+      "cityEn": "Inside 1948 areas",
+      "fee": 7000
+    }
+  ],
+  "pages": {
+    "hero_title": {
+      "ar": "[عنوان البانر]",
+      "en": "[Banner headline]"
+    },
+    "hero_subtitle": {
+      "ar": "[سطر واحد عن المحل]",
+      "en": "[One line about the shop]"
+    },
+    "home_intro": {
+      "ar": "[جملتان: من أنتم وما الذي يميزكم]",
+      "en": "[Two sentences: who you are and what makes you different]"
+    },
+    "about_body": {
+      "ar": "[قصة المحل من المالك، 3–5 جمل]",
+      "en": "[The owner's story, 3–5 sentences]"
+    },
+    "announcement": {
+      "ar": "توصيل لجميع المناطق · الدفع عند الاستلام",
+      "en": "Delivery to all cities · Cash on delivery"
+    }
+  },
+  "categories": [
+    {
+      "slug": "dresses",
+      "ar": "فساتين",
+      "en": "Dresses"
+    },
+    {
+      "slug": "abayas",
+      "ar": "عبايات",
+      "en": "Abayas"
+    }
+  ],
+  "products": [
+    {
+      "category": "dresses",
+      "ar": "[اسم القطعة]",
+      "en": "[Piece name]",
+      "descAr": "[وصف قصير: القماش، القصّة، مع ماذا تُلبس]",
+      "descEn": "[Short description: fabric, cut, what to wear it with]",
+      "price": 15000,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "dress-1.jpg",
+          "color": "أسود"
+        },
+        {
+          "file": "dress-2.jpg",
+          "color": "أسود"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "new-season",
+      "ar": "[اسم التشكيلة]",
+      "en": "[Collection name]",
+      "descAr": "[سطر]",
+      "descEn": "[One line]",
+      "cover": "dress-1.jpg",
+      "products": [
+        "[Piece name]"
+      ],
+      "onHome": true
+    },
+    {
+      "slug": "coming-soon",
+      "ar": "[تشكيلة قادمة]",
+      "en": "[Coming collection]",
+      "descAr": "[سطر]",
+      "descEn": "[One line]",
+      "cover": "dress-2.jpg",
+      "products": [],
+      "launchInDays": 30,
+      "onHome": true
+    }
+  ]
+}

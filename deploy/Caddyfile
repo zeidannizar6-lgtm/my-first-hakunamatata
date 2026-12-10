@@ -1,0 +1,30 @@
+# Caddy serves every store's domain with automatic HTTPS.
+# Certificates are only issued for domains the app knows (see /_domain-check).
+{
+	email {$ACME_EMAIL}
+	on_demand_tls {
+		ask http://127.0.0.1:3000/_domain-check
+	}
+}
+
+# Operator panel (your private admin for all stores)
+{$OPERATOR_HOST} {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+}
+
+# Every store domain
+https:// {
+	tls {
+		on_demand
+	}
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-Proto https
+	}
+}
+
+# Redirect plain http to https
+http:// {
+	redir https://{host}{uri} permanent
+}

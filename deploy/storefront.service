@@ -1,0 +1,19 @@
+[Unit]
+Description=Clothing storefront platform
+After=network.target
+
+[Service]
+Type=simple
+User=storefront
+WorkingDirectory=/opt/storefront
+EnvironmentFile=/opt/storefront/.env
+ExecStart=/home/storefront/.bun/bin/bun src/server.ts
+Restart=always
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/storefront/data /opt/storefront/uploads
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,85 @@
+@echo off
+chcp 65001 >nul
+title Storefront - running on your computer
+cd /d "%~dp0"
+
+REM Stop an older copy of the site that may still be running, so the new version starts
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { $p = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue; if ($p -and $p.ProcessName -like 'bun*') { Stop-Process -Id $p.Id -Force } }" >nul 2>nul
+timeout /t 1 /nobreak >nul
+
+echo.
+echo  ===============================================
+echo   Storefront - starting on your computer
+echo  ===============================================
+echo.
+
+REM 1. Install Bun (the program that runs the website) if it's missing
+where bun >nul 2>nul
+if errorlevel 1 (
+  if exist "%USERPROFILE%\.bun\bin\bun.exe" (
+    set "PATH=%USERPROFILE%\.bun\bin;%PATH%"
+  ) else (
+    echo  Installing Bun - this happens only the first time...
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "irm bun.sh/install.ps1 | iex"
+    set "PATH=%USERPROFILE%\.bun\bin;%PATH%"
+  )
+)
+
+where bun >nul 2>nul
+if errorlevel 1 (
+  echo.
+  echo  Bun could not be installed. Check your internet connection and run this file again.
+  pause
+  exit /b 1
+)
+
+REM 2. Download the image library the first time
+if not exist "node_modules\sharp" (
+  echo  Preparing the project - first time only...
+  call bun install
+)
+
+REM 3. Create the demo store the first time
+if not exist "data\store.db" (
+  echo  Creating the demo store with sample products - about one minute...
+  call bun src/seed/demo.ts > demo-login.txt
+)
+
+REM 4. Load any new store folders (stores\<name>\store.json)
+call bun src/seed/import-store.ts --all stores
+REM Demo orders + a staff login so the control panel has something to show (only fills empty stores)
+call bun src/seed/demo-activity.ts alhafiri
+
+REM 5. Create your operator login the first time
+if not exist "operator-login.txt" (
+  call bun src/seed/operator.ts admin@local.test "operator-pass-123" >nul
+  > operator-login.txt echo Operator panel:  http://admin.localhost:3000
+  >> operator-login.txt echo Email:           admin@local.test
+  >> operator-login.txt echo Password:        operator-pass-123
+)
+
+echo.
+echo  -----------------------------------------------
+echo   The website is running. Keep this window open.
+echo.
+echo   LOG IN (everyone): http://localhost:3000
+echo     operator  -^> your panel with all the shops
+echo     owner     -^> that shop's full panel
+echo     staff     -^> that shop's simple panel
+echo.
+echo   Demo shop:       http://demo.localhost:3000
+echo   Al Hafiri:       http://alhafiri.localhost:3000
+echo.
+echo   Logins are saved in demo-login.txt, operator-login.txt
+echo   stores\alhafiri\owner-login.txt and stores\alhafiri\staff-login.txt
+echo.
+echo   To stop the website, close this window.
+echo  -----------------------------------------------
+echo.
+type demo-login.txt
+echo.
+
+start "" "http://localhost:3000"
+set NODE_ENV=development
+bun src/server.ts
+pause
