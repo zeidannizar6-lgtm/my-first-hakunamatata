@@ -1,4 +1,5 @@
 import { PLANS, initialPaidUntil, type Plan } from "../../stores/billing";
+import { clientIp } from "../../auth/client-ip";
 import { recordPassword, writeStoreInfo, writeStoreBackup } from "../../stores/folder";
 import { assetVersion } from "../../render/assets";
 import type { Database } from "bun:sqlite";
@@ -152,7 +153,7 @@ export function operatorRouter(): Router {
   r.post("/login", wrap(async (ctx) => {
     const fd = await form(ctx.req);
     const email = f(fd, "email", 200).toLowerCase(), password = f(fd, "password", 200);
-    const key = `op|${ctx.req.headers.get("x-forwarded-for") ?? "local"}|${email}`;
+    const key = `op|${clientIp(ctx.req)}|${email}`;
     if (!loginAllowed(key)) return loginForm("Too many attempts. Try again in 15 minutes.", 429);
     // one page for everyone: the operator stays here, owners and staff are handed over to their own shop's panel
     const u = ctx.db.query("SELECT id, password_hash, role, store_id FROM users WHERE email = ?").get(email) as { id: number; password_hash: string; role: string; store_id: number | null } | null;

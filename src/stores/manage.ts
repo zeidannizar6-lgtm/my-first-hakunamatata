@@ -1,4 +1,5 @@
 import { cleanRules } from "./rules";
+import { behindCloudflare, isCloudflareIp } from "../auth/client-ip";
 import { cleanBlocks } from "../catalog/site-pages";
 import { withActor } from "../catalog/stock-log";
 // Store management for the operator: copy a store as a template, move a whole store to another
@@ -394,12 +395,14 @@ export function setStoreStatus(db: Database, storeId: number, status: "live" | "
   db.query("UPDATE stores SET status = ? WHERE id = ?").run(status === "paused" ? "paused" : "live", storeId);
 }
 
-export type DomainCheck = { domain: string; state: "ok" | "elsewhere" | "missing" | "unknown" | "error"; ips: string[] };
+export type DomainCheck = { domain: string; state: "ok" | "cloudflare" | "elsewhere" | "missing" | "unknown" | "error"; ips: string[] };
 
 /** Does the domain point to this server yet? `serverIp` empty = we can only show where it points. */
 export async function checkDomain(domain: string, serverIp: string, resolve: (d: string) => Promise<string[]> = resolve4): Promise<DomainCheck> {
   try {
     const ips = await Promise.race([resolve(domain), new Promise<string[]>((_, no) => setTimeout(() => no(new Error("timeout")), 4000))]);
+    // behind Cloudflare a set-up domain shows Cloudflare's addresses, not the server's
+    if (behindCloudflare() && ips.length && ips.every(isCloudflareIp)) return { domain, state: "cloudflare", ips };
     if (!serverIp) return { domain, state: "unknown", ips };
     return { domain, state: ips.includes(serverIp) ? "ok" : "elsewhere", ips };
   } catch (e: any) {

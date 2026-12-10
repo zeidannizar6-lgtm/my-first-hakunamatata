@@ -10,7 +10,15 @@
 # restarts by itself, a firewall, and a nightly backup. Safe to run again: it keeps the existing settings and data.
 #
 # For an unattended run, set these first: OPERATOR_HOST, ACME_EMAIL, OPERATOR_EMAIL, OPERATOR_PASSWORD,
-# IMPORT_STORES=yes|no, ENABLE_FIREWALL=yes|no.
+# IMPORT_STORES=yes|no, ENABLE_FIREWALL=yes|no, CONNECT=caddy|cloudflare, CLOUDFLARE_TUNNEL_TOKEN.
+#
+# From GitHub instead of a package:
+#   git clone https://github.com/YOU/REPO /opt/storefront && sudo bash /opt/storefront/deploy/install.sh
+#
+# Two ways for visitors to reach the server (asked once):
+#   caddy       this server gets the padlock certificates itself; domains point to the server's IP address
+#   cloudflare  through a Cloudflare Tunnel: no open web ports, Cloudflare gives the padlock, and the domains
+#               live in your Cloudflare account (see docs/CLOUDFLARE.md)
 set -euo pipefail
 
 APP=/opt/storefront
@@ -37,12 +45,17 @@ if [ "$HERE" != "$APP" ]; then
 fi
 [ -f "$APP/src/server.ts" ] || { echo "Can't find the program in $APP (src/server.ts is missing)."; exit 1; }
 
+if [ -f "$APP/.env" ] && grep -q '^BEHIND_CLOUDFLARE=1' "$APP/.env"; then CONNECT=${CONNECT:-cloudflare}; fi
+ask CONNECT "How will visitors reach this server? caddy = this server gets the padlocks itself, cloudflare = through a Cloudflare tunnel" "caddy"
+case "$CONNECT" in caddy|cloudflare) ;; *) echo "Answer caddy or cloudflare."; exit 1 ;; esac
+CF=$([ "$CONNECT" = "cloudflare" ] && echo 1 || echo 0)
+
 say "Installing system packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
-apt-get install -y curl ca-certificates gnupg debian-keyring debian-archive-keyring apt-transport-https sqlite3 unzip openssl ufw cron
+apt-get install -y curl ca-certificates gnupg debian-keyring debian-archive-keyring apt-transport-https sqlite3 unzip openssl ufw cron git
 
-if ! command -v caddy >/dev/null 2>&1; then
+if [ "$CONNECT" = "caddy" ] && ! command -v caddy >/dev/null 2>&1; then
   say "Installing Caddy (the web server that gets the padlock certificates)"
   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' > /etc/apt/sources.list.d/caddy-stable.list
@@ -87,17 +100,23 @@ ACME_EMAIL=$ACME_EMAIL
 DB_PATH=$APP/data/store.db
 UPLOAD_DIR=$APP/uploads
 STORE_FILES_DIR=
+BEHIND_CLOUDFLARE=$CF
 EOF
   chown "$USER_NAME:$USER_NAME" "$APP/.env"; chmod 600 "$APP/.env"
 else
   say "Keeping the existing settings in $APP/.env"
 fi
+# keep .env in step with the answer (an older .env may not have the line yet)
+if grep -q '^BEHIND_CLOUDFLARE=' "$APP/.env"; then sed -i "s/^BEHIND_CLOUDFLARE=.*/BEHIND_CLOUDFLARE=$CF/" "$APP/.env"
+else echo "BEHIND_CLOUDFLARE=$CF" >> "$APP/.env"; fi
 set -a; . "$APP/.env"; set +a
 
 # ---------- web server ----------
-say "Setting up Caddy for $OPERATOR_HOST and every shop domain"
-sed -e "s|{\$OPERATOR_HOST}|$OPERATOR_HOST|g" -e "s|{\$ACME_EMAIL}|$ACME_EMAIL|g" "$APP/deploy/Caddyfile" > /etc/caddy/Caddyfile
-caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null
+if [ "$CONNECT" = "caddy" ]; then
+  say "Setting up Caddy for $OPERATOR_HOST and every shop domain"
+  sed -e "s|{\$OPERATOR_HOST}|$OPERATOR_HOST|g" -e "s|{\$ACME_EMAIL}|$ACME_EMAIL|g" "$APP/deploy/Caddyfile" > /etc/caddy/Caddyfile
+  caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null
+fi
 
 # ---------- the app as a service ----------
 say "Starting the shops as a service"
@@ -107,8 +126,12 @@ systemctl enable --now storefront
 systemctl restart storefront
 for i in $(seq 1 20); do curl -fs -o /dev/null -H "Host: $OPERATOR_HOST" http://127.0.0.1:3000/login && break; sleep 1; done
 curl -fs -o /dev/null -H "Host: $OPERATOR_HOST" http://127.0.0.1:3000/login || { warn "The program didn't answer. See: journalctl -u storefront -n 50"; exit 1; }
-systemctl enable --now caddy
-systemctl reload caddy || systemctl restart caddy
+if [ "$CONNECT" = "caddy" ]; then
+  systemctl enable --now caddy
+  systemctl reload caddy || systemctl restart caddy
+else
+  bash "$APP/deploy/cloudflare-tunnel.sh"
+fi
 
 # ---------- operator login ----------
 if [ -z "$(sqlite3 "$DB_PATH" "SELECT 1 FROM users WHERE role = 'operator' LIMIT 1" 2>/dev/null || true)" ]; then
@@ -147,15 +170,39 @@ fi
 # ---------- firewall ----------
 ask ENABLE_FIREWALL "Turn on the firewall (allows only SSH, web and HTTPS)? yes/no" "yes"
 if [ "$ENABLE_FIREWALL" = "yes" ]; then
-  ufw allow OpenSSH >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null
+  ufw allow OpenSSH >/dev/null
+  # through a Cloudflare tunnel the server opens no web ports at all
+  if [ "$CONNECT" = "caddy" ]; then ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null; fi
   ufw --force enable >/dev/null
   say "Firewall on"
 fi
 
 # ---------- nightly backup ----------
-chmod +x "$APP/deploy/backup.sh" "$APP/deploy/update.sh"
+chmod +x "$APP/deploy/"*.sh
 echo "30 3 * * * root $APP/deploy/backup.sh >/var/log/storefront-backup.log 2>&1" > /etc/cron.d/storefront-backup
 say "Nightly backup at 03:30 into /var/backups/storefront (14 days kept)"
+
+if [ "$CONNECT" = "cloudflare" ]; then cat <<EOF
+
+=====================================================================
+ Done. The platform is running behind your Cloudflare tunnel.
+
+ In Cloudflare: Zero Trust -> Networks -> Tunnels -> your tunnel -> Public hostnames.
+ Add one public hostname per address, each with  Service: HTTP  URL: localhost:3000
+   - $OPERATOR_HOST   (the login page for everyone: https://$OPERATOR_HOST/login)
+   - each shop's domain, and its www
+ Then in your panel: open the shop -> Domains and copies -> add the same domain.
+ Full steps: docs/CLOUDFLARE.md
+
+ Useful:
+  status:   systemctl status storefront cloudflared
+  logs:     journalctl -u storefront -n 50
+  update from GitHub:  sudo bash $APP/deploy/update-from-github.sh
+  backup:   sudo $APP/deploy/backup.sh
+=====================================================================
+EOF
+  exit 0
+fi
 
 cat <<EOF
 
@@ -175,6 +222,7 @@ cat <<EOF
   status:   systemctl status storefront
   logs:     journalctl -u storefront -n 50
   update:   sudo bash $APP/deploy/update.sh /root/server-package.tgz
+            (installed from GitHub?  sudo bash $APP/deploy/update-from-github.sh)
   backup:   sudo $APP/deploy/backup.sh
 =====================================================================
 EOF

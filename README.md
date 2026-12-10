@@ -36,6 +36,8 @@ bun test tests
 ## Docs
 
 - `docs/DEPLOY.md`: put it online on a VPS, step by step
+- `docs/CLOUDFLARE.md`: put it online with GitHub + Cloudflare Tunnel + your own domains
+- `docs/GO-LIVE.md`: the short version for a server that gets its own padlocks
 - `docs/ADD-A-STORE.md`: turn a store's Instagram into its website
 - `docs/AI-CONNECTION.md`: connect Claude or ChatGPT to a store
 - `docs/specs/…-design.md`: the approved design

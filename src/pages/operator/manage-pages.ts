@@ -190,6 +190,7 @@ async function managePage(ctx: OpCtx, s: SessionInfo, st: Store, opts: { error?:
     if (!c) return "";
     const text = {
       ok: "Points to this server. HTTPS starts on the first visit.",
+      cloudflare: "Points to Cloudflare. Make sure it's also added as a public hostname on your Cloudflare tunnel (see docs/CLOUDFLARE.md).",
       elsewhere: `Points to ${c.ips.join(", ")}, not to this server (${ip}). Change the A record.`,
       missing: "Not set up yet: no A record found.",
       unknown: `Points to ${c.ips.join(", ") || "nothing"}. Set SERVER_IP on the server so this page can tell if that's right.`,
@@ -390,7 +391,7 @@ function hostingPage(ctx: OpCtx, s: SessionInfo): Response {
   <section class="a-card">
     <h2>This server</h2>
     <dl class="o-facts">
-      <div><dt>Server IP address</dt><dd>${ip ? html`<code>${ip}</code>` : html`Not set. Add <code>SERVER_IP=1.2.3.4</code> to <code>/opt/storefront/.env</code> and restart, so DNS checks can tell if a domain is right.`}</dd></div>
+      <div><dt>Server IP address</dt><dd>${process.env.BEHIND_CLOUDFLARE === "1" ? html`Behind a Cloudflare tunnel: shop domains point to Cloudflare, not to an IP address.` : ip ? html`<code>${ip}</code>` : html`Not set. Add <code>SERVER_IP=1.2.3.4</code> to <code>/opt/storefront/.env</code> and restart, so DNS checks can tell if a domain is right.`}</dd></div>
       <div><dt>Operator panel</dt><dd><code>${opHost}</code></dd></div>
       <div><dt>Stores</dt><dd>${(ctx.db.query("SELECT COUNT(*) n FROM stores").get() as any).n}</dd></div>
     </dl>

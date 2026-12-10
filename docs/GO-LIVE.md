@@ -1,5 +1,8 @@
 # Putting the shops online
 
+> Using Cloudflare and GitHub? Follow [CLOUDFLARE.md](CLOUDFLARE.md) instead: same server, installed from GitHub,
+> reached through a Cloudflare Tunnel.
+
 One rented Linux server runs every shop you sell, plus your private operator panel. The first time takes
 about 30 minutes, most of it waiting. Everything private (logins, the laptop's database and test orders)
 stays on your laptop.

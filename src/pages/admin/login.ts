@@ -1,4 +1,5 @@
 import { assetVersion } from "../../render/assets";
+import { clientIp } from "../../auth/client-ip";
 import { html, render } from "../../render/html";
 import { ta } from "../../i18n/admin";
 import { dir } from "../../i18n/index";
@@ -34,7 +35,7 @@ export async function adminLoginSubmit(ctx: Ctx): Promise<Response> {
   const form = await readForm(ctx.req);
   const email = form ? str(form, "email", 200).toLowerCase() : "";
   const password = form ? str(form, "password", 200) : "";
-  const ip = ctx.req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
+  const ip = clientIp(ctx.req);
   const key = `${ip}|${email}`;
   if (!loginAllowed(key)) return loginPage(ctx, ta(ctx.locale, "a.login.locked"), email, 429);
   const user = ctx.db.query("SELECT id, password_hash FROM users WHERE email = ? AND role = 'owner' AND store_id = ?").get(email, ctx.store.id) as any;
