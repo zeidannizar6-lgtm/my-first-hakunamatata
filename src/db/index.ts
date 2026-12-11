@@ -1,4 +1,5 @@
 import { migrateGiftCards } from "../orders/giftcards";
+import { migratePreviewLogins } from "../stores/preview-lock";
 import { migrateCredits } from "../orders/credits";
 import { Database } from "bun:sqlite";
 import { readFileSync } from "node:fs";
@@ -33,6 +34,7 @@ function migrate(db: Database): void {
   db.exec(`CREATE TABLE IF NOT EXISTS discount_codes (id INTEGER PRIMARY KEY, store_id INTEGER NOT NULL REFERENCES stores(id) ON DELETE CASCADE, code TEXT NOT NULL, percent INTEGER NOT NULL CHECK (percent BETWEEN 1 AND 90), active INTEGER NOT NULL DEFAULT 1, uses INTEGER NOT NULL DEFAULT 0, max_uses INTEGER, ends_at TEXT, UNIQUE (store_id, code))`);
   if (!cols("users").includes("access")) db.exec("ALTER TABLE users ADD COLUMN access TEXT NOT NULL DEFAULT 'full' CHECK (access IN ('full','staff'))");
   migrateStockLog(db);
+  migratePreviewLogins(db);
   migrateCredits(db);
   migrateGiftCards(db);
   db.exec(`CREATE TABLE IF NOT EXISTS collections (id INTEGER PRIMARY KEY, store_id INTEGER NOT NULL REFERENCES stores(id) ON DELETE CASCADE, slug TEXT NOT NULL, name_ar TEXT NOT NULL DEFAULT '', name_en TEXT NOT NULL DEFAULT '', desc_ar TEXT NOT NULL DEFAULT '', desc_en TEXT NOT NULL DEFAULT '', cover TEXT, on_home INTEGER NOT NULL DEFAULT 1, sort INTEGER NOT NULL DEFAULT 0, launch_at TEXT, released INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')), UNIQUE (store_id, slug))`);

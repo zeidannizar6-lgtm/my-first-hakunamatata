@@ -11,3 +11,4 @@ passwords/
 .env
 .env.*
 !.env.example
+preview-logins.txt

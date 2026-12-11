@@ -11,7 +11,7 @@ echo  It leaves out everything private: the passwords folder, logins,
 echo  this computer's database and test orders, and photos you uploaded here.
 echo.
 set "OUT=%~dp0..\server-package.tgz"
-tar -czf "%OUT%" --exclude=passwords --exclude=data --exclude=uploads --exclude=node_modules --exclude=.git --exclude=owner-login.txt --exclude=staff-login.txt --exclude=demo-login.txt --exclude=operator-login.txt --exclude=.env -C "%~dp0." .
+tar -czf "%OUT%" --exclude=passwords --exclude=data --exclude=uploads --exclude=node_modules --exclude=.git --exclude=owner-login.txt --exclude=staff-login.txt --exclude=demo-login.txt --exclude=operator-login.txt --exclude=preview-logins.txt --exclude=.env -C "%~dp0." .
 if errorlevel 1 (
   echo  Something went wrong making the package.
   pause

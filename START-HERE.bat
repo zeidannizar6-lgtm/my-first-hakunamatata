@@ -66,6 +66,7 @@ echo   LOG IN (everyone): http://localhost:3000
 echo     operator  -^> your panel with all the shops
 echo     owner     -^> that shop's full panel
 echo     staff     -^> that shop's simple panel
+echo     al-hafiri -^> the Al Hafiri shop as a customer (private until sold)
 echo.
 echo   Demo shop:       http://demo.localhost:3000
 echo   Al Hafiri:       http://alhafiri.localhost:3000

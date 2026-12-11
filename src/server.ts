@@ -43,6 +43,7 @@ import { settingsAdmin, settingsSubmit, alertsSubmit, alertsTest } from "./pages
 import { aiAdmin, aiSubmit } from "./pages/admin/ai";
 import { designPage, designSubmit, designFontAdd, designFontDelete, designPreview } from "./pages/admin/design";
 import { draftFor } from "./render/drafts";
+import { applyPreviewLogins, hasPass, isLocked, loginPageUrl, passCookie, useHandover } from "./stores/preview-lock";
 import { codesPage, codeCreate, codeDelete } from "./pages/admin/codes";
 import { robotsTxt, sitemapXml, faviconSvg, faviconIco } from "./pages/public/seo";
 import { teamPage, teamCreate, teamDelete, teamPerms } from "./pages/admin/team";
@@ -250,6 +251,7 @@ export function createApp(db: Database) {
         return new Response("This upload is too large.", { status: 413 });
       }
 
+      if (url.pathname === "/healthz") return new Response("ok", { headers: { "cache-control": "no-store" } }); // the host's health check
       if (url.pathname.startsWith("/assets/")) return serveStatic(PUBLIC_DIR, url.pathname.slice(8), process.env.NODE_ENV === "development" ? 0 : 604800);
 
       // Caddy asks this before issuing an HTTPS certificate for a domain (on-demand TLS).
@@ -271,13 +273,23 @@ export function createApp(db: Database) {
       if (!store) {
         // the bare address (localhost on the laptop, or the main domain) opens the one login page
         const bare = host.toLowerCase().replace(/:\d+$/, "");
-        if (bare === "localhost" || bare === "127.0.0.1" || bare === (process.env.MAIN_HOST ?? "").toLowerCase()) {
-          const opHost = process.env.OPERATOR_HOST ?? "admin.localhost";
-          const port = host.includes(":") && !opHost.includes(":") && opHost.endsWith("localhost") ? `:${host.split(":")[1]}` : "";
-          const proto = opHost.endsWith("localhost") || opHost.includes("localhost:") ? "http" : "https";
-          return new Response(null, { status: 302, headers: { location: `${proto}://${opHost}${port}/login` } });
-        }
+        if (bare === "localhost" || bare === "127.0.0.1" || bare === (process.env.MAIN_HOST ?? "").toLowerCase())
+          return new Response(null, { status: 302, headers: { location: loginPageUrl(host) } });
         return new Response("Store not found", { status: 404 });
+      }
+
+      // a shop not sold yet is private: only visitors who logged in on the one login page (or its own team) see it
+      if (url.pathname === "/enter-shop") {
+        if (!useHandover(url.searchParams.get("t"), store.id)) return new Response("This link has expired. Log in again.", { status: 403 });
+        return new Response(null, { status: 302, headers: { location: "/", "set-cookie": passCookie(store.id) } });
+      }
+      if (!url.pathname.startsWith("/admin") && !url.pathname.startsWith("/mcp") && isLocked(db, store.id) && !hasPass(req, store.id)) {
+        const s = getSession(db, req);
+        const team = s && ((s.user.role === "owner" && s.user.storeId === store.id) || (s.user.role === "operator" && s.impersonatedStoreId === store.id));
+        if (!team) {
+          if (url.pathname === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } });
+          return new Response(null, { status: 302, headers: { location: loginPageUrl(host), "cache-control": "no-store", "x-robots-tag": "noindex" } });
+        }
       }
 
       if (url.pathname.startsWith("/uploads/")) {
@@ -347,6 +359,7 @@ if (import.meta.main) {
   mkdirSync(dirname(dbPath), { recursive: true });
   const db = openDb(dbPath);
   syncAllStoreFolders(db);
+  void applyPreviewLogins(db).then((d) => d.length && console.log(`Private preview on: ${d.join(", ")}`));
   void ensureStoreFiles(db);
   setInterval(() => void ensureStoreFiles(db), 6 * 3600_000).unref?.();
   const app = createApp(db);

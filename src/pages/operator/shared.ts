@@ -30,10 +30,10 @@ export function loginForm(error: string | null, status = 200, email = "") {
 <body class="a-login-body"><main class="a-login a-login-one">
   <p class="a-login-store">لوحة التحكم · Control panel</p>
   <h1>تسجيل الدخول <span lang="en" dir="ltr">Log in</span></h1>
-  <p class="a-muted a-login-help">صاحب المحل، الموظف أو مدير المنصة: أدخل بريدك وكلمة السر وستصل إلى لوحتك.<br><span lang="en" dir="ltr">Shop owner, staff or operator: enter your email and password to reach your panel.</span></p>
+  <p class="a-muted a-login-help">أدخل بريدك أو اسم المستخدم وكلمة السر، وستصل إلى مكانك: لوحة التحكم أو المتجر.<br><span lang="en" dir="ltr">Enter your email or username and password, and you'll land in the right place: your panel or the shop.</span></p>
   ${error ? html`<p class="a-error" role="alert">${error}</p>` : ""}
   <form method="post" action="/login" class="a-form">
-    <label class="a-field"><span>البريد الإلكتروني · Email</span><input name="email" type="email" required autocomplete="username" dir="ltr" value="${email}" ${email ? "" : raw("autofocus")}></label>
+    <label class="a-field"><span>البريد أو اسم المستخدم · Email or username</span><input name="email" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" value="${email}" ${email ? "" : raw("autofocus")}></label>
     <label class="a-field"><span>كلمة السر · Password</span><input name="password" type="password" required autocomplete="current-password" dir="ltr" ${email ? raw("autofocus") : ""}></label>
     <button class="a-btn" type="submit">دخول · Log in</button>
   </form>

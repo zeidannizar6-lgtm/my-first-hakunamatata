@@ -12,6 +12,7 @@ import { loginAllowed, recordLoginFailure } from "../../auth/ratelimit";
 import { requireOperator } from "../../auth/guards";
 import { hashPassword } from "../../auth/password";
 import { getStoreById } from "../../stores/resolve";
+import { findPreviewLogin, makeHandover, previewUsername, cleanUsername, validUsername, setPreviewLogin, clearPreviewLogin } from "../../stores/preview-lock";
 import { createZone, DEFAULT_ZONES } from "../../orders/zones";
 import { saveUpload, UploadError } from "../../catalog/images";
 import { DEFAULT_SETTINGS, DEFAULT_THEME, type Store, type Theme } from "../../types";
@@ -61,6 +62,12 @@ function storeForm(db: Database, s: SessionInfo, opts: { store?: Store; values?:
       <label class="a-field"><span>Owner email</span><input name="ownerEmail" type="email" required value="${val("ownerEmail", owner)}" dir="ltr"></label>
       <label class="a-field"><span>${st ? "New password (leave empty to keep)" : "Password (at least 8 characters)"}</span><input name="ownerPassword" type="text" autocomplete="off" dir="ltr" ${st ? "" : raw("required")}></label>
     </div></section>
+    <section class="a-card"><h2>Private preview (until the shop is sold)</h2>
+      <p class="a-muted">When set, nobody can see the shop. On the one login page, this username and password open the shop as a customer. The owner and staff still reach their panel with their email. Clear the username to open the shop to everyone.</p>
+      <div class="a-grid2">
+        <label class="a-field"><span>Preview username</span><input name="previewUser" type="text" autocomplete="off" dir="ltr" placeholder="e.g. al-hafiri" value="${val("previewUser", st ? previewUsername(db, st.id) ?? "" : "")}"></label>
+        <label class="a-field"><span>${st && previewUsername(db, st.id) ? "New preview password (leave empty to keep)" : "Preview password (at least 8 characters)"}</span><input name="previewPass" type="text" autocomplete="off" dir="ltr"></label>
+      </div></section>
     <div class="a-actions a-sticky"><button class="a-btn" type="submit">${st ? "Save store" : "Create store"}</button></div>
   </form>`;
   return page(st ? st.name : "New store", body, opts.status ?? 200, s);
@@ -87,6 +94,15 @@ async function saveStore(ctx: OpCtx, s: SessionInfo, fd: FormData | null, existi
   const password = f(fd, "ownerPassword", 200);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Add a valid owner email.");
   if ((!existing && password.length < 8) || (password && password.length < 8)) return fail("The owner password must be at least 8 characters.");
+  const pvUser = cleanUsername(f(fd, "previewUser", 60)), pvPass = f(fd, "previewPass", 200);
+  const pvHad = existing ? previewUsername(ctx.db, existing.id) : null;
+  if (pvUser) {
+    if (!validUsername(pvUser)) return fail("The preview username can use letters, numbers, dots and dashes (3 or more), with no @.");
+    if (!pvHad && pvPass.length < 8) return fail("Give the private preview a password of at least 8 characters.");
+    if (pvPass && pvPass.length < 8) return fail("The preview password must be at least 8 characters.");
+    const t = findPreviewLogin(ctx.db, pvUser);
+    if (t && t.storeId !== existing?.id) return fail("Another shop already uses that preview username.");
+  }
   const emailOwner = ctx.db.query("SELECT store_id FROM users WHERE email = ?").get(email) as any;
   if (emailOwner && emailOwner.store_id !== existing?.id) return fail("That owner email is already used by another account.");
 
@@ -140,6 +156,9 @@ async function saveStore(ctx: OpCtx, s: SessionInfo, fd: FormData | null, existi
     ctx.db.query("UPDATE stores SET plan = ?, paid_until = ? WHERE id = ?").run(plan, initialPaidUntil(plan), id);
   }
   if (password) recordPassword(st2.slug, email, password, existing ? "owner, changed by the operator" : "owner, set when the store was made");
+  if (!pvUser) clearPreviewLogin(ctx.db, id);
+  else if (pvPass) await setPreviewLogin(ctx.db, id, pvUser, pvPass);
+  else if (pvHad && pvHad !== pvUser) ctx.db.query("UPDATE preview_logins SET username = ? WHERE store_id = ?").run(pvUser, id);
   writeStoreInfo(ctx.db, id);
   if (!existing) void writeStoreBackup(ctx.db, id);
   return redirect(`/?ok=${encodeURIComponent(existing ? `Saved ${values.name}.` : `Created ${values.name}. Open its panel to add products, or add its domain under Domains and copies.`)}`);
@@ -156,6 +175,17 @@ export function operatorRouter(): Router {
     const key = `op|${clientIp(ctx.req)}|${email}`;
     if (!loginAllowed(key)) return loginForm("Too many attempts. Try again in 15 minutes.", 429);
     // one page for everyone: the operator stays here, owners and staff are handed over to their own shop's panel
+    const wrongShop = "البريد أو كلمة السر غير صحيحة · Email or password is incorrect.";
+    // a shop's private-preview username (no @): the visitor goes to the shop as a customer
+    if (!email.includes("@")) {
+      const pl = findPreviewLogin(ctx.db, email);
+      const good = (await verifyPassword(password, pl?.hash ?? DUMMY)) && !!pl;
+      const st = good ? getStoreById(ctx.db, pl!.storeId) : null;
+      if (!st) { recordLoginFailure(key); return loginForm(wrongShop, 401, email); }
+      const token = randomToken();
+      makeHandover(st.id, token);
+      return redirect(storeUrl(ctx.db, st, `/enter-shop?t=${token}`));
+    }
     const u = ctx.db.query("SELECT id, password_hash, role, store_id FROM users WHERE email = ?").get(email) as { id: number; password_hash: string; role: string; store_id: number | null } | null;
     const ok = (await verifyPassword(password, u?.password_hash ?? DUMMY)) && !!u;
     const wrong = "البريد أو كلمة السر غير صحيحة · Email or password is incorrect.";
