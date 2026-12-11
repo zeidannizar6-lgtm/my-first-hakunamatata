@@ -43,7 +43,7 @@ function storeForm(db: Database, s: SessionInfo, opts: { store?: Store; values?:
       <label class="a-field"><span>Store name</span><input name="name" required value="${val("name", st?.name ?? "")}"></label>
       <label class="a-field"><span>Short id (letters, numbers, dashes)</span><input name="slug" required pattern="[a-z0-9\\-]+" value="${val("slug", st?.slug ?? "")}" ${st ? raw("readonly") : ""}><small>Preview at http://&lt;id&gt;.localhost while testing.</small></label>
       <label class="a-field"><span>Domains (one per line)</span><textarea name="domains" rows="3" dir="ltr">${val("domains", st ? storeDomains(db, st.id).join("\n") : "")}</textarea><small>Point each domain's DNS A record to this server first.</small></label>
-      <label class="a-field"><span>Default language</span>${sel("defaultLocale", [["ar", "Arabic"], ["en", "English"]], val("defaultLocale", st?.defaultLocale ?? "ar"))}</label>
+      <label class="a-field"><span>Default language</span>${sel("defaultLocale", [["ar", "Arabic"], ["en", "English"]], val("defaultLocale", st?.defaultLocale ?? "en"))}</label>
     </div></section>
     <section class="a-card" data-look><h2>Look</h2>${st ? "" : html`<p class="a-muted o-look-note">Used for a blank store. A ready-made look or a copied store brings its own; you can change everything later in the store's Design page.</p>`}<div class="a-grid2">
       ${color("primary", "Main color (buttons, footer)")}${color("accent", "Accent (sale tags, highlights)")}
@@ -175,7 +175,7 @@ export function operatorRouter(): Router {
     const key = `op|${clientIp(ctx.req)}|${email}`;
     if (!loginAllowed(key)) return loginForm("Too many attempts. Try again in 15 minutes.", 429);
     // one page for everyone: the operator stays here, owners and staff are handed over to their own shop's panel
-    const wrongShop = "البريد أو كلمة السر غير صحيحة · Email or password is incorrect.";
+    const wrongShop = "Email or password is incorrect · البريد أو كلمة السر غير صحيحة";
     // a shop's private-preview username (no @): the visitor goes to the shop as a customer
     if (!email.includes("@")) {
       const pl = findPreviewLogin(ctx.db, email);
@@ -188,7 +188,7 @@ export function operatorRouter(): Router {
     }
     const u = ctx.db.query("SELECT id, password_hash, role, store_id FROM users WHERE email = ?").get(email) as { id: number; password_hash: string; role: string; store_id: number | null } | null;
     const ok = (await verifyPassword(password, u?.password_hash ?? DUMMY)) && !!u;
-    const wrong = "البريد أو كلمة السر غير صحيحة · Email or password is incorrect.";
+    const wrong = "Email or password is incorrect · البريد أو كلمة السر غير صحيحة";
     if (!ok || !u) { recordLoginFailure(key); return loginForm(wrong, 401, email); }
     if (u.role === "operator") {
       const s = createSession(ctx.db, u.id);

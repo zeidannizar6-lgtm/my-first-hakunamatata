@@ -2,7 +2,7 @@
   "slug": "layla",
   "autoUpdate": true,
   "name": "[Shop name, e.g. Layla Boutique]",
-  "defaultLocale": "ar",
+  "defaultLocale": "en",
   "domains": [
     "layla.localhost"
   ],

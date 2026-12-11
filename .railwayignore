@@ -1,0 +1,11 @@
+# Never uploaded to Railway: the laptop's data, logins and passwords
+node_modules
+data
+uploads
+passwords
+.env
+preview-logins.txt
+**/owner-login.txt
+**/staff-login.txt
+demo-login.txt
+operator-login.txt

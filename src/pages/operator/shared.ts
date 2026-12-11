@@ -25,17 +25,17 @@ export const redirect = (to: string, headers: Record<string, string> = {}) => ne
 
 /** The one login page for everyone: the operator, every shop owner and every staff member. */
 export function loginForm(error: string | null, status = 200, email = "") {
-  const doc = html`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>تسجيل الدخول · Log in</title><link rel="stylesheet" href="/assets/admin.css?v=${assetVersion()}"></head>
+  const doc = html`<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Log in · تسجيل الدخول</title><link rel="stylesheet" href="/assets/admin.css?v=${assetVersion()}"></head>
 <body class="a-login-body"><main class="a-login a-login-one">
-  <p class="a-login-store">لوحة التحكم · Control panel</p>
-  <h1>تسجيل الدخول <span lang="en" dir="ltr">Log in</span></h1>
-  <p class="a-muted a-login-help">أدخل بريدك أو اسم المستخدم وكلمة السر، وستصل إلى مكانك: لوحة التحكم أو المتجر.<br><span lang="en" dir="ltr">Enter your email or username and password, and you'll land in the right place: your panel or the shop.</span></p>
+  <p class="a-login-store">Control panel · لوحة التحكم</p>
+  <h1>Log in <span lang="ar" dir="rtl">تسجيل الدخول</span></h1>
+  <p class="a-muted a-login-help">Enter your email or username and password, and you'll land in the right place: your panel or the shop.<br><span lang="ar" dir="rtl">أدخل بريدك أو اسم المستخدم وكلمة السر، وستصل إلى مكانك: لوحة التحكم أو المتجر.</span></p>
   ${error ? html`<p class="a-error" role="alert">${error}</p>` : ""}
   <form method="post" action="/login" class="a-form">
-    <label class="a-field"><span>البريد أو اسم المستخدم · Email or username</span><input name="email" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" value="${email}" ${email ? "" : raw("autofocus")}></label>
-    <label class="a-field"><span>كلمة السر · Password</span><input name="password" type="password" required autocomplete="current-password" dir="ltr" ${email ? raw("autofocus") : ""}></label>
-    <button class="a-btn" type="submit">دخول · Log in</button>
+    <label class="a-field"><span>Email or username · البريد أو اسم المستخدم</span><input name="email" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" value="${email}" ${email ? "" : raw("autofocus")}></label>
+    <label class="a-field"><span>Password · كلمة السر</span><input name="password" type="password" required autocomplete="current-password" dir="ltr" ${email ? raw("autofocus") : ""}></label>
+    <button class="a-btn" type="submit">Log in · دخول</button>
   </form>
 </main></body></html>`;
   return new Response(render(doc), { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });

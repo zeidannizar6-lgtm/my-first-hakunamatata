@@ -167,7 +167,7 @@ async function refreshDesign(db: Database, storeId: number, dir: string, spec: S
   // shop-facing words travel with the design; the phone, payments, credits and alerts are the owner's and stay
   const words = Object.fromEntries(Object.entries(spec.settings ?? {}).filter(([k]) => (DESIGN_SETTINGS as readonly string[]).includes(k)));
   const settings = { ...JSON.parse(row.s || "{}"), ...words, designVersion: spec.designVersion ?? 0 };
-  db.query("UPDATE stores SET theme_json = ?, settings_json = ? WHERE id = ?").run(JSON.stringify(theme), JSON.stringify(settings), storeId);
+  db.query("UPDATE stores SET theme_json = ?, settings_json = ?, default_locale = ? WHERE id = ?").run(JSON.stringify(theme), JSON.stringify(settings), spec.defaultLocale === "en" ? "en" : "ar", storeId);
   const catIds = new Map<string, number>((db.query("SELECT id, slug FROM categories WHERE store_id = ?").all(storeId) as any[]).map((r) => [r.slug, r.id]));
   for (const c of spec.categories ?? []) if (!catIds.has(c.slug)) catIds.set(c.slug, createCategory(db, storeId, { nameAr: c.ar, nameEn: c.en, slug: c.slug }));
   await addProducts(db, storeId, dir, spec, catIds);

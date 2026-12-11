@@ -213,12 +213,14 @@ test("a design refresh also updates the shop's address, hours and seasonal greet
   db.query("INSERT INTO messages (store_id, name, phone, body) VALUES (?, 'a', '1', 'hi')").run(store.id);
   db.query("UPDATE stores SET settings_json = json_set(settings_json, '$.whatsapp', '+970591111111') WHERE id = ?").run(store.id); // owner changed it
   spec.designVersion = 2;
+  spec.defaultLocale = spec.defaultLocale === "en" ? "ar" : "en"; // the first language travels with the design too
   spec.settings = { ...spec.settings, addressAr: "المنشية", addressEn: "Al-Manshiyya", hoursEn: "Daily 9–9", seasonTextEn: "New greeting", whatsapp: "+970599999999", creditsOn: true };
   writeFileSync(join(dir, "store.json"), JSON.stringify(spec));
   await importAll(db, root);
   const s = resolveStore(db, "fresh.test")!.settings as any;
   expect([s.addressAr, s.addressEn, s.hoursEn, s.seasonTextEn]).toEqual(["المنشية", "Al-Manshiyya", "Daily 9–9", "New greeting"]);
   expect(s.whatsapp).toBe("+970591111111");
+  expect((db.query("SELECT default_locale l FROM stores WHERE slug = 'fresh'").get() as any).l).toBe(spec.defaultLocale ?? "ar");
   expect(s.creditsOn).toBe(false);
   expect(s.designVersion).toBe(2);
 }, 30000);

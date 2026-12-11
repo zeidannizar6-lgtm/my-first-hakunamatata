@@ -2,7 +2,7 @@
   "slug": "alhafiri",
   "autoUpdate": true,
   "name": "Al Hafiri",
-  "defaultLocale": "ar",
+  "defaultLocale": "en",
   "domains": [],
   "ownerEmail": "owner@alhafiri.local",
   "logo": "logo.png",
@@ -461,7 +461,7 @@
       ]
     }
   ],
-  "designVersion": 3,
+  "designVersion": 4,
   "collections": [
     {
       "slug": "winter-essentials",
