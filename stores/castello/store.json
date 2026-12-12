@@ -85,10 +85,10 @@
     "instagram": "castello.men_ps",
     "addressAr": "بيت جالا – شارع العذراء مريم (شارع كنيسة العذراء)، بجانب صالون أورسولا",
     "addressEn": "Beit Jala, Virgin Mary Street (Al-Adra Church St.), next to Ursula salon",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Castello+Men%27s+Fashion+Beit+Jala",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=31.714833%2C35.186710",
     "hoursAr": "الإثنين – السبت: 11:00 صباحاً – 9:30 مساءً\nالأحد: مغلق",
     "hoursEn": "Mon – Sat: 11am – 9:30pm\nSunday: closed",
-    "mapQuery": "Castello Men's Fashion, Beit Jala",
+    "mapQuery": "31.714833,35.186710",
     "giftCardsOn": true,
     "giftAmounts": [
       10000,
@@ -539,7 +539,7 @@
       ]
     }
   ],
-  "designVersion": 4,
+  "designVersion": 5,
   "collections": [
     {
       "slug": "christmas-looks",

@@ -158,7 +158,7 @@ async function addCollections(db: Database, storeId: number, dir: string, spec: 
 
 /** A newer designVersion for a store in use: new look and page texts, plus new categories, products and collections. */
 /** Settings a design refresh may update: what the shop says, not how it takes money or messages. */
-const DESIGN_SETTINGS = ["addressAr", "addressEn", "hoursAr", "hoursEn", "mapQuery", "season", "seasonUntil", "seasonTextAr", "seasonTextEn"] as const;
+const DESIGN_SETTINGS = ["addressAr", "addressEn", "hoursAr", "hoursEn", "mapQuery", "mapUrl", "season", "seasonUntil", "seasonTextAr", "seasonTextEn"] as const;
 async function refreshDesign(db: Database, storeId: number, dir: string, spec: StoreFile): Promise<void> {
   const row = db.query("SELECT theme_json t, settings_json s FROM stores WHERE id = ?").get(storeId) as { t: string; s: string };
   const cur = JSON.parse(row.t || "{}");
