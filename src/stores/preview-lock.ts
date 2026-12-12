@@ -63,11 +63,13 @@ export const isLocked = (db: Database, storeId: number) => !!db.query("SELECT 1 
 /**
  * Preview logins kept outside the code (so they never end up on GitHub):
  *  - the PREVIEW_LOGINS setting: "alhafiri=username:password; other=user:pass"
+ *    (or one setting per shop: PREVIEW_LOGINS_CASTELLO="castello=username:password")
  *  - a preview-logins.txt file next to the program: one "shop-slug username password" per line
  */
 export async function applyPreviewLogins(db: Database, file = "preview-logins.txt"): Promise<string[]> {
   const rows: [string, string, string][] = [];
-  for (const part of (process.env.PREVIEW_LOGINS ?? "").split(";")) {
+  const settings = Object.keys(process.env).filter((k) => k === "PREVIEW_LOGINS" || k.startsWith("PREVIEW_LOGINS_")).sort();
+  for (const part of settings.flatMap((k) => (process.env[k] ?? "").split(";"))) {
     const m = part.trim().match(/^([a-z0-9-]+)=([^:\s]+):(.+)$/i);
     if (m) rows.push([m[1], m[2], m[3].trim()]);
   }

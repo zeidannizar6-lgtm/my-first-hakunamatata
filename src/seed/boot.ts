@@ -3,6 +3,7 @@
 //   OPERATOR_EMAIL / OPERATOR_PASSWORD   your operator login (created, or its password reset)
 //   SHOP_DOMAINS   "alhafiri=al-hafiri-shop.up.railway.app; other=shop.example.com"
 //   PANEL_LOGINS   "alhafiri:owner@alhafiri.local:full:PASSWORD; alhafiri:staff@alhafiri.local:staff:PASSWORD"
+// Each can also be split per shop: SHOP_DOMAINS_CASTELLO, PANEL_LOGINS_CASTELLO, PREVIEW_LOGINS_CASTELLO.
 import { join, dirname } from "node:path";
 import { mkdirSync } from "node:fs";
 import { openDb } from "../db/index";
@@ -13,6 +14,9 @@ const dbPath = process.env.DB_PATH ?? join(import.meta.dir, "..", "..", "data", 
 mkdirSync(dirname(dbPath), { recursive: true });
 const db = openDb(dbPath);
 const list = (v: string | undefined) => (v ?? "").split(";").map((x) => x.trim()).filter(Boolean);
+/** NAME plus every NAME_<SHOP> setting (e.g. PANEL_LOGINS_CASTELLO), so each new shop gets its own settings
+ *  and adding one never means retyping (or overwriting) another shop's passwords. */
+const allOf = (name: string) => Object.keys(process.env).filter((k) => k === name || k.startsWith(name + "_")).sort().flatMap((k) => list(process.env[k]));
 const storeId = (slug: string) => (db.query("SELECT id FROM stores WHERE slug = ?").get(slug.toLowerCase()) as { id: number } | null)?.id ?? null;
 
 async function upsertUser(sid: number | null, email: string, password: string, role: "operator" | "owner", access: "full" | "staff") {
@@ -30,7 +34,7 @@ if (opEmail && opPass) {
   else await upsertUser(null, opEmail, opPass, "operator", "full");
 }
 
-for (const part of list(process.env.SHOP_DOMAINS)) {
+for (const part of allOf("SHOP_DOMAINS")) {
   const [slug, domain] = part.split("=").map((x) => x?.trim().toLowerCase());
   const sid = slug ? storeId(slug) : null;
   if (!sid || !domain) { console.error(`SHOP_DOMAINS: can't use "${part}".`); continue; }
@@ -43,7 +47,7 @@ for (const part of list(process.env.SHOP_DOMAINS)) {
   console.log(`Shop address: ${slug} → https://${domain}`);
 }
 
-for (const part of list(process.env.PANEL_LOGINS)) {
+for (const part of allOf("PANEL_LOGINS")) {
   const m = part.match(/^([a-z0-9-]+):([^:\s]+@[^:\s]+):(full|staff):(.{8,})$/i);
   const sid = m ? storeId(m[1]) : null;
   if (!m || !sid) { console.error(`PANEL_LOGINS: can't use an entry for "${part.split(":").slice(0, 2).join(":")}".`); continue; }
