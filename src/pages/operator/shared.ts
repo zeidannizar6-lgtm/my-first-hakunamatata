@@ -1,3 +1,4 @@
+import { isLocked, previewHost } from "../../stores/preview-lock";
 import { assetVersion } from "../../render/assets";
 import type { Database } from "bun:sqlite";
 import { html, raw, render, type SafeHtml } from "../../render/html";
@@ -71,8 +72,11 @@ export function storeUrl(db: Database, store: Store, path: string): string {
     const port = opHost.includes(":") ? `:${opHost.split(":")[1]}` : envPort !== "80" ? `:${envPort}` : "";
     return `http://${store.slug}.localhost${port}${path}`;
   }
+  // a shop that isn't sold yet lives on the shared preview address, when there is one
+  const shared = previewHost();
+  if (shared && isLocked(db, store.id)) return `https://${shared}${path}`;
   const d = storeDomains(db, store.id)[0];
-  return d ? `https://${d}${path}` : `http://${store.slug}.localhost${path}`;
+  return d ? `https://${d}${path}` : shared ? `https://${shared}${path}` : `http://${store.slug}.localhost${path}`;
 }
 
 export function parseDomains(raw: string): string[] {

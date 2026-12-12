@@ -70,3 +70,48 @@ test("preview logins can come from a private setting, never from the code", asyn
   try { expect(await applyPreviewLogins(db, "/nonexistent.txt")).toEqual(["alpha"]); } finally { delete process.env.PREVIEW_LOGINS; }
   expect(previewUsername(db, a.id)).toBe("alpha-view");
 });
+
+test("unsold shops share one preview address (PREVIEW_HOST): the visitor's login picks the shop, nobody else sees one", async () => {
+  const saved = { op: process.env.OPERATOR_HOST, pv: process.env.PREVIEW_HOST };
+  process.env.OPERATOR_HOST = "login.example.com"; process.env.PREVIEW_HOST = "shops.example.com";
+  try {
+    const w = await world();
+    const other = makeStore(w.db, { slug: "castello", name: "Castello" });
+    await setPreviewLogin(w.db, other.id, "castello", "castello-view-9");
+    const S = "shops.example.com";
+    const login = (user: string, pass: string) => { const fd = new FormData(); fd.set("email", user); fd.set("password", pass);
+      return request(w.app, "/login", { method: "POST", body: fd, redirect: "manual" }, "login.example.com"); };
+    const enter = async (user: string, pass: string) => {
+      const to = new URL((await login(user, pass)).headers.get("location")!);
+      expect(to.hostname).toBe(S);
+      const r = await request(w.app, to.pathname + to.search, { redirect: "manual" }, S);
+      expect(r.headers.get("location")).toBe("/");
+      return r.headers.get("set-cookie")!.split(";")[0];
+    };
+    // no login: straight to the login page
+    for (const p of ["/", "/store", "/admin"]) expect((await request(w.app, p, { redirect: "manual" }, S)).headers.get("location")).toBe("https://login.example.com/login");
+    // each preview login shows its own shop on the same address
+    const a = await enter("al-hafiri", "test-view-pass-9"), c = await enter("castello", "castello-view-9");
+    expect(await (await request(w.app, "/", { headers: { cookie: a } }, S)).text()).toContain("Al Hafiri");
+    const home = await (await request(w.app, "/", { headers: { cookie: c } }, S)).text();
+    expect(home).toContain("Castello"); expect(home).not.toContain("Al Hafiri");
+    // a forged pass opens nothing
+    expect((await request(w.app, "/", { headers: { cookie: "shop_pass=2.99999999999999.forged" }, redirect: "manual" }, S)).status).toBe(302);
+    // the owner's login lands in their own panel on the shared address
+    const r = await login("owner@alhafiri.local", "owner-pass-123");
+    const to = new URL(r.headers.get("location")!);
+    expect(to.hostname).toBe(S);
+    const panel = await request(w.app, to.pathname + to.search, { redirect: "manual" }, S);
+    const sess = panel.headers.get("set-cookie")!.split(";")[0];
+    const dash = await request(w.app, "/admin", { headers: { cookie: sess } }, S);
+    expect(dash.status).toBe(200); expect(await dash.text()).toContain("Al Hafiri");
+    // once a shop is sold (no preview lock) its links use its own domain again
+    w.db.query("INSERT INTO store_domains (domain, store_id) VALUES ('castello.ps', ?)").run(other.id);
+    w.db.query("DELETE FROM preview_logins WHERE store_id = ?").run(other.id);
+    const { storeUrl } = await import("../src/pages/operator/shared");
+    expect(storeUrl(w.db, other, "/")).toBe("https://castello.ps/");
+    expect(storeUrl(w.db, w.shop, "/")).toBe("https://shops.example.com/");
+  } finally {
+    for (const [k, v] of [["OPERATOR_HOST", saved.op], ["PREVIEW_HOST", saved.pv]] as const) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+});

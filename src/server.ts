@@ -12,7 +12,8 @@ import type { Database } from "bun:sqlite";
 import nodePath, { dirname, join, resolve } from "node:path";
 import { mkdirSync } from "node:fs";
 import { openDb } from "./db/index";
-import { resolveStore, normalizeHost } from "./stores/resolve";
+import { resolveStore, normalizeHost, getStoreById } from "./stores/resolve";
+import { handoffs } from "./pages/operator/shared";
 import { pickLocale } from "./i18n/index";
 import { Router } from "./router";
 import type { Ctx } from "./pages/context";
@@ -43,7 +44,7 @@ import { settingsAdmin, settingsSubmit, alertsSubmit, alertsTest } from "./pages
 import { aiAdmin, aiSubmit } from "./pages/admin/ai";
 import { designPage, designSubmit, designFontAdd, designFontDelete, designPreview } from "./pages/admin/design";
 import { draftFor } from "./render/drafts";
-import { applyPreviewLogins, hasPass, isLocked, loginPageUrl, passCookie, useHandover } from "./stores/preview-lock";
+import { applyPreviewLogins, hasPass, isLocked, loginPageUrl, passCookie, passStoreId, peekHandover, previewHost, useHandover } from "./stores/preview-lock";
 import { codesPage, codeCreate, codeDelete } from "./pages/admin/codes";
 import { robotsTxt, sitemapXml, faviconSvg, faviconIco } from "./pages/public/seo";
 import { teamPage, teamCreate, teamDelete, teamPerms } from "./pages/admin/team";
@@ -269,7 +270,23 @@ export function createApp(db: Database) {
         return res;
       }
 
-      const store = resolveStore(db, host);
+      // the shared preview address: the visitor's login (preview pass, panel session or login link) picks the shop
+      const shared = previewHost();
+      let store = shared && normalizeHost(host) === shared ? null : resolveStore(db, host);
+      if (shared && normalizeHost(host) === shared) {
+        const t = url.searchParams.get("t");
+        const s = getSession(db, req);
+        const fromSession = s ? (s.user.role === "owner" ? s.user.storeId : s.impersonatedStoreId) ?? null : null;
+        const id = url.pathname === "/enter-shop" ? peekHandover(t)
+          : url.pathname === "/admin/enter" ? (handoffs.get(t ?? "")?.storeId ?? null)
+          : url.pathname.startsWith("/admin") || url.pathname.startsWith("/mcp") ? fromSession ?? passStoreId(req)
+          : passStoreId(req) ?? fromSession;
+        store = id ? getStoreById(db, id) : null;
+        if (!store) {
+          if (url.pathname === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } });
+          return new Response(null, { status: 302, headers: { location: loginPageUrl(host), "cache-control": "no-store", "x-robots-tag": "noindex" } });
+        }
+      }
       if (!store) {
         // the bare address (localhost on the laptop, or the main domain) opens the one login page
         const bare = host.toLowerCase().replace(/:\d+$/, "");

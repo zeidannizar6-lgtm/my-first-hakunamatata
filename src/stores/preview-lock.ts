@@ -49,6 +49,23 @@ export function passCookie(storeId: number): string {
   return `${PASS}=${v}.${sign(v)}; HttpOnly;${secure} SameSite=Lax; Path=/; Max-Age=${DAYS * 86400}`;
 }
 
+/** The shop this visitor's (valid) preview pass is for, if any. */
+export function passStoreId(req: Request): number | null {
+  const raw = (req.headers.get("cookie") ?? "").split(/;\s*/).find((c) => c.startsWith(`${PASS}=`))?.slice(PASS.length + 1);
+  const id = Number(raw?.split(".")[0]);
+  return id > 0 && hasPass(req, id) ? id : null;
+}
+
+/**
+ * One shared web address for every shop that isn't sold yet (PREVIEW_HOST, e.g. clothes-shops.up.railway.app).
+ * Hosts like Railway limit how many addresses one site may have, so unsold shops share this one:
+ * the visitor's login decides which shop it shows. A sold shop (no preview lock) uses its own domain.
+ */
+export function previewHost(): string | null {
+  const h = (process.env.PREVIEW_HOST ?? "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/[/:].*$/, "");
+  return h || null;
+}
+
 export function hasPass(req: Request, storeId: number): boolean {
   const raw = (req.headers.get("cookie") ?? "").split(/;\s*/).find((c) => c.startsWith(`${PASS}=`))?.slice(PASS.length + 1);
   if (!raw) return false;
@@ -95,6 +112,11 @@ export function makeHandover(storeId: number, token: string): void {
   const now = Date.now();
   for (const [k, v] of handovers) if (v.expires < now) handovers.delete(k);
   handovers.set(token, { storeId, expires: now + 60_000 });
+}
+/** The shop a login link is for, without using it up (the shared preview address needs it to pick the shop). */
+export function peekHandover(token: string | null): number | null {
+  const h = token ? handovers.get(token) : undefined;
+  return h && h.expires > Date.now() ? h.storeId : null;
 }
 export function useHandover(token: string | null, storeId: number): boolean {
   const h = token ? handovers.get(token) : undefined;
