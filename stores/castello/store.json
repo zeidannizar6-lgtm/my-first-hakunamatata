@@ -1,0 +1,590 @@
+{
+  "slug": "castello",
+  "autoUpdate": true,
+  "name": "Castello",
+  "defaultLocale": "en",
+  "domains": [],
+  "ownerEmail": "owner@castello.local",
+  "logo": "logo.png",
+  "theme": {
+    "primary": "#2a2019",
+    "accent": "#8b6a3e",
+    "bg": "#f5f0e8",
+    "text": "#2a2019",
+    "fontHeading": "marcellus",
+    "fontBody": "jost",
+    "radius": "soft",
+    "heroStyle": "arch",
+    "fontArHeading": "elmessiri",
+    "fontArBody": "plexar",
+    "headerStyle": "line",
+    "logoPlace": "center",
+    "footerStyle": "dark",
+    "cardStyle": "plain",
+    "imageHover": "swap",
+    "buttonStyle": "solid",
+    "spacing": "airy",
+    "cardShape": "portrait",
+    "motion": "full",
+    "darkMode": "switch",
+    "iconStyle": "thin",
+    "socialStyle": "brand",
+    "fx3d": [
+      "tilt",
+      "ring",
+      "depth",
+      "float"
+    ],
+    "sectionsV": 2,
+    "homeSections": [
+      "features",
+      "intro",
+      "categories",
+      "collections",
+      "rail",
+      "best",
+      "lookbook",
+      "b_perks",
+      "service",
+      "reviews",
+      "insta"
+    ],
+    "homeBlocks": [
+      {
+        "id": "perks",
+        "kind": "features",
+        "col": "",
+        "textAr": "بطاقات هدايا | بتصميم كاستيلو، تُستخدم أونلاين أو في المحل\nنقاط مع كل طلب | كل ₪100 = نقطة، و5 نقاط تخصم ₪50\nإطلالة العريس | بدلة وتنسيق كامل ليومك الكبير\nواتساب | ردّ سريع على كل سؤال",
+        "textEn": "Gift cards | Designed by Castello, use online or in store\nCredits on every order | Every ₪100 = 1 credit; 5 credits take ₪50 off\nThe groom's look | A suit and the full outfit for your big day\nWhatsApp | Quick answers to every question"
+      }
+    ],
+    "sectionStyles": {
+      "best": {
+        "bg": "color",
+        "color": "#ece4d8",
+        "pad": "l",
+        "align": "start"
+      },
+      "b_perks": {
+        "bg": "color",
+        "color": "#2a2019",
+        "pad": "m",
+        "align": "center"
+      },
+      "reviews": {
+        "bg": "color",
+        "color": "#ece4d8",
+        "pad": "l",
+        "align": "center"
+      }
+    }
+  },
+  "settings": {
+    "whatsapp": "+970 56-965-6319",
+    "phone": "+970 56-965-6319",
+    "instagram": "castello.men_ps",
+    "addressAr": "بيت جالا – شارع العذراء مريم (شارع كنيسة العذراء)، بجانب صالون أورسولا",
+    "addressEn": "Beit Jala, Virgin Mary Street (Al-Adra Church St.), next to Ursula salon",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Castello+Men%27s+Fashion+Beit+Jala",
+    "hoursAr": "الإثنين – السبت: 11:00 صباحاً – 9:30 مساءً\nالأحد: مغلق",
+    "hoursEn": "Mon – Sat: 11am – 9:30pm\nSunday: closed",
+    "mapQuery": "Castello Men's Fashion, Beit Jala",
+    "giftCardsOn": true,
+    "giftAmounts": [
+      10000,
+      20000,
+      30000,
+      50000
+    ],
+    "giftCustomMin": 5000,
+    "giftCustomMax": 200000,
+    "giftMonths": 12,
+    "creditsOn": true,
+    "creditEvery": 10000,
+    "creditRedeemN": 5,
+    "creditRedeemValue": 5000,
+    "giftShelf": [
+      {
+        "id": "xmas",
+        "nameAr": "بطاقة هدية الكريسماس",
+        "nameEn": "Christmas gift card",
+        "design": "festive",
+        "amount": 30000,
+        "on": true
+      },
+      {
+        "id": "gold",
+        "nameAr": "البطاقة الذهبية",
+        "nameEn": "The golden card",
+        "design": "foil",
+        "amount": 50000,
+        "on": true
+      },
+      {
+        "id": "any",
+        "nameAr": "بطاقة هدية بالمبلغ الذي تختاره",
+        "nameEn": "Gift card, any amount",
+        "design": "brand",
+        "amount": 0,
+        "on": true
+      }
+    ],
+    "facebook": "https://www.facebook.com/profile.php?id=100084409741283",
+    "season": "christmas-3",
+    "seasonUntil": "2027-01-08",
+    "seasonTextAr": "بهالأعياد، أناقتك إلها عنوان… كاستيلو!",
+    "seasonTextEn": "Merry Christmas: dress to impress with Castello!"
+  },
+  "zones": [
+    {
+      "cityAr": "بيت جالا، بيت لحم، بيت ساحور",
+      "cityEn": "Beit Jala, Bethlehem, Beit Sahour",
+      "fee": 1000
+    },
+    {
+      "cityAr": "الخليل",
+      "cityEn": "Hebron",
+      "fee": 2000
+    },
+    {
+      "cityAr": "رام الله والبيرة",
+      "cityEn": "Ramallah & Al-Bireh",
+      "fee": 2000
+    },
+    {
+      "cityAr": "القدس",
+      "cityEn": "Jerusalem",
+      "fee": 3000
+    },
+    {
+      "cityAr": "نابلس، جنين، طولكرم",
+      "cityEn": "Nablus, Jenin, Tulkarm",
+      "fee": 3000
+    },
+    {
+      "cityAr": "الداخل (أراضي 48)",
+      "cityEn": "Inside 1948 areas",
+      "fee": 7000
+    }
+  ],
+  "pages": {
+    "hero_image": "hero-hd.jpg",
+    "hero_title": {
+      "ar": "فنّ الأناقة\nبتوقيع كاستيلو",
+      "en": "The art\nof elegance"
+    },
+    "hero_subtitle": {
+      "ar": "بدلات وبليزرات ومعاطف رجالية فاخرة، من محلنا في بيت جالا إلى باب بيتك.",
+      "en": "Fine suits, blazers and coats for men, from our Beit Jala shop to your door."
+    },
+    "home_intro": {
+      "ar": "قطع رجالية مختارة بعناية، من البدلة الكلاسيكية للبليزر الصوف والمعطف الشتوي، مع تنسيق بيكمّل إطلالتك. لأن الأناقة مش مجرد اختيار… الأناقة أسلوب حياة.",
+      "en": "Carefully chosen menswear, from the classic suit to the wool blazer and the winter coat, styled to finish your look. Because elegance isn't just a choice, it's a way of life."
+    },
+    "about_body": {
+      "ar": "كاستيلو للأزياء الرجالية: خيارك الأفضل للجودة العالية.\n\nنختار تشكيلاتنا بين الأنيق والكاجوال: بدلات دبل بريست من الصوف، بليزرات، معاطف شتوية، بلايز ياقة عالية وأحذية، ونجهّز العرسان بإطلالة كاملة ليومهم الكبير.\n\nزورونا في بيت جالا، شارع العذراء مريم بجانب صالون أورسولا، من الإثنين للسبت من 11 الصبح لـ 9:30 المسا، أو اطلبوا أونلاين ونوصل لجميع المناطق.",
+      "en": "Castello Men's Fashion: your best choice for high quality.\n\nWe choose our collections across elegant and casual: double-breasted wool suits, blazers, winter coats, high-neck knits and shoes, and we dress grooms in a complete look for their big day.\n\nVisit us in Beit Jala, on Virgin Mary Street next to Ursula salon, Monday to Saturday from 11am to 9:30pm, or order online and we deliver everywhere."
+    },
+    "about_image": "browncoat-1.jpg",
+    "announcement": {
+      "ar": "توصيل لجميع المناطق · الدفع عند الاستلام · بطاقات هدايا كاستيلو · إطلالات العرسان",
+      "en": "Delivery to all areas · Cash on delivery · Castello gift cards · Grooms' looks"
+    },
+    "lookbook_title": {
+      "ar": "أناقة\nبتحكي عنك",
+      "en": "Elegance that\nspeaks for itself"
+    },
+    "lookbook_body": {
+      "ar": "من فخامة خامة الصوف إلى أناقة التفاصيل: بليزر وبنطلون وحذاء، إطلالة شتوية متكاملة.",
+      "en": "From the richness of the wool to the finish of every detail: blazer, trousers and shoes, a complete winter look."
+    },
+    "lookbook_image": "lookbook-hd.jpg",
+    "service_title": {
+      "ar": "إطلالة العريس من كاستيلو",
+      "en": "The groom's look, by Castello"
+    },
+    "service_body": {
+      "ar": "بدلة وقميص وكرافتة وحذاء ليوم عرسك.\nبدلة كلاسيكية أو دبل بريست، ونجهّز إطلالتك كاملة من الراس للحذاء.\nزورونا أو احجزوا موعدكم على واتساب.",
+      "en": "Suit, shirt, tie and shoes for your wedding day.\nClassic or double-breasted, we put your whole look together, head to toe.\nVisit us or book a time on WhatsApp."
+    },
+    "service_image": "dbsuit-2.jpg",
+    "about_tagline": {
+      "ar": "خيارك الأفضل للجودة العالية: أزياء رجالية أنيقة وكاجوال في بيت جالا.",
+      "en": "Your best choice for high quality: elegant and casual menswear in Beit Jala."
+    }
+  },
+  "categories": [
+    {
+      "slug": "coats",
+      "ar": "معاطف",
+      "en": "Coats"
+    },
+    {
+      "slug": "blazers",
+      "ar": "بليزرات",
+      "en": "Blazers"
+    },
+    {
+      "slug": "suits",
+      "ar": "بدلات",
+      "en": "Suits"
+    }
+  ],
+  "products": [
+    {
+      "category": "suits",
+      "ar": "بدلة صوف دبل بريست مقلّمة",
+      "en": "Double-breasted pinstripe wool suit",
+      "descAr": "بدلة صوف دبل بريست بخطوط ناعمة وياقة عريضة، بتصميم كلاسيكي راقٍ يجمع الفخامة والأناقة. إطلالة العيد والمناسبات.",
+      "descEn": "Double-breasted wool suit with a fine stripe and wide lapels: a refined classic cut for the holidays and special occasions.",
+      "price": 65000,
+      "sizes": [
+        "46",
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "بني غامق"
+      ],
+      "photos": [
+        {
+          "file": "dbsuit-1.jpg",
+          "color": "بني غامق"
+        },
+        {
+          "file": "dbsuit-2.jpg",
+          "color": "بني غامق"
+        }
+      ]
+    },
+    {
+      "category": "coats",
+      "ar": "معطف صوف دبل بريست",
+      "en": "Double-breasted wool overcoat",
+      "descAr": "معطف صوف طويل دبل بريست بأزرار مزدوجة، دافئ وأنيق فوق البدلة أو مع بلوزة ياقة عالية.",
+      "descEn": "Long double-breasted wool overcoat: warm and sharp over a suit or a high-neck knit.",
+      "price": 45000,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "بني غامق"
+      ],
+      "photos": [
+        {
+          "file": "browncoat-1.jpg",
+          "color": "بني غامق"
+        },
+        {
+          "file": "browncoat-2.jpg",
+          "color": "بني غامق"
+        }
+      ]
+    },
+    {
+      "category": "coats",
+      "ar": "معطف بياقة فرو",
+      "en": "Coat with faux-fur shawl collar",
+      "descAr": "معطف صوف دبل بريست بياقة فرو ناعمة، للدفء الكامل بأيام البرد مع لمسة فخامة.",
+      "descEn": "Double-breasted wool coat with a soft faux-fur shawl collar: full warmth on cold days, with a touch of luxury.",
+      "price": 48000,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "بني"
+      ],
+      "photos": [
+        {
+          "file": "furcoat-1.jpg",
+          "color": "بني"
+        },
+        {
+          "file": "furcoat-2.jpg",
+          "color": "بني"
+        }
+      ]
+    },
+    {
+      "category": "coats",
+      "ar": "معطف صوف عاجي دبل بريست",
+      "en": "Ivory double-breasted wool coat",
+      "descAr": "معطف صوف بلون عاجي وأزرار بنية، قطعة بتخطف الأنظار بأجواء الأعياد.",
+      "descEn": "Ivory wool coat with brown buttons: a piece that turns heads all through the holidays.",
+      "price": 45000,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "عاجي"
+      ],
+      "photos": [
+        {
+          "file": "ivorycoat-1.jpg",
+          "color": "عاجي"
+        },
+        {
+          "file": "ivorycoat-2.jpg",
+          "color": "عاجي"
+        }
+      ]
+    },
+    {
+      "category": "coats",
+      "ar": "معطف صوف أسود",
+      "en": "Black wool overcoat",
+      "descAr": "معطف صوف أسود بقصّة مستقيمة، ينسّق مع البدلة والكرافتة أو مع بنطلون شينو.",
+      "descEn": "Straight-cut black wool overcoat that works with a suit and tie or with chinos.",
+      "price": 42000,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "blackcoat-1.jpg",
+          "color": "أسود"
+        },
+        {
+          "file": "blackcoat-2.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "coats",
+      "ar": "معطف صوف بياقة مرفوعة",
+      "en": "Stand-collar wool coat",
+      "descAr": "معطف صوف لون موكا بياقة مرفوعة، مثالي مع بلوزة ياقة عالية سوداء.",
+      "descEn": "Mocha wool coat with a stand collar, perfect over a black high-neck knit.",
+      "price": 42000,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "موكا"
+      ],
+      "photos": [
+        {
+          "file": "mochacoat-1.jpg",
+          "color": "موكا"
+        },
+        {
+          "file": "mochacoat-2.jpg",
+          "color": "موكا"
+        }
+      ]
+    },
+    {
+      "category": "coats",
+      "ar": "جاكيت صوف كريمي",
+      "en": "Cream wool car coat",
+      "descAr": "جاكيت صوف قصير بلون كريمي وياقة مبطنة بنقشة، دافئ وخفيف للمشاوير.",
+      "descEn": "Short cream wool coat with a patterned under-collar: warm and light for everyday.",
+      "price": 38000,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "كريمي"
+      ],
+      "photos": [
+        {
+          "file": "creamcoat-1.jpg",
+          "color": "كريمي"
+        },
+        {
+          "file": "creamcoat-2.jpg",
+          "color": "كريمي"
+        }
+      ]
+    },
+    {
+      "category": "blazers",
+      "ar": "بليزر صوف دبل بريست خمري",
+      "en": "Burgundy double-breasted wool blazer",
+      "descAr": "بليزر صوف خمري دبل بريست بملمس ناعم، مع بلوزة ياقة عالية بيضاء لإطلالة سهرة.",
+      "descEn": "Soft burgundy double-breasted wool blazer; wear it with a white high-neck knit for evenings.",
+      "price": 36000,
+      "sizes": [
+        "46",
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "خمري"
+      ],
+      "photos": [
+        {
+          "file": "burgundy-1.jpg",
+          "color": "خمري"
+        },
+        {
+          "file": "burgundy-2.jpg",
+          "color": "خمري"
+        }
+      ]
+    },
+    {
+      "category": "blazers",
+      "ar": "بليزر صوف بني",
+      "en": "Brown wool blazer",
+      "descAr": "الـ Wool Blazer: دفء وفخامة وتفاصيل بتصنع الفرق. ينسّق مع بنطلون بيج وبلوزة ياقة عالية.",
+      "descEn": "The wool blazer: warmth, richness and details that make the difference. Pair it with beige trousers and a high-neck knit.",
+      "price": 32000,
+      "sizes": [
+        "46",
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "بني"
+      ],
+      "photos": [
+        {
+          "file": "brownblazer-1.jpg",
+          "color": "بني"
+        },
+        {
+          "file": "brownblazer-2.jpg",
+          "color": "بني"
+        }
+      ]
+    },
+    {
+      "category": "blazers",
+      "ar": "بليزر صوف رمادي فاتح",
+      "en": "Light grey wool blazer",
+      "descAr": "بليزر صوف رمادي فاتح بجيوب خارجية، ينسّق مع كرافتة وكنزة سحاب للشغل.",
+      "descEn": "Light grey wool blazer with patch pockets; wear it with a tie and a zip knit for work.",
+      "price": 32000,
+      "sizes": [
+        "46",
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "رمادي فاتح"
+      ],
+      "photos": [
+        {
+          "file": "greyblazer-1.jpg",
+          "color": "رمادي فاتح"
+        },
+        {
+          "file": "greyblazer-2.jpg",
+          "color": "رمادي فاتح"
+        }
+      ]
+    },
+    {
+      "category": "blazers",
+      "ar": "بليزر صوف مقلّم",
+      "en": "Pinstripe wool blazer",
+      "descAr": "بليزر صوف بلون الرمل بخطوط ناعمة وجيوب خارجية، مع بلوزة ياقة عالية بيضاء.",
+      "descEn": "Sand-coloured pinstripe wool blazer with patch pockets, over a white high-neck knit.",
+      "price": 32000,
+      "sizes": [
+        "46",
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "بيج"
+      ],
+      "photos": [
+        {
+          "file": "beigeblazer-1.jpg",
+          "color": "بيج"
+        },
+        {
+          "file": "beigeblazer-2.jpg",
+          "color": "بيج"
+        }
+      ]
+    }
+  ],
+  "designVersion": 4,
+  "collections": [
+    {
+      "slug": "christmas-looks",
+      "ar": "إطلالات الكريسماس",
+      "en": "Christmas looks",
+      "descAr": "لأن الكريسماس إله إطلالة خاصة: بدلات دبل بريست، بليزر خمري ومعاطف بتخطف الأنظار.",
+      "descEn": "Because Christmas deserves its own look: double-breasted suits, a burgundy blazer and coats that turn heads.",
+      "cover": "dbsuit-1.jpg",
+      "products": [
+        "Double-breasted pinstripe wool suit",
+        "Burgundy double-breasted wool blazer",
+        "Ivory double-breasted wool coat",
+        "Coat with faux-fur shawl collar"
+      ],
+      "onHome": true
+    },
+    {
+      "slug": "winter-2027",
+      "ar": "شتاء 2027",
+      "en": "Winter 2027",
+      "descAr": "معاطف صوف دافئة بقصّات كلاسيكية، الطبقة الأخيرة اللي بتكمّل الإطلالة.",
+      "descEn": "Warm wool coats in classic cuts: the last layer that finishes the look.",
+      "cover": "furcoat-1.jpg",
+      "products": [
+        "Double-breasted wool overcoat",
+        "Black wool overcoat",
+        "Stand-collar wool coat",
+        "Cream wool car coat"
+      ],
+      "onHome": true
+    },
+    {
+      "slug": "wool-blazers",
+      "ar": "تشكيلة البليزر الصوف",
+      "en": "The wool blazer edit",
+      "descAr": "بليزرات صوف بألوان الشتاء، للشغل وللسهرات.",
+      "descEn": "Wool blazers in winter colours, for work and evenings out.",
+      "cover": "beigeblazer-1.jpg",
+      "products": [
+        "Brown wool blazer",
+        "Light grey wool blazer",
+        "Pinstripe wool blazer",
+        "Burgundy double-breasted wool blazer"
+      ],
+      "onHome": true
+    }
+  ]
+}

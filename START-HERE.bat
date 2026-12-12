@@ -49,6 +49,7 @@ REM 4. Load any new store folders (stores\<name>\store.json)
 call bun src/seed/import-store.ts --all stores
 REM Demo orders + a staff login so the control panel has something to show (only fills empty stores)
 call bun src/seed/demo-activity.ts alhafiri
+call bun src/seed/demo-activity.ts castello
 
 REM 5. Create your operator login the first time
 if not exist "operator-login.txt" (
@@ -67,12 +68,15 @@ echo     operator  -^> your panel with all the shops
 echo     owner     -^> that shop's full panel
 echo     staff     -^> that shop's simple panel
 echo     al-hafiri -^> the Al Hafiri shop as a customer (private until sold)
+echo     castello  -^> the Castello shop as a customer (private until sold)
 echo.
 echo   Demo shop:       http://demo.localhost:3000
 echo   Al Hafiri:       http://alhafiri.localhost:3000
+echo   Castello:        http://castello.localhost:3000
 echo.
 echo   Logins are saved in demo-login.txt, operator-login.txt
-echo   stores\alhafiri\owner-login.txt and stores\alhafiri\staff-login.txt
+echo   and in each shop folder: stores\alhafiri\ and stores\castello\
+echo   (owner-login.txt and staff-login.txt)
 echo.
 echo   To stop the website, close this window.
 echo  -----------------------------------------------
