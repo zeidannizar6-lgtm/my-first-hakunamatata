@@ -363,6 +363,18 @@ ${store.settings.proofPopups && !/^\/(checkout|cart|order|pay)/.test(path) ? htm
   });
 }
 
+/** Shown to the shop's owner and staff (panel and login) while the operator has paused the store. */
+export function panelPausedPage(store: Store, l: Locale): Response {
+  const doc = html`<!doctype html><html lang="${l}" dir="${dir(l)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>${store.name}</title><link rel="stylesheet" href="/assets/app.css?v=${assetVersion()}"><style>${raw(themeCss(store.theme, l))}</style></head>
+<body class="paused-page"><main class="paused-box">
+  <div class="logo">${logoMark(store)}</div>
+  <h1>${t(l, "paused.panel_title")}</h1>
+  <p>${t(l, "paused.panel_body")}</p>
+</main></body></html>`;
+  return new Response(render(doc), { status: 403, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+
 /** Shown to shoppers while the operator has paused a store. */
 export function pausedPage(store: Store, l: Locale): Response {
   const wa = store.settings.whatsapp ? waLink(store.settings.whatsapp, "") : null;

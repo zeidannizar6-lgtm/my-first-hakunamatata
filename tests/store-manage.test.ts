@@ -132,18 +132,49 @@ test("deleting a store removes its data, photos and logins, keeps the others, an
   expect(db.query("SELECT 1 FROM stores WHERE slug = 'alpha'").get()).toBeNull();
 });
 
-test("a paused store shows shoppers a 'back soon' page; its control panel still works", async () => {
+test("pausing a store stops everything: the shop, the owner's and staff panels, their logins and the AI connection; only the operator gets in", async () => {
   const { db, s } = await source();
   const app = createApp(db);
+  const H = "alpha.localhost";
+  const owner = await createUser(db, { storeId: s.id, email: "boss@alpha.local", password: "owner-pass-123", role: "owner" });
+  const staff = await createUser(db, { storeId: s.id, email: "help@alpha.local", password: "staff-pass-123", role: "owner", access: "staff" });
+  const opUser = await createUser(db, { storeId: null, email: "op@site.local", password: "operator-pass-1", role: "operator" });
+  const cookieFor = (id: string) => ({ headers: { cookie: `sid=${id}` }, redirect: "manual" as const });
+  const ownerS = createSession(db, owner), staffS = createSession(db, staff), opS = createSession(db, opUser, { impersonatedStoreId: s.id });
+  const login = (email: string, password: string) => { const fd = new FormData(); fd.set("email", email); fd.set("password", password);
+    return request(app, "/login", { method: "POST", body: fd, redirect: "manual" }, "admin.localhost"); };
   setStoreStatus(db, s.id, "paused");
-  const res = await request(app, "/?lang=en", {}, "alpha.localhost");
+
+  // shoppers: the back-soon page
+  const res = await request(app, "/?lang=en", {}, H);
   expect(res.status).toBe(503);
-  const html = await res.text();
-  expect(html).toContain("Alpha");
-  expect(html).toContain("back soon");
-  expect((await request(app, "/admin/login", {}, "alpha.localhost")).status).toBe(200);
+  expect(await res.text()).toContain("back soon");
+  // owner and staff: no panel, not even with a session they already had, and no shop preview
+  for (const sess of [ownerS, staffS]) {
+    for (const p of ["/admin", "/admin/products", "/admin/orders"]) {
+      const r = await request(app, p + "?lang=en", cookieFor(sess.id), H);
+      expect(`${p} ${r.status}`).toBe(`${p} 403`);
+      expect(await r.text()).toContain("This shop is paused");
+    }
+    expect((await request(app, "/", cookieFor(sess.id), H)).status).toBe(503);
+  }
+  expect((await request(app, "/admin/login", {}, H)).status).toBe(403);
+  // the one login page says it's paused instead of letting them in (after a correct password only)
+  const r1 = await login("boss@alpha.local", "owner-pass-123");
+  expect(r1.status).toBe(403);
+  expect(await r1.text()).toContain("This shop is paused");
+  expect((await login("help@alpha.local", "staff-pass-123")).status).toBe(403);
+  expect((await login("boss@alpha.local", "wrong-password")).status).toBe(401);
+  // the AI connection is off
+  expect((await request(app, "/mcp", { method: "POST", body: "{}", headers: { "content-type": "application/json" } }, H)).status).toBe(403);
+  // the operator can still open the panel and look at the shop
+  expect((await request(app, "/admin", cookieFor(opS.id), H)).status).toBe(200);
+  expect((await request(app, "/", cookieFor(opS.id), H)).status).toBe(200);
+
   setStoreStatus(db, s.id, "live");
-  expect((await request(app, "/", {}, "alpha.localhost")).status).toBe(200);
+  expect((await request(app, "/", {}, H)).status).toBe(200);
+  expect((await request(app, "/admin", cookieFor(ownerS.id), H)).status).toBe(200);
+  expect((await login("boss@alpha.local", "owner-pass-123")).status).toBe(303);
 });
 
 test("domain check compares the domain's address with this server's", async () => {

@@ -116,12 +116,17 @@ test("staff limits: they can't cancel orders and their in-store discount is capp
   expect(ok.status).toBe(303);
 });
 
-test("the owner and staff can still see their own shop while it's paused; shoppers can't", async () => {
+test("when the plan has ended the owner and staff still see their own shop; when the operator pauses it they don't", async () => {
   const env = await setup();
-  env.db.query("UPDATE stores SET status = 'paused' WHERE id = ?").run(env.store.id);
+  env.db.query("UPDATE stores SET paid_until = '2020-01-01' WHERE id = ?").run(env.store.id);
   expect((await request(env.app, "/", {}, "alpha.localhost")).status).toBe(503);
   const seen = await request(env.app, "/?lang=en", { headers: { cookie: env.owner.cookie } }, "alpha.localhost");
   expect(seen.status).toBe(200);
   expect(await seen.text()).toContain("only you");
   expect((await request(env.app, "/", { headers: { cookie: env.staff.cookie } }, "alpha.localhost")).status).toBe(200);
+  env.db.query("UPDATE stores SET paid_until = NULL, status = 'paused' WHERE id = ?").run(env.store.id);
+  for (const c of [env.owner.cookie, env.staff.cookie]) {
+    expect((await request(env.app, "/", { headers: { cookie: c } }, "alpha.localhost")).status).toBe(503);
+    expect((await request(env.app, "/admin", { headers: { cookie: c } }, "alpha.localhost")).status).toBe(403);
+  }
 });

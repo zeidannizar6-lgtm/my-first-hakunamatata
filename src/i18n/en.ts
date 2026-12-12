@@ -270,6 +270,8 @@ export const en = {
   "font.not_font": "This file isn't a font. Use a .woff2, .woff, .ttf or .otf file.",
   "font.too_big": "Font files can be up to 3 MB.",
   "font.too_many": "You can keep up to 8 fonts. Delete one first.",
+  "paused.panel_title": "This shop is paused",
+  "paused.panel_body": "The shop, its control panel and its AI connection are paused for now. Nothing has been deleted. Please contact us to open it again.",
   "paused.title": "We'll be back soon",
   "paused.body": "The shop is closed for a short while. Message us on WhatsApp in the meantime.",
   "store.count#one": "{n} piece",

@@ -6,7 +6,7 @@ import { previewPage } from "./pages/admin/preview";
 import { isOpen } from "./stores/billing";
 import { stockHistoryPage } from "./pages/admin/stock-history";
 import { reportsPage, ordersCsv, productsCsv, customersCsv, customersPage } from "./pages/admin/reports";
-import { pausedPage } from "./render/layout";
+import { pausedPage, panelPausedPage } from "./render/layout";
 import { classifyVisit, pageKind, recordVisit, startVisitFlusher } from "./reports/visits";
 import type { Database } from "bun:sqlite";
 import nodePath, { dirname, join, resolve } from "node:path";
@@ -278,7 +278,7 @@ export function createApp(db: Database) {
         const s = getSession(db, req);
         const fromSession = s ? (s.user.role === "owner" ? s.user.storeId : s.impersonatedStoreId) ?? null : null;
         const id = url.pathname === "/enter-shop" ? peekHandover(t)
-          : url.pathname === "/admin/enter" ? (handoffs.get(t ?? "")?.storeId ?? null)
+          : url.pathname === "/admin/enter" || url.pathname === "/admin/impersonate" ? (handoffs.get(t ?? "")?.storeId ?? null)
           : url.pathname.startsWith("/admin") || url.pathname.startsWith("/mcp") ? fromSession ?? passStoreId(req)
           : passStoreId(req) ?? fromSession;
         store = id ? getStoreById(db, id) : null;
@@ -315,8 +315,20 @@ export function createApp(db: Database) {
         return serveStatic(uploadDir(), rel, 31536000, req);
       }
 
+      // Paused by the operator: everything stops for everyone but the operator: the shop, the owner's and
+      // staff panels and the AI connection. (Only the panel's entry links still work, so the operator can get in.)
+      if (store.status === "paused" && url.pathname !== "/robots.txt" && url.pathname !== "/admin/enter" && url.pathname !== "/admin/impersonate") {
+        const s = getSession(db, req);
+        const operator = !!s && s.user.role === "operator" && s.impersonatedStoreId === store.id;
+        if (!operator) {
+          const l = pickLocale(req, store.defaultLocale);
+          if (url.pathname.startsWith("/mcp")) return Response.json({ error: "This shop is paused." }, { status: 403, headers: { "cache-control": "no-store" } });
+          return url.pathname.startsWith("/admin") ? panelPausedPage(store, l) : pausedPage(store, l);
+        }
+        if (!url.pathname.startsWith("/admin")) store.closedPreview = true;
+      }
       if (!isOpen(store) && !url.pathname.startsWith("/admin") && !url.pathname.startsWith("/mcp") && url.pathname !== "/robots.txt") {
-        // the shop's own team still sees it (to set it up or check it), with a note; shoppers get the back-soon page
+        // plan ended: the shop's own team still sees it (to set it up or check it), with a note; shoppers get the back-soon page
         const s = getSession(db, req);
         const team = s && ((s.user.role === "owner" && s.user.storeId === store.id) || (s.user.role === "operator" && s.impersonatedStoreId === store.id));
         if (!team) return pausedPage(store, pickLocale(req, store.defaultLocale));

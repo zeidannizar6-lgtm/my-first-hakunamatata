@@ -47,7 +47,7 @@ Tip: if the AI connection is on, you can add many products quickly by giving Cla
 
 Add the domain on the store's **Domains and copies** page, then add the A record it shows at the domain company (the **Hosting** page lists every record). Press **Check DNS** to see when it points to the server. Within a few minutes of DNS working, the site loads with HTTPS.
 
-Tip: **Pause the shop** on the same page while you're still filling it in; shoppers see a "back soon" page.
+Tip: **Pause the shop** on the same page to stop everything, for example when a client stops paying: shoppers see a "back soon" page, and the owner and staff can't log in, use the control panel or the AI connection. Only you can still open its panel. Nothing is deleted. (To hide a shop that isn't sold yet, use its private preview login instead.)
 
 ## 5. Hand it over
 

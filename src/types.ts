@@ -108,7 +108,7 @@ export type Store = {
   id: number;
   slug: string;
   name: string;
-  /** "paused" = shoppers see a back-soon page; the control panel still works. */
+  /** "paused" = everything stops (shop, owner and staff panels, AI connection); only the operator can still open the panel. */
   status?: "live" | "paused";
   /** Billing: plan name and the last paid day (YYYY-MM-DD, null = no end). */
   plan?: string;

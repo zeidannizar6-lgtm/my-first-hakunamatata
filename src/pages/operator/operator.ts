@@ -182,6 +182,7 @@ export function operatorRouter(): Router {
       const good = (await verifyPassword(password, pl?.hash ?? DUMMY)) && !!pl;
       const st = good ? getStoreById(ctx.db, pl!.storeId) : null;
       if (!st) { recordLoginFailure(key); return loginForm(wrongShop, 401, email); }
+      if (st.status === "paused") return loginForm(PAUSED_MSG, 403, email);
       const token = randomToken();
       makeHandover(st.id, token);
       return redirect(storeUrl(ctx.db, st, `/enter-shop?t=${token}`));
@@ -196,6 +197,7 @@ export function operatorRouter(): Router {
     }
     const st = u.store_id ? getStoreById(ctx.db, u.store_id) : null;
     if (!st) { recordLoginFailure(key); return loginForm(wrong, 401, email); }
+    if (st.status === "paused") return loginForm(PAUSED_MSG, 403, email);
     const sess = createSession(ctx.db, u.id);
     const token = randomToken();
     handoffs.set(token, { sessionId: sess.id, storeId: st.id, expires: Date.now() + 60_000, next: "/admin" });
@@ -228,6 +230,9 @@ export function operatorRouter(): Router {
 }
 
 /** Store-host side of impersonation: trades a one-time token for a session cookie on this store's domain. */
+/** What the one login page says to a shop's owner, staff or preview visitor while the operator has paused it. */
+const PAUSED_MSG = "This shop is paused. Please contact us to open it again. · هذا المتجر موقوف مؤقتاً. تواصل معنا لإعادة فتحه.";
+
 export function impersonateEnter(ctx: { db: Database; url: URL; store: Store }): Response {
   const t = ctx.url.searchParams.get("t") ?? "";
   const h = handoffs.get(t);

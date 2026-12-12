@@ -207,9 +207,9 @@ async function managePage(ctx: OpCtx, s: SessionInfo, st: Store, opts: { error?:
   <section class="a-card">
     <h2>Shop status</h2>
     ${st.status === "paused"
-      ? html`<p>The shop is <strong>paused</strong>. Shoppers see a "we'll be back soon" page with your WhatsApp button. The owner's panel still works.</p>
+      ? html`<p>The shop is <strong>paused</strong>. Everything is stopped: shoppers see a "we'll be back soon" page, and the owner and staff can't log in or use the control panel or the AI connection. Only you can still open its panel from here. Nothing is deleted.</p>
         <form method="post" action="/stores/${st.id}/status">${csrfField(s)}<input type="hidden" name="status" value="live"><button class="a-btn" type="submit">Open the shop again</button></form>`
-      : html`<p>The shop is <strong>live</strong>. Pause it while you set it up, or when a client stops paying. Nothing is deleted.</p>
+      : html`<p>The shop is <strong>live</strong>. Pausing it stops everything: the shop, the owner's and staff panels and the AI connection (useful when a client stops paying). Nothing is deleted.</p>
         <form method="post" action="/stores/${st.id}/status">${csrfField(s)}<input type="hidden" name="status" value="paused"><button class="a-btn a-ghost" type="submit">Pause the shop</button></form>`}
   </section>
 
@@ -507,7 +507,7 @@ export function registerManage(r: Router) {
   r.post("/stores/:id/status", withStore((ctx, _s, fd, st) => {
     const status = f(fd, "status", 10) === "paused" ? "paused" : "live";
     setStoreStatus(ctx.db, st.id, status);
-    return back(st, status === "paused" ? "Shop paused. Shoppers now see the back-soon page." : "Shop is live again.");
+    return back(st, status === "paused" ? "Shop paused. The shop, its owner and staff panels and its AI connection are all stopped." : "Shop is live again.");
   }));
   r.post("/stores/:id/delete", withStore((ctx, s, fd, st) => {
     if (f(fd, "confirm", 60) !== st.slug) return managePage(ctx, s, st, { error: `To delete, type the short id "${st.slug}" exactly.`, status: 400 });
