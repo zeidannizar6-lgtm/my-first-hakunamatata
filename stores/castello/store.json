@@ -31,7 +31,6 @@
     "socialStyle": "brand",
     "fx3d": [
       "tilt",
-      "ring",
       "depth",
       "float"
     ],
@@ -130,7 +129,7 @@
       }
     ],
     "facebook": "https://www.facebook.com/profile.php?id=100084409741283",
-    "season": "christmas-6",
+    "season": "",
     "seasonUntil": "2027-01-08",
     "seasonTextAr": "بهالأعياد، أناقتك إلها عنوان… كاستيلو!",
     "seasonTextEn": "Merry Christmas: dress to impress with Castello!"

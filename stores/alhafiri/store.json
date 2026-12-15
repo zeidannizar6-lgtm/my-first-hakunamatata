@@ -31,7 +31,6 @@
     "socialStyle": "brand",
     "fx3d": [
       "tilt",
-      "ring",
       "depth",
       "float"
     ],
@@ -132,7 +131,7 @@
       }
     ],
     "facebook": "Al.Hafiri",
-    "season": "christmas-6",
+    "season": "",
     "seasonUntil": "2027-01-08",
     "seasonTextAr": "كريسماس الحفيري… تنوع أكبر، خيارات أكثر!",
     "seasonTextEn": "Christmas at Al Hafiri: more variety, more choice!"

@@ -13,7 +13,27 @@ export function openDb(path: string): Database {
   if (path !== ":memory:") db.exec("PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;");
   db.exec(SCHEMA);
   migrate(db);
+  oneTimeChanges(db);
   return db;
+}
+
+/** Changes asked for once, by name, applied a single time to the shops that exist. Each one touches only the
+ *  settings it names, so everything else a shop has saved (in its panel or the operator's) stays as it is. */
+function oneTimeChanges(db: Database): void {
+  db.exec("CREATE TABLE IF NOT EXISTS one_time_changes (name TEXT PRIMARY KEY, at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')))");
+  const run = (name: string, fn: () => void) => {
+    if (db.query("SELECT 1 FROM one_time_changes WHERE name = ?").get(name)) return;
+    db.transaction(() => { fn(); db.query("INSERT INTO one_time_changes (name) VALUES (?)").run(name); })();
+  };
+  // 15 Dec 2026: no seasonal style and no 3D carousel in any shop.
+  run("2026-12-15-no-season-no-ring", () => {
+    for (const r of db.query("SELECT id, settings_json s, theme_json t FROM stores").all() as { id: number; s: string; t: string }[]) {
+      const st = JSON.parse(r.s || "{}"), th = JSON.parse(r.t || "{}");
+      st.season = "";
+      if (Array.isArray(th.fx3d)) th.fx3d = th.fx3d.filter((x: string) => x !== "ring");
+      db.query("UPDATE stores SET settings_json = ?, theme_json = ? WHERE id = ?").run(JSON.stringify(st), JSON.stringify(th), r.id);
+    }
+  });
 }
 
 /** Small additive migrations for databases created by older versions. */

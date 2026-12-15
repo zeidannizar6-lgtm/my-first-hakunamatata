@@ -60,7 +60,7 @@
         "on": true
       }
     ],
-    "season": "christmas-6",
+    "season": "",
     "seasonUntil": "2027-01-08"
   },
   "zones": [
@@ -120,7 +120,6 @@
     "socialStyle": "brand",
     "fx3d": [
       "tilt",
-      "ring",
       "depth",
       "float"
     ],

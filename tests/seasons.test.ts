@@ -62,3 +62,20 @@ test("a light version draws its band live too; a past last day hides it; the pre
   expect(await shop(env, "/?season=halloween-4")).toContain("season-halloween");
   expect(await shop(env, "/?season=<script>")).not.toContain("<script>\"");
 });
+
+test("the one-time change turns off the season and the 3D carousel and nothing else, only once", async () => {
+  const { openDb } = await import("../src/db/index");
+  const { mkdtempSync } = await import("node:fs");
+  const path = mkdtempSync("/tmp/onetime-") + "/db.sqlite";
+  let db = openDb(path);
+  db.exec("DELETE FROM one_time_changes");
+  db.query("INSERT INTO stores (slug, name, theme_json, settings_json) VALUES ('x', 'X', ?, ?)").run(JSON.stringify({ primary: "#123456", fx3d: ["tilt", "ring", "float"] }), JSON.stringify({ season: "christmas-6", whatsapp: "0599" }));
+  db.close(); db = openDb(path);
+  const r = db.query("SELECT theme_json t, settings_json s FROM stores WHERE slug = 'x'").get() as any;
+  expect(JSON.parse(r.t)).toEqual({ primary: "#123456", fx3d: ["tilt", "float"] });
+  expect(JSON.parse(r.s)).toEqual({ season: "", whatsapp: "0599" });
+  // a shop that turns them back on keeps them on after the next start
+  db.query("UPDATE stores SET settings_json = ? WHERE slug = 'x'").run(JSON.stringify({ season: "christmas-6" }));
+  db.close(); db = openDb(path);
+  expect(JSON.parse((db.query("SELECT settings_json s FROM stores WHERE slug = 'x'").get() as any).s).season).toBe("christmas-6");
+});
