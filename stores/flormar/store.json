@@ -2,11 +2,11 @@
   "slug": "flormar",
   "autoUpdate": true,
   "name": "Flormar Beit Jala",
-  "defaultLocale": "ar",
+  "defaultLocale": "en",
   "domains": [],
   "ownerEmail": "owner@flormar.local",
   "logo": "logo.png",
-  "designVersion": 1,
+  "designVersion": 2,
   "settings": {
     "whatsapp": "+972 59-490-8757",
     "phone": "+972 59-490-8757",
@@ -114,7 +114,7 @@
     "spacing": "airy",
     "cardShape": "portrait",
     "motion": "full",
-    "darkMode": "switch",
+    "darkMode": "off",
     "iconStyle": "thin",
     "socialStyle": "brand",
     "fx3d": [

@@ -2,11 +2,11 @@
   "slug": "amigo",
   "autoUpdate": true,
   "name": "Amigo Stay-In Fashion",
-  "defaultLocale": "ar",
+  "defaultLocale": "en",
   "domains": [],
   "ownerEmail": "owner@amigo.local",
   "logo": "logo.png",
-  "designVersion": 1,
+  "designVersion": 2,
   "settings": {
     "whatsapp": "",
     "phone": "02-2777149",
@@ -114,7 +114,7 @@
     "spacing": "airy",
     "cardShape": "portrait",
     "motion": "full",
-    "darkMode": "switch",
+    "darkMode": "off",
     "iconStyle": "thin",
     "socialStyle": "brand",
     "fx3d": [

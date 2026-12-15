@@ -73,8 +73,8 @@ echo   LOG IN (everyone): http://localhost:3000
 echo     operator  -^> your panel with all the shops
 echo     owner     -^> that shop's full panel
 echo     staff     -^> that shop's simple panel
-echo     al-hafiri -^> the Al Hafiri shop as a customer (private until sold)
-echo     castello  -^> the Castello shop as a customer (private until sold)
+echo     al-hafiri -^> the Al Hafiri shop as a customer (password only online)
+echo     castello  -^> the Castello shop as a customer (password only online)
 echo     (each new shop has its own preview login in preview-logins.txt)
 echo.
 echo   Demo shop:       http://demo.localhost:3000
@@ -99,5 +99,7 @@ echo.
 
 start "" "http://localhost:3000"
 set NODE_ENV=development
+REM On this computer the shops open without the preview password (it is only used online)
+set PREVIEW_LOCK=off
 bun src/server.ts
 pause

@@ -26,7 +26,7 @@
     "spacing": "airy",
     "cardShape": "portrait",
     "motion": "full",
-    "darkMode": "switch",
+    "darkMode": "off",
     "iconStyle": "thin",
     "socialStyle": "brand",
     "fx3d": [
@@ -539,7 +539,7 @@
       ]
     }
   ],
-  "designVersion": 5,
+  "designVersion": 6,
   "collections": [
     {
       "slug": "christmas-looks",

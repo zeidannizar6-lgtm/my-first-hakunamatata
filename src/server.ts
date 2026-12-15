@@ -300,7 +300,7 @@ export function createApp(db: Database) {
         if (!useHandover(url.searchParams.get("t"), store.id)) return new Response("This link has expired. Log in again.", { status: 403 });
         return new Response(null, { status: 302, headers: { location: "/", "set-cookie": passCookie(store.id) } });
       }
-      if (!url.pathname.startsWith("/admin") && !url.pathname.startsWith("/mcp") && isLocked(db, store.id) && !hasPass(req, store.id)) {
+      if (!url.pathname.startsWith("/admin") && !url.pathname.startsWith("/mcp") && isLocked(db, store.id) && process.env.PREVIEW_LOCK !== "off" && !hasPass(req, store.id)) {
         const s = getSession(db, req);
         const team = s && ((s.user.role === "owner" && s.user.storeId === store.id) || (s.user.role === "operator" && s.impersonatedStoreId === store.id));
         if (!team) {

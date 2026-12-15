@@ -2,11 +2,11 @@
   "slug": "andrawos",
   "autoUpdate": true,
   "name": "Andrawos Bassous",
-  "defaultLocale": "ar",
+  "defaultLocale": "en",
   "domains": [],
   "ownerEmail": "owner@andrawos.local",
   "logo": "logo.png",
-  "designVersion": 1,
+  "designVersion": 2,
   "settings": {
     "whatsapp": "",
     "phone": "",
@@ -114,7 +114,7 @@
     "spacing": "airy",
     "cardShape": "portrait",
     "motion": "full",
-    "darkMode": "switch",
+    "darkMode": "off",
     "iconStyle": "thin",
     "socialStyle": "brand",
     "fx3d": [
