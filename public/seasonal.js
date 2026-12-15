@@ -13,6 +13,20 @@
   const rnd = (a, z) => a + Math.random() * (z - a);
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   if (still) b.classList.add("season-still");
+  // ---------- the live countdown in the Bethlehem night scene ----------
+  const cd = document.querySelector("[data-countdown]");
+  const clock = cd && cd.querySelector(".bn-clock");
+  if (clock) {
+    const [y, m, d] = cd.dataset.countdown.split("-").map(Number);
+    const target = Date.UTC(y, m - 1, d) - 2 * 3600e3; // midnight in Bethlehem (UTC+2 in winter)
+    const two = (n) => String(n).padStart(2, "0");
+    const run = () => {
+      const left = Math.max(0, target - Date.now());
+      const h = Math.floor(left / 3600e3) % 24, mi = Math.floor(left / 60e3) % 60, se = Math.floor(left / 1e3) % 60;
+      clock.textContent = `${two(h)}:${two(mi)}:${two(se)}`;
+    };
+    run(); setInterval(run, 1000);
+  }
 
   // ---------- the decorated band under the header: built to the page's width ----------
   const strip = document.querySelector(".season-strip");
@@ -120,8 +134,11 @@
   if (kind === "halloween") parts.forEach((p) => { p.x = rnd(0, W); });
   let shoot = null, butterflies = kind === "easter" ? [0, 1].map((i) => ({ t: rnd(0, 100), y: rnd(0.2, 0.55), c: i ? "#c9b5ea" : "#ffb703", s: rnd(0.9, 1.2) })) : [];
 
+  let wind = 0, gust = 0, gustT = 8;
+  const blow = (dt) => { gustT -= dt; if (gustT < 0) { gust = rnd(25, 60) * (Math.random() < 0.5 ? -1 : 1); gustT = rnd(9, 18); } gust *= Math.pow(0.55, dt); wind = Math.sin(performance.now() / 7000) * 8 + gust; };
   const snow = (p, dt) => {
-    p.y += (18 + 52 * p.z) * dt; p.sw += dt * (0.8 + p.z); p.x += Math.sin(p.sw) * 0.35 * p.z + 6 * dt;
+    p.y += (18 + 52 * p.z) * dt; p.sw += dt * (0.8 + p.z); p.x += Math.sin(p.sw) * 0.35 * p.z + (6 + wind) * p.z * dt;
+    if (p.x > W + 12) p.x = -10; else if (p.x < -12) p.x = W + 10;
     if (p.y > H + 10) Object.assign(p, make.christmas(true), { y: -10 });
     const r = (p.big ? 4.2 : 1.1 + 2.4 * p.z);
     g.globalAlpha = 0.45 + 0.55 * p.z;
@@ -195,6 +212,7 @@
     const dt = Math.min(0.05, (t - last) / 1000); last = t;
     if (!document.hidden) {
       g.clearRect(0, 0, W, H);
+      if (kind === "christmas") blow(dt);
       for (const p of parts) step(p, dt);
       if (kind === "ramadan") shooting(dt);
       if (kind === "easter") butterflies.forEach((f) => butterfly(f, dt));

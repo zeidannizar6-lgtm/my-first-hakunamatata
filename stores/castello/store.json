@@ -130,7 +130,7 @@
       }
     ],
     "facebook": "https://www.facebook.com/profile.php?id=100084409741283",
-    "season": "christmas-3",
+    "season": "christmas-6",
     "seasonUntil": "2027-01-08",
     "seasonTextAr": "بهالأعياد، أناقتك إلها عنوان… كاستيلو!",
     "seasonTextEn": "Merry Christmas: dress to impress with Castello!"
@@ -539,7 +539,7 @@
       ]
     }
   ],
-  "designVersion": 6,
+  "designVersion": 7,
   "collections": [
     {
       "slug": "christmas-looks",

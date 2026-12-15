@@ -5,11 +5,10 @@ import { syncAllStoreFolders, ensureStoreFiles } from "./stores/folder";
 import { previewPage } from "./pages/admin/preview";
 import { isOpen } from "./stores/billing";
 import { stockHistoryPage } from "./pages/admin/stock-history";
-import { visitorsPage, visitorsCsv } from "./pages/admin/visitors";
 import { reportsPage, ordersCsv, productsCsv, customersCsv, customersPage } from "./pages/admin/reports";
 import { pausedPage, panelPausedPage } from "./render/layout";
 import { classifyVisit, pageKind, recordVisit, startVisitFlusher } from "./reports/visits";
-import { logVisit } from "./reports/visit-log";
+import { logVisit, applyBeacon } from "./reports/visit-log";
 import type { Database } from "bun:sqlite";
 import nodePath, { dirname, join, resolve } from "node:path";
 import { mkdirSync } from "node:fs";
@@ -103,6 +102,14 @@ export function storeRouter(): Router {
     .get("/returns", returnsPage)
     .get("/credits", myCreditsPage)
     .post("/credits", creditsLookup)
+    .post("/__v", async (ctx: Ctx) => {
+      try {
+        const text = (await ctx.req.text()).slice(0, 2000);
+        const body = JSON.parse(text);
+        if (body && typeof body === "object" && !/(?:^|;\s*)sid=/.test(ctx.req.headers.get("cookie") ?? "")) applyBeacon(ctx.db, ctx.store.id, ctx.req, body);
+      } catch { /* a bad beacon is ignored */ }
+      return new Response(null, { status: 204 });
+    })
     .get("/gift-cards", giftCardsPage)
     .post("/gift-cards", giftCardsBuy)
     .post("/gift-cards/balance", giftBalance)
@@ -188,8 +195,6 @@ export function storeRouter(): Router {
     .post("/admin/settings/test-alert", alertsTest)
     .get("/admin/api/pulse", pulse)
     .get("/admin/reports", reportsPage)
-    .get("/admin/visitors", visitorsPage)
-    .get("/admin/visitors.csv", visitorsCsv)
     .get("/admin/reports/orders.csv", ordersCsv)
     .get("/admin/reports/products.csv", productsCsv)
     .get("/admin/reports/customers.csv", customersCsv)

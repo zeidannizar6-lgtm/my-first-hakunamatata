@@ -132,7 +132,7 @@
       }
     ],
     "facebook": "Al.Hafiri",
-    "season": "christmas-5",
+    "season": "christmas-6",
     "seasonUntil": "2027-01-08",
     "seasonTextAr": "كريسماس الحفيري… تنوع أكبر، خيارات أكثر!",
     "seasonTextEn": "Christmas at Al Hafiri: more variety, more choice!"
@@ -461,7 +461,7 @@
       ]
     }
   ],
-  "designVersion": 5,
+  "designVersion": 6,
   "collections": [
     {
       "slug": "winter-essentials",

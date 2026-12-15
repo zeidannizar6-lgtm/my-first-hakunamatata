@@ -784,3 +784,9 @@ body > .a-top nav.a-top-actions { gap: .3rem .8rem; }
 .a-heroes .a-choice-art svg { width: 72px; height: 48px; }
 .more-btn { margin-top: .6rem; }
 .o-inline { display: inline; } .o-inline .a-link { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: .85rem; color: var(--accent); }
+.a-hidden-tag { margin-inline-start: auto; font-size: .7rem; padding: 1px 6px; border-radius: 99px; background: rgba(255,255,255,.12); opacity: .8; }
+.o-access-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.o-access-group { border: 1px solid rgba(0,0,0,.1); border-radius: 12px; padding: 10px 14px 12px; margin: 0; }
+.o-access-group legend { padding: 0 6px; }
+.o-access-item { display: flex; gap: 8px; align-items: center; padding: 4px 0; font-size: .92rem; cursor: pointer; }
+.o-access-btns { margin-top: 12px; }

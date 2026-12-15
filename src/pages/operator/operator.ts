@@ -20,6 +20,23 @@ import { Router } from "../../router";
 import { page, redirect, form, f, op, storeDomains, storeUrl, parseDomains, loginForm, DUMMY, handoffs, type OpCtx } from "./shared";
 import { registerManage, newStoreStart, presetTheme, applyCopy, storeList, storeTabs } from "./manage-pages";
 import { HERO_LAYOUTS } from "../../render/hero-layouts";
+import { NAV_GROUPS, hiddenHrefs } from "../admin/shared";
+import { ta } from "../../i18n/admin";
+
+/** What the owner (and staff) see in the shop's control panel: every menu group and item, ticked = shown. */
+function panelAccess(st: Store | undefined, v: Record<string, string>): SafeHtml {
+  const hidden = v.panelHidden !== undefined ? new Set(v.panelHidden.split(",").filter(Boolean)) : st ? hiddenHrefs(st) : new Set<string>();
+  return html`<section class="a-card o-access" data-access><h2>Owner panel: what the owner can see</h2>
+    <p class="a-muted">Untick anything the shop owner and staff shouldn't see. Hidden sections disappear from their menu and their pages are blocked. You always see everything when you open the panel (hidden ones are marked).</p>
+    <input type="hidden" name="panelAccessForm" value="1">
+    <div class="o-access-grid">${NAV_GROUPS.map(([g, items]) => html`<fieldset class="o-access-group">
+      <legend><label><input type="checkbox" data-group ${items.every(([h]) => !hidden.has(h)) ? raw("checked") : ""}> <strong>${ta("en", g)}</strong></label></legend>
+      ${items.map(([h, key]) => html`<label class="o-access-item"><input type="checkbox" name="panelShow" value="${h}" ${hidden.has(h) ? "" : raw("checked")}> ${ta("en", key)}</label>`)}
+    </fieldset>`)}</div>
+    <p class="o-access-btns"><button type="button" class="a-btn a-ghost" data-access-all="1">Show all</button> <button type="button" class="a-btn a-ghost" data-access-all="0">Hide all</button></p>
+    <script>${raw(`(()=>{const r=document.querySelector('[data-access]');if(!r)return;const sync=()=>r.querySelectorAll('.o-access-group').forEach(g=>{const b=[...g.querySelectorAll('[name=panelShow]')],c=b.filter(x=>x.checked).length,h=g.querySelector('[data-group]');h.checked=c===b.length;h.indeterminate=c>0&&c<b.length});r.addEventListener('change',e=>{if(e.target.matches('[data-group]'))e.target.closest('fieldset').querySelectorAll('[name=panelShow]').forEach(x=>x.checked=e.target.checked);sync()});r.querySelectorAll('[data-access-all]').forEach(b=>b.addEventListener('click',()=>{r.querySelectorAll('[name=panelShow]').forEach(x=>x.checked=b.dataset.accessAll==='1');sync()}));sync()})()`)}</script>
+  </section>`;
+}
 
 /** Operator panel: runs on OPERATOR_HOST, separate from every store. English only (it's for the platform owner). */
 function storeForm(db: Database, s: SessionInfo, opts: { store?: Store; values?: Record<string, string>; error?: string; status?: number; from?: string | null }): Response {
@@ -68,6 +85,7 @@ function storeForm(db: Database, s: SessionInfo, opts: { store?: Store; values?:
         <label class="a-field"><span>Preview username</span><input name="previewUser" type="text" autocomplete="off" dir="ltr" placeholder="e.g. al-hafiri" value="${val("previewUser", st ? previewUsername(db, st.id) ?? "" : "")}"></label>
         <label class="a-field"><span>${st && previewUsername(db, st.id) ? "New preview password (leave empty to keep)" : "Preview password (at least 8 characters)"}</span><input name="previewPass" type="text" autocomplete="off" dir="ltr"></label>
       </div></section>
+    ${panelAccess(st, v)}
     <div class="a-actions a-sticky"><button class="a-btn" type="submit">${st ? "Save store" : "Create store"}</button></div>
   </form>`;
   return page(st ? st.name : "New store", body, opts.status ?? 200, s);
@@ -79,6 +97,10 @@ async function saveStore(ctx: OpCtx, s: SessionInfo, fd: FormData | null, existi
   values.plan = f(fd, "plan", 10);
   for (const k of ["start", "copyFrom", "p_design", "p_pages", "p_catalog", "p_zones", "p_codes"]) if (fd?.has(k)) values[k] = f(fd, k, 40);
   if (values.start === "copy") values.start = `copy:${values.copyFrom}`;
+  if (fd?.has("panelAccessForm")) {
+    const show = new Set(fd.getAll("panelShow").map(String));
+    values.panelHidden = NAV_GROUPS.flatMap(([, items]) => items.map(([h]) => h)).filter((h) => !show.has(h)).join(",");
+  }
   const fail = (error: string) => storeForm(ctx.db, s, { store: existing, values, error, status: 400 });
   const slug = existing?.slug ?? values.slug.toLowerCase();
   if (!values.name) return fail("Add a store name.");
@@ -128,6 +150,10 @@ async function saveStore(ctx: OpCtx, s: SessionInfo, fd: FormData | null, existi
       for (const z of DEFAULT_ZONES) createZone(ctx.db, id, z);
     } else {
       ctx.db.query("UPDATE stores SET name = ?, default_locale = ? WHERE id = ?").run(values.name, values.defaultLocale === "en" ? "en" : "ar", id);
+    }
+    if (values.panelHidden !== undefined) {
+      const cur = JSON.parse((ctx.db.query("SELECT settings_json s FROM stores WHERE id = ?").get(id) as any)?.s || "{}");
+      ctx.db.query("UPDATE stores SET settings_json = ? WHERE id = ?").run(JSON.stringify({ ...cur, panelHidden: values.panelHidden.split(",").filter(Boolean) }), id);
     }
     ctx.db.query("DELETE FROM store_domains WHERE store_id = ?").run(id);
     for (const d of new Set(domains.map((d) => d.replace(/^www\./, "")))) ctx.db.query("INSERT INTO store_domains (domain, store_id) VALUES (?, ?)").run(d, id);

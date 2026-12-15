@@ -138,3 +138,62 @@ html[data-scheme=dark] .season-christmas .season-fx { --o: 1; }
 /* nothing moves when the shopper asked for less movement */
 @media (prefers-reduced-motion: reduce) { .season-on [class^="sx-"], .season-on [class*=" sx-"], .season-ribbon::after, .season-ribbon-icon { animation: none !important; } }
 .season-still [class^="sx-"], .season-still [class*=" sx-"], .season-still .season-ribbon::after { animation: none !important; }
+
+/* ---------- Bethlehem night (christmas-6) ---------- */
+.season-night { position: relative; z-index: 2; overflow: hidden; isolation: isolate; color: #f6efe0; min-height: clamp(200px, 24vw, 300px); display: flex; align-items: center; background: #0b1a3c; }
+.bn-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+[dir=rtl] .bn-svg { transform: scaleX(-1); }
+.bn-tw { fill: #fff; animation: bn-tw var(--d, 3s) ease-in-out var(--w, 0s) infinite; }
+@keyframes bn-tw { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
+.bn-halo { fill: url(#bn-glow); animation: bn-breathe 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.bn-ray { fill: url(#bn-raygrad); opacity: .7; }
+.bn-star-shape { fill: #fff8e1; filter: drop-shadow(0 0 6px #ffe7a3) drop-shadow(0 0 18px rgba(255, 215, 130, .8)); transform-box: fill-box; transform-origin: center; animation: bn-glint 6s ease-in-out infinite; }
+.bn-star-2 { opacity: .75; animation-delay: -3s; }
+@keyframes bn-breathe { 0%, 100% { transform: scale(.92); opacity: .8 } 50% { transform: scale(1.08); opacity: 1 } }
+@keyframes bn-glint { 0%, 100% { transform: scale(1) rotate(0) } 45% { transform: scale(1.12) rotate(8deg) } 55% { transform: scale(.96) rotate(-4deg) } }
+.bn-far { fill: #1a2c55; } .bn-near { fill: #121f40; } .bn-house, .bn-church path.bn-house { fill: #0d1733; }
+.bn-ground { fill: #eef2f8; } .bn-snowline { fill: none; stroke: #eef3fa; stroke-width: 3.4; stroke-linecap: round; }
+.bn-cross { stroke: #ffd98a; stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.bn-win { fill: #ffcf73; filter: drop-shadow(0 0 4px rgba(255, 196, 96, .9)); animation: bn-flicker 7s steps(1) var(--w, 0s) infinite; }
+.bn-rose { fill: #ffb45c; }
+@keyframes bn-flicker { 0%, 100% { opacity: 1 } 62% { opacity: .55 } 64% { opacity: 1 } 88% { opacity: .8 } }
+.bn-olive circle { fill: #24384f; } .bn-olive circle:nth-child(odd) { fill: #2a4058; } .bn-snow-thin { stroke-width: 2.2; } .bn-trunk { stroke: #1a2330; stroke-width: 3; fill: none; } .bn-cypress { fill: #1f3247; }
+.bn-sleigh { fill: #f3d27a; transform: translate(-260px, 92px); animation: bn-fly 26s linear 3s infinite; }
+.bn-rein, .bn-antler { stroke: #f3d27a; stroke-width: 1.4; fill: none; }
+.bn-sleigh-bob { animation: bn-bob 1.6s ease-in-out infinite; }
+@keyframes bn-fly { 0% { transform: translate(-260px, 110px) } 42% { transform: translate(1700px, 40px) } 42.01%, 100% { transform: translate(1800px, 40px) } }
+@keyframes bn-bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+.bn-text { position: relative; width: min(var(--container, 1200px), 100%); margin-inline: auto; padding: clamp(1.4rem, 3vw, 2.6rem) var(--gutter, 1.2rem); display: grid; gap: .6rem; justify-items: start; text-shadow: 0 2px 14px rgba(5, 12, 30, .7); }
+.bn-where { margin: 0; font-size: .9rem; color: #d9c79b; letter-spacing: .01em; }
+.bn-greet { margin: 0; max-width: 22ch; font-family: var(--font-heading, inherit); font-size: clamp(1.45rem, 3.2vw, 2.5rem); line-height: 1.12; font-weight: 600; color: #fffaf0; text-wrap: balance; }
+.bn-count { display: grid; gap: .25rem; margin-top: .3rem; }
+.bn-c { margin: 0; display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; font-size: .95rem; color: #e9dfc6; }
+.bn-c strong { font-family: var(--font-heading, inherit); font-size: clamp(1.25rem, 2.2vw, 1.7rem); color: #ffd98a; font-variant-numeric: tabular-nums; }
+.bn-c:not(.bn-c-main) strong { font-size: 1.05rem; }
+.bn-clock { font-variant-numeric: tabular-nums; font-size: .9rem; color: #ffe7b0; opacity: .9; min-width: 5.5ch; }
+.bn-clock:empty { display: none; }
+@media (max-width: 759px) {
+  .season-night { min-height: 0; flex-direction: column-reverse; align-items: stretch; background: #081430; }
+  .bn-svg { position: relative; inset: auto; height: 128px; z-index: 0; margin-top: -8px; }
+  .bn-text { padding-top: 1.1rem; padding-bottom: 0; gap: .35rem; }
+  .bn-greet { font-size: 1.3rem; max-width: 20ch; }
+  .bn-count { gap: .2rem 1rem; }
+}
+.season-still .season-night *, .motion-off .season-night * { animation: none !important; }
+.season-still .bn-sleigh, .motion-off .bn-sleigh { display: none; }
+@media (prefers-reduced-motion: reduce) { .season-night * { animation: none !important; } .bn-sleigh { display: none; } }
+
+/* ---------- gift tags hanging from product photos ---------- */
+.sd-tags .card:not(.gift-tile) .card-media { overflow: visible; }
+.sd-tags .card:not(.gift-tile) .card-media::after { content: ""; position: absolute; z-index: 3; inset-inline-start: 1.5rem; top: -6px; width: 2px; height: 24px; background: #b5893f; border-radius: 2px; transform: rotate(12deg); transform-origin: top; pointer-events: none; }
+.sd-tags .card:not(.gift-tile) .card-media::before { content: var(--season-badge); position: absolute; z-index: 4; inset-inline-start: .45rem; top: 15px; padding: .5rem 1.35rem .5rem .8rem; font-size: .74rem; font-weight: 700; line-height: 1.1; color: #5b3d17;
+  background: radial-gradient(circle at calc(100% - .62rem) 50%, transparent 3px, #b5893f 3.2px, #b5893f 4.4px, transparent 4.6px), linear-gradient(225deg, #f6e8c9, #e9d3a4);
+  clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%); filter: drop-shadow(0 5px 8px rgba(60, 35, 10, .28)); transform: rotate(6deg); transform-origin: 10% 0; animation: bn-tag 5s ease-in-out infinite; pointer-events: none; }
+[dir=rtl] .sd-tags .card:not(.gift-tile) .card-media::after { transform: rotate(-12deg); }
+[dir=rtl] .sd-tags .card:not(.gift-tile) .card-media::before { padding: .5rem .8rem .5rem 1.35rem; clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%); background: radial-gradient(circle at .62rem 50%, transparent 3px, #b5893f 3.2px, #b5893f 4.4px, transparent 4.6px), linear-gradient(135deg, #f6e8c9, #e9d3a4); transform: rotate(-6deg); transform-origin: 90% 0; }
+@keyframes bn-tag { 0%, 100% { rotate: 0deg } 50% { rotate: 3deg } }
+.sd-tags :is(.grid, .rail, .ring-spin) > :nth-child(n+5) .card-media::before, .sd-tags :is(.grid, .rail, .ring-spin) > :nth-child(n+5) .card-media::after { display: none; }
+.season-still.sd-tags .card .card-media::before { animation: none; }
+
+/* warm incandescent glow for the Christmas lights */
+.season-christmas .sx-bulb { filter: drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 12px var(--c)); }

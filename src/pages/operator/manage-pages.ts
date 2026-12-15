@@ -1,3 +1,4 @@
+import { visitorsBody, visitorsCsv } from "./visitors";
 // Operator screens for running many stores: the store list with numbers, starting a store from a
 // ready-made look or a copy, domains, pause, download/upload to another server, delete, hosting.
 import type { Database } from "bun:sqlite";
@@ -44,12 +45,13 @@ function planLine(st: Store): SafeHtml {
   return html`<span class="${d <= 14 ? "o-warn" : "a-muted"}">${planLabel(st.plan)}: paid until ${st.paidUntil}${d <= 14 ? ` (${d} ${d === 1 ? "day" : "days"} left)` : ""}</span>`;
 }
 
-function storeTabs(st: Store, current: "details" | "manage" | "preview"): SafeHtml {
+function storeTabs(st: Store, current: "details" | "manage" | "preview" | "visitors"): SafeHtml {
   return html`<div class="o-head"><div><h1>${st.name}</h1><p class="a-muted">${st.slug} ${statusPill(st)}</p></div></div>
   <nav class="a-tabs" aria-label="Store">
     <a href="/stores/${st.id}" ${current === "details" ? raw('aria-current="page"') : ""}>Details and look</a>
     <a href="/stores/${st.id}/manage" ${current === "manage" ? raw('aria-current="page"') : ""}>Domains and copies</a>
     <a href="/stores/${st.id}/preview" ${current === "preview" ? raw('aria-current="page"') : ""}>Phone preview</a>
+    <a href="/stores/${st.id}/visitors" ${current === "visitors" ? raw('aria-current="page"') : ""}>Visitors</a>
   </nav>`;
 }
 
@@ -98,7 +100,7 @@ export function storeList(ctx: OpCtx, s: SessionInfo): Response {
       <dl class="o-nums">
         <div><dt>Sales this month</dt><dd>${money(sales.sales)}</dd></div>
         <div><dt>Orders this month</dt><dd>${sales.orders}${newOrders ? html` <span class="a-badge" title="New orders waiting">${newOrders} new</span>` : ""}</dd></div>
-        <div><dt>Visitors this month</dt><dd>${visits.toLocaleString("en")} <form class="o-inline" method="post" action="/stores/${st.id}/impersonate">${csrfField(s)}<input type="hidden" name="next" value="/admin/visitors"><button class="a-link" type="submit">See each visit</button></form></dd></div>
+        <div><dt>Visitors this month</dt><dd>${visits.toLocaleString("en")} <a class="a-link" href="/stores/${st.id}/visitors">See each visit</a></dd></div>
         <div><dt>Products</dt><dd>${products}</dd></div>
       </dl>
       <div class="o-store-actions">
@@ -445,6 +447,8 @@ export function registerManage(r: Router) {
     wrap(op((ctx, s, fd) => { const st = getStoreById(ctx.db, Number(ctx.params.id)); return st ? h(ctx, s, fd, st) : notFound(s); }));
   const back = (st: Store, msg: string) => redirect(`/stores/${st.id}/manage?ok=${encodeURIComponent(msg)}`);
 
+  r.get("/stores/:id/visitors", withStore((ctx, s, _fd, st) => page(`${st.name}: visitors`, html`${storeTabs(st, "visitors")}${visitorsBody(ctx.db, st, ctx.url, `/stores/${st.id}/visitors`)}`, 200, s)));
+  r.get("/stores/:id/visitors.csv", withStore((ctx, _s, _fd, st) => visitorsCsv(ctx.db, st, ctx.url)));
   r.get("/stores/import", wrap(op((_ctx, s) => importForm(s))));
   r.post("/stores/import", wrap(op((ctx, s, fd) => importSubmit(ctx, s, fd))));
   r.get("/hosting", wrap(op((ctx, s) => hostingPage(ctx, s))));

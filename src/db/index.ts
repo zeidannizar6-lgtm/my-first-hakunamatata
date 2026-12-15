@@ -27,6 +27,9 @@ function migrate(db: Database): void {
   // Daily visitor counts per shop: totals only, nothing about a person. demo = 1 marks sample numbers.
   db.exec(`CREATE TABLE IF NOT EXISTS visit_log (id INTEGER PRIMARY KEY, store_id INTEGER NOT NULL REFERENCES stores(id) ON DELETE CASCADE, at TEXT NOT NULL, ip TEXT NOT NULL, country TEXT NOT NULL DEFAULT '', visitor TEXT NOT NULL, path TEXT NOT NULL, product_id INTEGER, entry INTEGER NOT NULL DEFAULT 0, source TEXT NOT NULL, referrer TEXT NOT NULL DEFAULT '', device TEXT NOT NULL, browser TEXT NOT NULL DEFAULT '', os TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', ua TEXT NOT NULL DEFAULT '')`);
   db.exec(`CREATE INDEX IF NOT EXISTS visit_log_store_at ON visit_log (store_id, at)`);
+  for (const [c, t] of [["screen", "TEXT NOT NULL DEFAULT ''"], ["viewport", "TEXT NOT NULL DEFAULT ''"], ["tz", "TEXT NOT NULL DEFAULT ''"], ["langs", "TEXT NOT NULL DEFAULT ''"],
+    ["net", "TEXT NOT NULL DEFAULT ''"], ["touch", "INTEGER"], ["dark", "INTEGER"], ["dur", "INTEGER"], ["scroll", "INTEGER"], ["actions", "TEXT NOT NULL DEFAULT ''"], ["referrer_full", "TEXT NOT NULL DEFAULT ''"]] as const)
+    if (!cols("visit_log").includes(c)) db.exec(`ALTER TABLE visit_log ADD COLUMN ${c} ${t}`);
   db.exec(`CREATE TABLE IF NOT EXISTS visit_stats (store_id INTEGER NOT NULL REFERENCES stores(id) ON DELETE CASCADE, day TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL, demo INTEGER NOT NULL DEFAULT 0, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (store_id, day, kind, key, demo))`);
   if (!cols("orders").includes("discount")) db.exec("ALTER TABLE orders ADD COLUMN discount INTEGER NOT NULL DEFAULT 0");
   // round 4: reservations (kind), card payments (pay_state), credits

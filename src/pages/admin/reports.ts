@@ -250,7 +250,6 @@ export const reportsPage = owner((ctx) => {
       ${kpi(l, ta(l, "a.r.k_conv"), perHundred(cur.orders, vt.visits), { cur: vt.visits ? cur.orders / vt.visits : 0, prev: vprev.visits ? prev.orders / vprev.visits : 0 })}
       ${kpi(l, ta(l, "a.r.k_views"), num(vt.views), { cur: vt.views, prev: vprev.views })}
     </div>
-    <p><a class="a-btn" href="/admin/visitors">${ta(l, "a.vl.open")}</a></p>
     <p class="r-def a-muted a-small">${ta(l, "a.r.visits_def")}${samples ? html` <strong>${ta(l, "a.r.sample_note")}</strong>` : ""}</p>
     <div class="a-card"><h3>${ta(l, "a.r.visits_day")}</h3>
       ${columns(l, vb.byDay.map((d) => ({ key: d.day, label: day(d.day, l), value: d.visits, tip: `${day(d.day, l, { weekday: "short", day: "numeric", month: "short" })} · ${ta(l, "a.r.visits_n", { n: num(d.visits) })}` })),

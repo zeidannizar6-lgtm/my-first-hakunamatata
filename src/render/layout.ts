@@ -10,6 +10,7 @@ import { imageUrl } from "../catalog/images";
 import type { NavCategory } from "../catalog/products";
 import { creditsActive } from "../orders/credits";
 import { activeSeason, seasonById, SEASON_WORDS } from "../catalog/seasons";
+import { christmasNight } from "./christmas-night";
 import { SHOP_TZ } from "../catalog/time";
 
 export type PublicPage = {
@@ -208,11 +209,12 @@ ${fontPreloads(store.theme, l).map((f) => html`<link rel="preload" href="${f}" a
 <style>@view-transition{navigation:auto}${raw(themeCss(store.theme, l))}</style>
 <link rel="stylesheet" href="/assets/app.css?v=${assetVersion()}">
 <script src="/assets/app.js?v=${assetVersion()}" defer></script>
+<script src="/assets/track.js?v=${assetVersion()}" defer></script>
 ${th.fx3d.length ? html`<script src="/assets/fx3d.js?v=${assetVersion()}" defer></script>` : ""}
 ${heroLayout(th.heroStyle).css ? html`<link rel="stylesheet" href="/assets/heroes/${heroLayout(th.heroStyle).id}.css?v=${assetVersion()}">` : ""}
 ${season ? html`<link rel="stylesheet" href="/assets/seasonal.css?v=${assetVersion()}"><script src="/assets/seasonal.js?v=${assetVersion()}" defer></script>` : ""}
 </head>
-<body ${store.previewToken ? raw(`data-pv="${store.previewToken}" `) : ""}data-store="${store.slug}" data-locale="${l}" class="hero-${th.heroStyle} ${onColor(th.primary) === "#ffffff" ? "primary-dark" : "primary-light"} ${onColor(accentSurface(th.accent)) === "#ffffff" ? "accent-dark" : "accent-light"}${onColor(th.bg) === "#ffffff" ? " bg-dark" : ""} radius-${th.radius} head-${th.headerStyle} logo-${th.logoPlace} foot-${th.footerStyle} cards-${th.cardShape} cols-${th.gridCols} pcols-${th.phoneCols} text-${th.textSize} motion-${th.motion} bs-${th.buttonStyle} space-${th.spacing} cs-${th.cardStyle} hv-${th.imageHover} case-${th.headingCase} social-${th.socialStyle} icons-${th.iconStyle}${th.fx3d.map((x) => ` fx-${x}`).join("")}${season ? ` season-on season-${season.kind} ${season.deco.map((d) => `sd-${d}`).join(" ")}` : ""}"${season?.deco.includes("badges") ? raw(` style="--season-badge:'${badge.replace(/['\\<>&"]/g, "")}'"`) : ""}>
+<body ${store.previewToken ? raw(`data-pv="${store.previewToken}" `) : ""}data-store="${store.slug}" data-locale="${l}" class="hero-${th.heroStyle} ${onColor(th.primary) === "#ffffff" ? "primary-dark" : "primary-light"} ${onColor(accentSurface(th.accent)) === "#ffffff" ? "accent-dark" : "accent-light"}${onColor(th.bg) === "#ffffff" ? " bg-dark" : ""} radius-${th.radius} head-${th.headerStyle} logo-${th.logoPlace} foot-${th.footerStyle} cards-${th.cardShape} cols-${th.gridCols} pcols-${th.phoneCols} text-${th.textSize} motion-${th.motion} bs-${th.buttonStyle} space-${th.spacing} cs-${th.cardStyle} hv-${th.imageHover} case-${th.headingCase} social-${th.socialStyle} icons-${th.iconStyle}${th.fx3d.map((x) => ` fx-${x}`).join("")}${season ? ` season-on season-${season.kind} ${season.deco.map((d) => `sd-${d}`).join(" ")}` : ""}"${season?.deco.some((d) => d === "badges" || d === "tags") ? raw(` style="--season-badge:'${badge.replace(/['\\<>&"]/g, "")}'"`) : ""}>
 <a class="skip" href="#main">${t(l, "nav.skip")}</a>
 ${store.closedPreview ? html`<p class="closed-note" role="status">${t(l, "paused.team")}</p>` : ""}
 ${store.previewToken ? html`<p class="draft-note" role="status">${l === "ar" ? "معاينة — لم تُحفظ بعد" : "Preview — not saved yet"}</p>` : ""}
@@ -258,6 +260,7 @@ ${announceItems.length ? html`<div class="announce" role="region" aria-label="${
   </div>
 </header>
 ${season?.deco.includes("strip") ? html`<div class="season-strip" aria-hidden="true">${season.kind === "blackfriday" ? html`<span class="season-tape">${Array.from({ length: 24 }, () => html`<b>${badge}</b><i>−%</i>`)}</span>` : ""}</div>` : ""}
+${season?.deco.includes("night") ? christmasNight(l, today, ribbon, /beit jala|bethlehem|بيت جالا|بيت لحم/i.test(`${storeAddress(store, "en")} ${storeAddress(store, "ar")}`)) : ""}
 ${season?.deco.includes("ribbon") ? html`<p class="season-ribbon"><span class="season-ribbon-icon" aria-hidden="true"></span><span dir="auto">${ribbon}</span></p>` : ""}
 ${season?.deco.includes("corners") ? html`<div class="season-corners" aria-hidden="true"><span></span><span></span></div>` : ""}
 ${season?.deco.includes("fx") ? html`<div class="season-fx" data-season-fx="${season.kind}" aria-hidden="true"></div>` : ""}

@@ -6,7 +6,7 @@
   "domains": [],
   "ownerEmail": "owner@redrose.local",
   "logo": "logo.png",
-  "designVersion": 3,
+  "designVersion": 4,
   "settings": {
     "whatsapp": "",
     "phone": "",
@@ -59,7 +59,7 @@
         "on": true
       }
     ],
-    "season": "christmas-3",
+    "season": "christmas-6",
     "seasonUntil": "2027-01-08"
   },
   "zones": [

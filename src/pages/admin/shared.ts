@@ -37,8 +37,38 @@ function guarded(handler: AdminHandler, guard: typeof requireOwner) {
       form = await readForm(ctx.req);
       if (!form || !checkCsrf(s, form)) return new Response("Invalid or expired form. Go back, refresh the page and try again.", { status: 403 });
     }
+    if (!isOperator(s)) {
+      const hidden = hiddenHrefs(ctx.store);
+      const hit = navHrefFor(ctx.url.pathname);
+      if (hit && hidden.has(hit)) {
+        if (ctx.url.pathname === "/admin") {
+          const first = NAV_GROUPS.flatMap(([, items]) => items).find(([h]) => !hidden.has(h));
+          if (first) return new Response(null, { status: 303, headers: { location: first[0] } });
+        }
+        return new Response(ctx.locale === "ar" ? "هذا القسم غير متاح." : "This section isn't available.", { status: 403, headers: { "content-type": "text/plain; charset=utf-8" } });
+      }
+    }
     return handler({ ...ctx, session: s, form });
   };
+}
+
+/** The operator, signed in to this shop's panel (sees every section, hidden ones included). */
+export const isOperator = (s: SessionInfo) => s.user.role === "operator";
+
+/** Panel sections the operator turned off for this shop (their menu links). */
+export function hiddenHrefs(store: { settings: unknown }): Set<string> {
+  const v = (store.settings as { panelHidden?: unknown }).panelHidden;
+  return new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+}
+
+/** The menu section a panel address belongs to ("/admin/products/12/edit" → "/admin/products"). */
+export function navHrefFor(path: string): string | null {
+  if (path === "/admin" || path === "/admin/") return "/admin";
+  let best: string | null = null;
+  for (const [, items] of NAV_GROUPS) for (const [h] of items) {
+    if (h !== "/admin" && (path === h || path.startsWith(h + "/") || path.startsWith(h + ".")) && (!best || h.length > best.length)) best = h;
+  }
+  return best;
 }
 
 export function csrfField(ctx: AdminCtx): SafeHtml {
@@ -46,7 +76,7 @@ export function csrfField(ctx: AdminCtx): SafeHtml {
 }
 
 type NavItem = [href: string, label: AdminKey, icon: keyof typeof icons];
-const NAV_GROUPS: [AdminKey, NavItem[]][] = [
+export const NAV_GROUPS: [AdminKey, NavItem[]][] = [
   ["a.group.overview", [["/admin", "a.nav.dashboard", "home"], ["/admin/reports", "a.nav.reports", "chart"], ["/admin/customers", "a.nav.customers", "users"], ["/admin/credits", "a.nav.credits", "spark"], ["/admin/gift-cards", "a.nav.gift_cards", "gift"]]],
   ["a.group.sell", [["/admin/orders", "a.nav.orders", "bag"], ["/admin/sell", "a.nav.sell", "tag"], ["/admin/messages", "a.nav.messages", "mail"]]],
   ["a.group.catalog", [["/admin/products", "a.nav.products", "box"], ["/admin/stock", "a.nav.stock", "stack"], ["/admin/categories", "a.nav.categories", "filter"], ["/admin/sales", "a.nav.sales", "tag"], ["/admin/codes", "a.nav.codes", "spark"], ["/admin/collections", "a.nav.collections", "grid"], ["/admin/reviews", "a.nav.reviews", "star"]]],
@@ -77,7 +107,11 @@ export function adminLayout(ctx: AdminCtx, opts: { title: string; body: SafeHtml
   const staff = isStaff(ctx.session);
   const b = staff ? { orders: 0, messages: 0, reviews: 0, gifts: 0 } : badges(ctx);
   const path = ctx.url.pathname;
-  const groups = staff ? staffNav(ctx.session) : NAV_GROUPS;
+  const hidden = hiddenHrefs(ctx.store);
+  const opView = isOperator(ctx.session);
+  const groups = (staff ? staffNav(ctx.session) : NAV_GROUPS)
+    .map(([g, items]) => [g, opView ? items : items.filter(([h]) => !hidden.has(navHrefFor(h) ?? h))] as [AdminKey, NavItem[]])
+    .filter(([, items]) => items.length);
   const logo = ctx.store.theme.logoPath;
   const initial = (ctx.store.name.trim()[0] ?? "S").toUpperCase();
   const doc = html`<!doctype html>
@@ -104,7 +138,7 @@ export function adminLayout(ctx: AdminCtx, opts: { title: string; body: SafeHtml
           const count = href === "/admin/orders" ? b.orders : href === "/admin/messages" ? b.messages : href === "/admin/reviews" ? b.reviews : href === "/admin/gift-cards" ? b.gifts : 0;
           const current = opts.active === href || (href === "/admin/products/new" && path === href);
           const isCurrent = staff && href === "/admin/products" && path === "/admin/products/new" ? false : current;
-          return html`<a href="${href}" ${isCurrent ? raw('aria-current="page"') : ""}>${icons[icon](19)}<span>${ta(l, key)}</span>${count ? html`<em class="a-badge">${count}</em>` : ""}</a>`;
+          return html`<a href="${href}" ${isCurrent ? raw('aria-current="page"') : ""}>${icons[icon](19)}<span>${ta(l, key)}</span>${opView && hidden.has(navHrefFor(href) ?? href) ? html`<small class="a-hidden-tag" title="Hidden from the owner">hidden</small>` : ""}${count ? html`<em class="a-badge">${count}</em>` : ""}</a>`;
         })}</div>`)}
     </nav>
     <div class="a-side-foot">
