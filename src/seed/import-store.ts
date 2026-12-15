@@ -63,6 +63,11 @@ function missingPhotos(dir: string, spec: StoreFile): string[] {
   return [...new Set(files.filter((f): f is string => typeof f === "string" && !!f))].filter((f) => !existsSync(join(dir, "photos", f)) && !existsSync(join(dir, f)));
 }
 
+function logoHash(dir: string, file: string): string {
+  const p = existsSync(join(dir, "photos", file)) ? join(dir, "photos", file) : join(dir, file);
+  return existsSync(p) ? createHash("sha1").update(readFileSync(p)).digest("hex") : "";
+}
+
 export function storeFileHash(dir: string): string {
   return createHash("sha1").update(readFileSync(join(dir, "store.json"))).digest("hex");
 }
@@ -92,6 +97,7 @@ export async function importStore(db: Database, dir: string, opts: { replace?: b
   if (spec.logo) {
     const logoPath = await upload(storeId, dir, spec.logo);
     db.query("UPDATE stores SET theme_json = ? WHERE id = ?").run(JSON.stringify({ ...theme, logoPath }), storeId);
+    db.query("UPDATE stores SET settings_json = json_set(settings_json, '$.logoHash', ?) WHERE id = ?").run(logoHash(dir, spec.logo), storeId);
   }
 
   const catIds = new Map<string, number>();
@@ -167,6 +173,11 @@ async function refreshDesign(db: Database, storeId: number, dir: string, spec: S
   // shop-facing words travel with the design; the phone, payments, credits and alerts are the owner's and stay
   const words = Object.fromEntries(Object.entries(spec.settings ?? {}).filter(([k]) => (DESIGN_SETTINGS as readonly string[]).includes(k)));
   const settings = { ...JSON.parse(row.s || "{}"), ...words, designVersion: spec.designVersion ?? 0 };
+  // a new logo file in the shop folder replaces the old one (a logo the owner uploaded in the panel is kept unless the file changes)
+  if (spec.logo) {
+    const hash = logoHash(dir, spec.logo);
+    if (hash && hash !== settings.logoHash) { theme.logoPath = await upload(storeId, dir, spec.logo); settings.logoHash = hash; }
+  }
   db.query("UPDATE stores SET theme_json = ?, settings_json = ?, default_locale = ? WHERE id = ?").run(JSON.stringify(theme), JSON.stringify(settings), spec.defaultLocale === "ar" ? "ar" : "en", storeId);
   const catIds = new Map<string, number>((db.query("SELECT id, slug FROM categories WHERE store_id = ?").all(storeId) as any[]).map((r) => [r.slug, r.id]));
   for (const c of spec.categories ?? []) if (!catIds.has(c.slug)) catIds.set(c.slug, createCategory(db, storeId, { nameAr: c.ar, nameEn: c.en, slug: c.slug }));
