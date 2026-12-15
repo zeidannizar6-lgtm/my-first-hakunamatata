@@ -50,6 +50,12 @@ call bun src/seed/import-store.ts --all stores
 REM Demo orders + a staff login so the control panel has something to show (only fills empty stores)
 call bun src/seed/demo-activity.ts alhafiri
 call bun src/seed/demo-activity.ts castello
+call bun src/seed/demo-activity.ts amigo
+call bun src/seed/demo-activity.ts andrawos
+call bun src/seed/demo-activity.ts bchic
+call bun src/seed/demo-activity.ts elissa
+call bun src/seed/demo-activity.ts redrose
+call bun src/seed/demo-activity.ts flormar
 
 REM 5. Create your operator login the first time
 if not exist "operator-login.txt" (
@@ -69,13 +75,20 @@ echo     owner     -^> that shop's full panel
 echo     staff     -^> that shop's simple panel
 echo     al-hafiri -^> the Al Hafiri shop as a customer (private until sold)
 echo     castello  -^> the Castello shop as a customer (private until sold)
+echo     (each new shop has its own preview login in preview-logins.txt)
 echo.
 echo   Demo shop:       http://demo.localhost:3000
 echo   Al Hafiri:       http://alhafiri.localhost:3000
 echo   Castello:        http://castello.localhost:3000
+echo   Amigo:           http://amigo.localhost:3000
+echo   Andrawos:        http://andrawos.localhost:3000
+echo   b-chic:          http://bchic.localhost:3000
+echo   Elissa:          http://elissa.localhost:3000
+echo   Red Rose:        http://redrose.localhost:3000
+echo   Flormar:         http://flormar.localhost:3000
 echo.
 echo   Logins are saved in demo-login.txt, operator-login.txt
-echo   and in each shop folder: stores\alhafiri\ and stores\castello\
+echo   and in each shop folder: stores\^<shop^>\
 echo   (owner-login.txt and staff-login.txt)
 echo.
 echo   To stop the website, close this window.

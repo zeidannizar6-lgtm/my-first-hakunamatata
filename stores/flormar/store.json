@@ -1,0 +1,440 @@
+{
+  "slug": "flormar",
+  "autoUpdate": true,
+  "name": "Flormar Beit Jala",
+  "defaultLocale": "ar",
+  "domains": [],
+  "ownerEmail": "owner@flormar.local",
+  "logo": "logo.png",
+  "designVersion": 1,
+  "settings": {
+    "whatsapp": "+972 59-490-8757",
+    "phone": "+972 59-490-8757",
+    "instagram": "flormar_beitjala",
+    "addressAr": "بيت جالا – شارع السهل، مقابل مطعم زوادة وكازية بيت جالا",
+    "addressEn": "Beit Jala, Al-Sahel Street, opposite Zuwadeh restaurant and the Beit Jala petrol station",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Flormar%2C%20Al-Sahel%20Street%2C%20Beit%20Jala",
+    "mapQuery": "Flormar, Beit Jala",
+    "hoursAr": "الإثنين – السبت: 9:30 صباحاً – 9:00 مساءً\nالأحد: مغلق",
+    "hoursEn": "Mon – Sat: 9:30am – 9pm\nSunday: closed",
+    "seasonTextAr": "ميلاد مجيد! هدايا المكياج من فلورمار بيت جالا",
+    "seasonTextEn": "Merry Christmas! Makeup gifts from Flormar Beit Jala",
+    "giftCardsOn": true,
+    "giftAmounts": [
+      10000,
+      20000,
+      30000,
+      50000
+    ],
+    "giftCustomMin": 5000,
+    "giftCustomMax": 200000,
+    "giftMonths": 12,
+    "creditsOn": true,
+    "creditEvery": 10000,
+    "creditRedeemN": 5,
+    "creditRedeemValue": 5000,
+    "giftShelf": [
+      {
+        "id": "xmas",
+        "nameAr": "بطاقة هدية الكريسماس",
+        "nameEn": "Christmas gift card",
+        "design": "festive",
+        "amount": 20000,
+        "on": true
+      },
+      {
+        "id": "gold",
+        "nameAr": "بطاقة فلورمار الذهبية",
+        "nameEn": "The Flormar golden card",
+        "design": "foil",
+        "amount": 50000,
+        "on": true
+      },
+      {
+        "id": "any",
+        "nameAr": "بطاقة هدية بالمبلغ الذي تختاره",
+        "nameEn": "Gift card, any amount",
+        "design": "brand",
+        "amount": 0,
+        "on": true
+      }
+    ],
+    "season": "christmas-3",
+    "seasonUntil": "2027-01-08"
+  },
+  "zones": [
+    {
+      "cityAr": "بيت جالا، بيت لحم، بيت ساحور",
+      "cityEn": "Beit Jala, Bethlehem, Beit Sahour",
+      "fee": 1000
+    },
+    {
+      "cityAr": "الخليل",
+      "cityEn": "Hebron",
+      "fee": 2000
+    },
+    {
+      "cityAr": "رام الله والبيرة",
+      "cityEn": "Ramallah & Al-Bireh",
+      "fee": 2000
+    },
+    {
+      "cityAr": "القدس",
+      "cityEn": "Jerusalem",
+      "fee": 3000
+    },
+    {
+      "cityAr": "نابلس، جنين، طولكرم",
+      "cityEn": "Nablus, Jenin, Tulkarm",
+      "fee": 3000
+    },
+    {
+      "cityAr": "الداخل (أراضي 48)",
+      "cityEn": "Inside 1948 areas",
+      "fee": 7000
+    }
+  ],
+  "theme": {
+    "primary": "#151515",
+    "accent": "#e8447f",
+    "bg": "#fff7fa",
+    "text": "#151515",
+    "fontHeading": "jost",
+    "fontBody": "jost",
+    "radius": "round",
+    "heroStyle": "editorial",
+    "fontArHeading": "readexpro",
+    "fontArBody": "tajawal",
+    "headerStyle": "float",
+    "logoPlace": "center",
+    "footerStyle": "accent",
+    "cardStyle": "plain",
+    "imageHover": "swap",
+    "buttonStyle": "solid",
+    "spacing": "airy",
+    "cardShape": "portrait",
+    "motion": "full",
+    "darkMode": "switch",
+    "iconStyle": "thin",
+    "socialStyle": "brand",
+    "fx3d": [
+      "tilt",
+      "ring",
+      "depth",
+      "float"
+    ],
+    "sectionsV": 2,
+    "homeSections": [
+      "features",
+      "intro",
+      "categories",
+      "collections",
+      "rail",
+      "best",
+      "lookbook",
+      "b_perks",
+      "service",
+      "reviews",
+      "insta"
+    ],
+    "homeBlocks": [
+      {
+        "id": "perks",
+        "kind": "features",
+        "col": "",
+        "textAr": "الفرع الرسمي | لفلورمار في منطقة بيت لحم\nالتوصيل متوفر | على كافة المنتجات\nخصومات العرايس | تجهيزات العرايس بخصومات مستمرة\nواتساب | ردّ سريع على كل سؤال",
+        "textEn": "Official branch | Of Flormar in the Bethlehem area\nDelivery | On every product\nBridal offers | Ongoing discounts on bridal kits\nWhatsApp | Quick answers to every question"
+      }
+    ],
+    "sectionStyles": {
+      "best": {
+        "bg": "color",
+        "color": "#fbe8ef",
+        "pad": "l",
+        "align": "start"
+      },
+      "b_perks": {
+        "bg": "color",
+        "color": "#151515",
+        "pad": "m",
+        "align": "center"
+      },
+      "reviews": {
+        "bg": "color",
+        "color": "#fbe8ef",
+        "pad": "l",
+        "align": "center"
+      }
+    }
+  },
+  "categories": [
+    {
+      "slug": "face",
+      "ar": "الوجه",
+      "en": "Face"
+    },
+    {
+      "slug": "lips",
+      "ar": "الشفاه",
+      "en": "Lips"
+    },
+    {
+      "slug": "eyes-brows",
+      "ar": "العيون والحواجب",
+      "en": "Eyes & brows"
+    },
+    {
+      "slug": "care",
+      "ar": "عناية",
+      "en": "Care"
+    }
+  ],
+  "products": [
+    {
+      "category": "face",
+      "ar": "بلاشر مخبوز – 054 فلورمار بينك",
+      "en": "Baked Blush-On, 054 Flormar Pink",
+      "descAr": "بلاشر مخبوز بلون زهري ناعم، لون طبيعي بيدوم.",
+      "descEn": "Baked blush in a soft pink for a natural, lasting flush.",
+      "price": 4500,
+      "sizes": [],
+      "colors": [
+        "054 Flormar Pink"
+      ],
+      "photos": [
+        {
+          "file": "baked-blush.jpg",
+          "color": "054 Flormar Pink"
+        }
+      ]
+    },
+    {
+      "category": "face",
+      "ar": "كوشن فاونديشن K-Spirit",
+      "en": "K-Spirit Cover Up cushion foundation",
+      "descAr": "قاعدة مكياج كوشن بلمسة مطفية أو طبيعية: بخطوتين بس، قاعدة مكياج كأنها فلتر!",
+      "descEn": "Cushion foundation in a matte or natural finish: two steps for a base that looks like a filter.",
+      "price": 7900,
+      "sizes": [
+        "Matte",
+        "Natural"
+      ],
+      "colors": [],
+      "photos": [
+        {
+          "file": "kspirit-foundations.jpg"
+        },
+        {
+          "file": "kspirit-cushion-primer.jpg"
+        }
+      ]
+    },
+    {
+      "category": "face",
+      "ar": "برايمر K-Spirit Glass",
+      "en": "K-Spirit Glass Primer",
+      "descAr": "برايمر زجاجي يحضّر البشرة لمكياج ناعم ومشرق.",
+      "descEn": "A glass-skin primer that preps skin for a smooth, glowing base.",
+      "price": 6500,
+      "sizes": [],
+      "colors": [],
+      "photos": [
+        {
+          "file": "kspirit-cushion-primer.jpg"
+        }
+      ]
+    },
+    {
+      "category": "face",
+      "ar": "بلاشر سائل Puffy",
+      "en": "Puffy Liquid Blush",
+      "descAr": "بلاشر سائل خفيف وسهل الدمج بألوان دافئة.",
+      "descEn": "Light, easy-to-blend liquid blush in warm shades.",
+      "price": 4900,
+      "sizes": [],
+      "colors": [],
+      "photos": [
+        {
+          "file": "puffy-blush-latte.jpg"
+        },
+        {
+          "file": "puffy-blush-contour.jpg"
+        }
+      ]
+    },
+    {
+      "category": "face",
+      "ar": "كونتور سائل Puffy",
+      "en": "Puffy Liquid Contour",
+      "descAr": "كونتور سائل بلون بني دافئ لنحت ناعم للوجه.",
+      "descEn": "Liquid contour in a warm brown for soft, sculpted definition.",
+      "price": 4900,
+      "sizes": [],
+      "colors": [],
+      "photos": [
+        {
+          "file": "puffy-blush-contour.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lips",
+      "ar": "Sheer Up Intense للشفاه",
+      "en": "Sheer Up Intense lip colour",
+      "descAr": "لون شفاه مكثّف بقلم سهل الاستعمال. اللون 008 Hot Topic.",
+      "descEn": "Intense lip colour in an easy click pen. Shade 008 Hot Topic.",
+      "price": 4500,
+      "sizes": [],
+      "colors": [
+        "008 Hot Topic"
+      ],
+      "photos": [
+        {
+          "file": "sheer-up-intense-2.jpg",
+          "color": "008 Hot Topic"
+        },
+        {
+          "file": "sheer-up-intense.jpg",
+          "color": "008 Hot Topic"
+        }
+      ]
+    },
+    {
+      "category": "lips",
+      "ar": "روج Sheer Up – Sweet Escape",
+      "en": "Sheer Up Lipstick, Sweet Escape",
+      "descAr": "روج ناعم وشفاف من مجموعة Sweet Escape.",
+      "descEn": "Soft, sheer lipstick from the Sweet Escape collection.",
+      "price": 4200,
+      "sizes": [],
+      "colors": [],
+      "photos": [
+        {
+          "file": "sheerup-lipstick.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lips",
+      "ar": "بلسم Latte Addiction للشفاه والخدود",
+      "en": "Latte Addiction lip & cheek balm",
+      "descAr": "بلسم للشفاه والخدود بلون القهوة بالحليب، من مجموعة Latte Addiction.",
+      "descEn": "A lip and cheek balm in a latte shade, from the Latte Addiction collection.",
+      "price": 3900,
+      "sizes": [],
+      "colors": [],
+      "photos": [
+        {
+          "file": "latte-addiction-balm.jpg"
+        }
+      ]
+    },
+    {
+      "category": "eyes-brows",
+      "ar": "جل الحواجب Extreme Tattoo",
+      "en": "Extreme Tattoo brow wax gel",
+      "descAr": "جل واكس للحواجب بيثبّتها ويرتبها طول اليوم.",
+      "descEn": "Brow wax gel that shapes and holds brows all day.",
+      "price": 3900,
+      "sizes": [],
+      "colors": [],
+      "photos": [
+        {
+          "file": "extreme-tattoo-brow.jpg"
+        }
+      ]
+    },
+    {
+      "category": "care",
+      "ar": "ماسك الكولاجين K-Spirit",
+      "en": "K-Spirit Collagen Mask",
+      "descAr": "ماسك بالكولاجين لترطيب البشرة ونضارتها.",
+      "descEn": "A collagen mask that hydrates and refreshes the skin.",
+      "price": 4900,
+      "sizes": [],
+      "colors": [],
+      "photos": [
+        {
+          "file": "kspirit-collagen-mask.jpg"
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "hero_image": "kspirit-collagen-mask.jpg",
+    "hero_title": {
+      "ar": "فلورمار\nبيت جالا",
+      "en": "Flormar\nBeit Jala"
+    },
+    "hero_subtitle": {
+      "ar": "الفرع الرسمي للماركة العالمية فلورمار للمكياج في مدينة بيت لحم، بيت جالا.",
+      "en": "The official branch of the global makeup brand Flormar in the Bethlehem area, in Beit Jala."
+    },
+    "home_intro": {
+      "ar": "مكياج وعناية من فلورمار: للوجه والشفاه والعيون والحواجب، والتوصيل متوفر على كافة المنتجات.",
+      "en": "Makeup and care from Flormar for face, lips, eyes and brows, with delivery on every product."
+    },
+    "about_body": {
+      "ar": "فلورمار بيت جالا، الفرع الرسمي للماركة العالمية فلورمار للمكياج في مدينة بيت لحم.\n\nعنا تشكيلة فلورمار: الوجه، الشفاه، العيون والحواجب، والعناية، وخصومات مستمرة على تجهيزات العرايس.\n\nزورونا في بيت جالا، شارع السهل، مقابل مطعم زوادة وكازية بيت جالا، أو تواصلوا معنا على 059-490-8757. التوصيل متوفر على كافة المنتجات.",
+      "en": "Flormar Beit Jala is the official branch of the global makeup brand Flormar in the Bethlehem area.\n\nWe carry the Flormar range for face, lips, eyes and brows, and care, with ongoing discounts on bridal kits.\n\nVisit us in Beit Jala on Al-Sahel Street, opposite Zuwadeh restaurant and the Beit Jala petrol station, or call 059-490-8757. Delivery is available on every product."
+    },
+    "about_tagline": {
+      "ar": "الفرع الرسمي لفلورمار في منطقة بيت لحم.",
+      "en": "The official Flormar branch in the Bethlehem area."
+    },
+    "about_image": "kspirit-foundations.jpg",
+    "announcement": {
+      "ar": "التوصيل متوفر على كافة المنتجات · الدفع عند الاستلام · خصومات مستمرة على تجهيزات العرايس",
+      "en": "Delivery on every product · Cash on delivery · Ongoing bridal-kit discounts"
+    },
+    "lookbook_title": {
+      "ar": "دفا الخريف\nعلى خدودك",
+      "en": "Warm shades,\nall season"
+    },
+    "lookbook_body": {
+      "ar": "بلاشر وكونتور Puffy السائل وبلسم Latte Addiction: ألوان دافئة وسهلة.",
+      "en": "Puffy liquid blush and contour and the Latte Addiction balm: warm, easy shades."
+    },
+    "lookbook_image": "puffy-blush-latte.jpg",
+    "service_title": {
+      "ar": "تجهيزات\nالعرايس",
+      "en": "Bridal kits"
+    },
+    "service_body": {
+      "ar": "خصومات مستمرة على تجهيزات العرايس.\nنساعدك تختاري كل اللي بتحتاجيه ليومك.\nزورينا أو راسلينا على واتساب.",
+      "en": "Ongoing discounts on bridal kits.\nWe'll help you choose everything you need for your day.\nVisit us or message us on WhatsApp."
+    },
+    "service_image": "kspirit-cushion-primer.jpg"
+  },
+  "collections": [
+    {
+      "slug": "k-spirit",
+      "ar": "مجموعة K-Spirit",
+      "en": "The K-Spirit range",
+      "descAr": "قاعدة مكياج كأنها فلتر.",
+      "descEn": "A base that looks like a filter.",
+      "cover": "kspirit-foundations.jpg",
+      "products": [
+        "K-Spirit Cover Up cushion foundation",
+        "K-Spirit Glass Primer",
+        "K-Spirit Collagen Mask"
+      ],
+      "onHome": true
+    },
+    {
+      "slug": "latte-mood",
+      "ar": "ألوان اللاتيه",
+      "en": "Latte shades",
+      "descAr": "ألوان دافئة للخريف والشتاء.",
+      "descEn": "Warm shades for autumn and winter.",
+      "cover": "puffy-blush-latte.jpg",
+      "products": [
+        "Puffy Liquid Blush",
+        "Puffy Liquid Contour",
+        "Latte Addiction lip & cheek balm",
+        "Sheer Up Intense lip colour"
+      ],
+      "onHome": true
+    }
+  ]
+}

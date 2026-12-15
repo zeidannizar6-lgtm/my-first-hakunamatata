@@ -1,0 +1,481 @@
+{
+  "slug": "bchic",
+  "autoUpdate": true,
+  "name": "b'chic",
+  "defaultLocale": "ar",
+  "domains": [],
+  "ownerEmail": "owner@bchic.local",
+  "logo": "logo.png",
+  "designVersion": 1,
+  "settings": {
+    "whatsapp": "",
+    "phone": "",
+    "instagram": "bchic_ps",
+    "addressAr": "بيت جالا – شارع السهل",
+    "addressEn": "Beit Jala, Al-Sahel Street",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=b%27chic%2C%20Al-Sahel%20Street%2C%20Beit%20Jala",
+    "mapQuery": "b'chic, Al-Sahel Street, Beit Jala",
+    "hoursAr": "الإثنين – السبت: 9:30 صباحاً – 9:00 مساءً\nالأحد: مغلق",
+    "hoursEn": "Mon – Sat: 9:30am – 9pm\nSunday: closed",
+    "seasonTextAr": "ميلاد مجيد! إطلالات الشتاء من b'chic",
+    "seasonTextEn": "Merry Christmas! Winter looks from b'chic",
+    "giftCardsOn": true,
+    "giftAmounts": [
+      10000,
+      20000,
+      30000,
+      50000
+    ],
+    "giftCustomMin": 5000,
+    "giftCustomMax": 200000,
+    "giftMonths": 12,
+    "creditsOn": true,
+    "creditEvery": 10000,
+    "creditRedeemN": 5,
+    "creditRedeemValue": 5000,
+    "giftShelf": [
+      {
+        "id": "xmas",
+        "nameAr": "بطاقة هدية الكريسماس",
+        "nameEn": "Christmas gift card",
+        "design": "festive",
+        "amount": 20000,
+        "on": true
+      },
+      {
+        "id": "gold",
+        "nameAr": "بطاقة بي شيك الذهبية",
+        "nameEn": "The b'chic golden card",
+        "design": "foil",
+        "amount": 50000,
+        "on": true
+      },
+      {
+        "id": "any",
+        "nameAr": "بطاقة هدية بالمبلغ الذي تختاره",
+        "nameEn": "Gift card, any amount",
+        "design": "brand",
+        "amount": 0,
+        "on": true
+      }
+    ],
+    "season": "christmas-3",
+    "seasonUntil": "2027-01-08"
+  },
+  "zones": [
+    {
+      "cityAr": "بيت جالا، بيت لحم، بيت ساحور",
+      "cityEn": "Beit Jala, Bethlehem, Beit Sahour",
+      "fee": 1000
+    },
+    {
+      "cityAr": "الخليل",
+      "cityEn": "Hebron",
+      "fee": 2000
+    },
+    {
+      "cityAr": "رام الله والبيرة",
+      "cityEn": "Ramallah & Al-Bireh",
+      "fee": 2000
+    },
+    {
+      "cityAr": "القدس",
+      "cityEn": "Jerusalem",
+      "fee": 3000
+    },
+    {
+      "cityAr": "نابلس، جنين، طولكرم",
+      "cityEn": "Nablus, Jenin, Tulkarm",
+      "fee": 3000
+    },
+    {
+      "cityAr": "الداخل (أراضي 48)",
+      "cityEn": "Inside 1948 areas",
+      "fee": 7000
+    }
+  ],
+  "theme": {
+    "primary": "#4a2617",
+    "accent": "#9a6b3f",
+    "bg": "#f6efe6",
+    "text": "#2b1a12",
+    "fontHeading": "playfair",
+    "fontBody": "manrope",
+    "radius": "round",
+    "heroStyle": "editorial",
+    "fontArHeading": "elmessiri",
+    "fontArBody": "tajawal",
+    "headerStyle": "float",
+    "logoPlace": "center",
+    "footerStyle": "light",
+    "cardStyle": "plain",
+    "imageHover": "swap",
+    "buttonStyle": "solid",
+    "spacing": "airy",
+    "cardShape": "portrait",
+    "motion": "full",
+    "darkMode": "switch",
+    "iconStyle": "thin",
+    "socialStyle": "brand",
+    "fx3d": [
+      "tilt",
+      "ring",
+      "depth",
+      "float"
+    ],
+    "sectionsV": 2,
+    "homeSections": [
+      "features",
+      "intro",
+      "categories",
+      "collections",
+      "rail",
+      "best",
+      "lookbook",
+      "b_perks",
+      "reviews",
+      "insta"
+    ],
+    "homeBlocks": [
+      {
+        "id": "perks",
+        "kind": "features",
+        "col": "",
+        "textAr": "توصيل | لجميع المناطق\nالدفع عند الاستلام | افحصي طلبك قبل الدفع\nكولكشن جديد | قطع جديدة كل أسبوع\nبطاقات هدايا | تُستخدم أونلاين أو في المحل",
+        "textEn": "Delivery | To all areas\nCash on delivery | Check your order before you pay\nNew collection | New pieces every week\nGift cards | Use online or in store"
+      }
+    ],
+    "sectionStyles": {
+      "best": {
+        "bg": "color",
+        "color": "#efe4d6",
+        "pad": "l",
+        "align": "start"
+      },
+      "b_perks": {
+        "bg": "color",
+        "color": "#4a2617",
+        "pad": "m",
+        "align": "center"
+      },
+      "reviews": {
+        "bg": "color",
+        "color": "#efe4d6",
+        "pad": "l",
+        "align": "center"
+      }
+    }
+  },
+  "categories": [
+    {
+      "slug": "jackets",
+      "ar": "جاكيتات",
+      "en": "Jackets"
+    },
+    {
+      "slug": "knitwear",
+      "ar": "تريكو وبلايز",
+      "en": "Knitwear & tops"
+    },
+    {
+      "slug": "sets",
+      "ar": "أطقم",
+      "en": "Sets"
+    }
+  ],
+  "products": [
+    {
+      "category": "jackets",
+      "ar": "جاكيت ترنش زيتي بحزام",
+      "en": "Olive belted trench jacket",
+      "descAr": "جاكيت ترنش قصير بلون الزيتي بأزرار وحزام يُربط على الخصر.",
+      "descEn": "Short olive trench jacket with buttons and a tie belt at the waist.",
+      "price": 18900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "زيتي"
+      ],
+      "photos": [
+        {
+          "file": "olive-trench-flat.jpg",
+          "color": "زيتي"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت تيدي بني بسحّاب",
+      "en": "Brown teddy zip jacket",
+      "descAr": "جاكيت تيدي ناعم ودافئ بسحّاب ورباط، للبرد بستايل مريح.",
+      "descEn": "Soft, warm teddy jacket with a zip and drawstring, for cold days with an easy style.",
+      "price": 14900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "بني"
+      ],
+      "photos": [
+        {
+          "file": "teddy-flat.jpg",
+          "color": "بني"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت منفوخ أسود بكابيشون",
+      "en": "Black hooded puffer jacket",
+      "descAr": "جاكيت منفوخ قصير بكابيشون وجيوب بسحّاب، دافئ وخفيف.",
+      "descEn": "Short hooded puffer jacket with zip pockets: warm and light.",
+      "price": 21900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "black-puffer-model.jpg",
+          "color": "أسود"
+        },
+        {
+          "file": "black-puffer-flat.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت سويد عسكري",
+      "en": "Suede military cropped jacket",
+      "descAr": "جاكيت سويد قصير بلون الكراميل، بأزرار نحاسية وتفاصيل عسكرية وسحّاب.",
+      "descEn": "Caramel suede cropped jacket with brass buttons, military details and a zip.",
+      "price": 19900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "كراميل"
+      ],
+      "photos": [
+        {
+          "file": "suede-military-flat.jpg",
+          "color": "كراميل"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت بسحّاب بلون التوب",
+      "en": "Taupe zip jacket",
+      "descAr": "جاكيت قصير بلون التوب بياقة وسحّاب، ينسّق مع الجينز.",
+      "descEn": "Short taupe jacket with a collar and zip that goes with jeans.",
+      "price": 16900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "توب"
+      ],
+      "photos": [
+        {
+          "file": "taupe-zip-jacket.jpg",
+          "color": "توب"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت فليس رمادي",
+      "en": "Grey fleece jacket",
+      "descAr": "جاكيت فليس رمادي محبّب بسحّاب وجيوب، ناعم ودافئ لكل يوم.",
+      "descEn": "Grey textured fleece jacket with a zip and pockets, soft and warm for every day.",
+      "price": 16900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "رمادي"
+      ],
+      "photos": [
+        {
+          "file": "grey-fleece-jacket.jpg",
+          "color": "رمادي"
+        }
+      ]
+    },
+    {
+      "category": "knitwear",
+      "ar": "كنزة أرجيل بياقة قميص",
+      "en": "Argyle knit with shirt collar",
+      "descAr": "كنزة تريكو بنقشة الأرجيل بالرمادي والبني والبيج، مع ياقة قميص بيضاء.",
+      "descEn": "Argyle knit in grey, brown and beige with a white shirt collar.",
+      "price": 13900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "رمادي"
+      ],
+      "photos": [
+        {
+          "file": "argyle-model.jpg",
+          "color": "رمادي"
+        },
+        {
+          "file": "argyle-flat.jpg",
+          "color": "رمادي"
+        }
+      ]
+    },
+    {
+      "category": "knitwear",
+      "ar": "كارديجان كريمي بحزام",
+      "en": "Cream belted cardigan",
+      "descAr": "كارديجان تريكو كريمي بأزرار كبيرة وحزام يُربط على الخصر.",
+      "descEn": "Cream knit cardigan with large buttons and a tie belt.",
+      "price": 15900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "كريمي"
+      ],
+      "photos": [
+        {
+          "file": "cream-cardigan.jpg",
+          "color": "كريمي"
+        }
+      ]
+    },
+    {
+      "category": "knitwear",
+      "ar": "بلوزة مكشكشة زيتية بأزرار",
+      "en": "Olive smocked button blouse",
+      "descAr": "بلوزة زيتية بقماش مكشكش وأزرار أمامية وطرف كشكش.",
+      "descEn": "Olive smocked blouse with front buttons and a ruffled hem.",
+      "price": 9900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "زيتي"
+      ],
+      "photos": [
+        {
+          "file": "smocked-blouse.jpg",
+          "color": "زيتي"
+        }
+      ]
+    },
+    {
+      "category": "sets",
+      "ar": "طقم رياضي أسود بخط خمري",
+      "en": "Black track set with burgundy piping",
+      "descAr": "طقم رياضي جاكيت وبنطلون بسحّاب وخطوط خمرية.",
+      "descEn": "Track jacket and trousers with a zip and burgundy piping.",
+      "price": 17900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "track-set-flat.jpg",
+          "color": "أسود"
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "hero_image": "argyle-model.jpg",
+    "hero_title": {
+      "ar": "b'chic\nستايلك كل يوم",
+      "en": "b'chic:\nyour everyday style"
+    },
+    "hero_subtitle": {
+      "ar": "محل ملابس نسائية في بيت جالا. التوصيل متوفر لجميع المناطق.",
+      "en": "A women's clothing store in Beit Jala, delivering to all areas."
+    },
+    "home_intro": {
+      "ar": "جاكيتات، تريكو وأطقم مختارة لكل يوم بالشتاء، مع قطع جديدة من كولكشن b'chic.",
+      "en": "Jackets, knitwear and sets chosen for every winter day, with new pieces from the b'chic collection."
+    },
+    "about_body": {
+      "ar": "b'chic، محل ملابس نسائية في بيت جالا.\n\nنختار قطع بتجمع الأناقة والراحة: جاكيتات، تريكو، بلايز وأطقم، وكل فترة كولكشن جديد.\n\nزورونا في بيت جالا، شارع السهل، أو اطلبوا أونلاين ونوصل لجميع المناطق.",
+      "en": "b'chic is a women's clothing store in Beit Jala.\n\nWe choose pieces that are both elegant and comfortable: jackets, knitwear, tops and sets, with a new collection every season.\n\nVisit us in Beit Jala on Al-Sahel Street, or order online and we deliver to all areas."
+    },
+    "about_tagline": {
+      "ar": "ملابس نسائية في بيت جالا، بتوصيل لجميع المناطق.",
+      "en": "Women's clothing in Beit Jala, delivered to all areas."
+    },
+    "about_image": "grey-fleece-jacket.jpg",
+    "announcement": {
+      "ar": "خدمة التوصيل متوفرة لجميع المناطق · الدفع عند الاستلام · كولكشن جديد",
+      "en": "Delivery to all areas · Cash on delivery · New collection"
+    },
+    "lookbook_title": {
+      "ar": "دفا\nبستايل",
+      "en": "Warmth,\nwith style"
+    },
+    "lookbook_body": {
+      "ar": "جاكيت منفوخ، كنزة أرجيل وجينز: إطلالة الشتاء الجاهزة.",
+      "en": "A puffer jacket, an argyle knit and jeans: your winter look, ready to go."
+    },
+    "lookbook_image": "black-puffer-model.jpg"
+  },
+  "collections": [
+    {
+      "slug": "new-collection",
+      "ar": "الكولكشن الجديد",
+      "en": "New collection",
+      "descAr": "أحدث القطع في b'chic.",
+      "descEn": "The newest pieces at b'chic.",
+      "cover": "olive-trench-flat.jpg",
+      "products": [
+        "Olive belted trench jacket",
+        "Brown teddy zip jacket",
+        "Black hooded puffer jacket",
+        "Suede military cropped jacket",
+        "Argyle knit with shirt collar"
+      ],
+      "onHome": true
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "slug": "elissa",
+  "autoUpdate": true,
+  "name": "Elissa Botique",
+  "defaultLocale": "ar",
+  "domains": [],
+  "ownerEmail": "owner@elissa.local",
+  "logo": "logo.png",
+  "designVersion": 1,
+  "settings": {
+    "whatsapp": "",
+    "phone": "",
+    "instagram": "elissa.botique.beitjala",
+    "facebook": "https://www.facebook.com/elissa.botique",
+    "addressAr": "بيت جالا – شارع السهل",
+    "addressEn": "Beit Jala, Al-Sahel Street",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Elissa%20Botique%2C%20Al-Sahel%20Street%2C%20Beit%20Jala",
+    "mapQuery": "Elissa Botique, Beit Jala",
+    "hoursAr": "الإثنين – السبت: 9:30 صباحاً – 9:00 مساءً\nالأحد: مغلق",
+    "hoursEn": "Mon – Sat: 9:30am – 9pm\nSunday: closed",
+    "seasonTextAr": "ميلاد مجيد! تميّزي بسهرات العيد مع إليسا",
+    "seasonTextEn": "Merry Christmas! Stand out at every holiday party with Elissa",
+    "giftCardsOn": true,
+    "giftAmounts": [
+      10000,
+      20000,
+      30000,
+      50000
+    ],
+    "giftCustomMin": 5000,
+    "giftCustomMax": 200000,
+    "giftMonths": 12,
+    "creditsOn": true,
+    "creditEvery": 10000,
+    "creditRedeemN": 5,
+    "creditRedeemValue": 5000,
+    "giftShelf": [
+      {
+        "id": "xmas",
+        "nameAr": "بطاقة هدية الكريسماس",
+        "nameEn": "Christmas gift card",
+        "design": "festive",
+        "amount": 20000,
+        "on": true
+      },
+      {
+        "id": "gold",
+        "nameAr": "بطاقة إليسا الذهبية",
+        "nameEn": "The Elissa golden card",
+        "design": "foil",
+        "amount": 50000,
+        "on": true
+      },
+      {
+        "id": "any",
+        "nameAr": "بطاقة هدية بالمبلغ الذي تختاره",
+        "nameEn": "Gift card, any amount",
+        "design": "brand",
+        "amount": 0,
+        "on": true
+      }
+    ],
+    "season": "christmas-3",
+    "seasonUntil": "2027-01-08"
+  },
+  "zones": [
+    {
+      "cityAr": "بيت جالا، بيت لحم، بيت ساحور",
+      "cityEn": "Beit Jala, Bethlehem, Beit Sahour",
+      "fee": 1000
+    },
+    {
+      "cityAr": "الخليل",
+      "cityEn": "Hebron",
+      "fee": 2000
+    },
+    {
+      "cityAr": "رام الله والبيرة",
+      "cityEn": "Ramallah & Al-Bireh",
+      "fee": 2000
+    },
+    {
+      "cityAr": "القدس",
+      "cityEn": "Jerusalem",
+      "fee": 3000
+    },
+    {
+      "cityAr": "نابلس، جنين، طولكرم",
+      "cityEn": "Nablus, Jenin, Tulkarm",
+      "fee": 3000
+    },
+    {
+      "cityAr": "الداخل (أراضي 48)",
+      "cityEn": "Inside 1948 areas",
+      "fee": 7000
+    }
+  ],
+  "theme": {
+    "primary": "#1e1e1e",
+    "accent": "#8a6d4b",
+    "bg": "#f6f1ea",
+    "text": "#1e1e1e",
+    "fontHeading": "bodoni",
+    "fontBody": "jost",
+    "radius": "soft",
+    "heroStyle": "arch",
+    "fontArHeading": "elmessiri",
+    "fontArBody": "plexar",
+    "headerStyle": "line",
+    "logoPlace": "center",
+    "footerStyle": "dark",
+    "cardStyle": "plain",
+    "imageHover": "swap",
+    "buttonStyle": "solid",
+    "spacing": "airy",
+    "cardShape": "portrait",
+    "motion": "full",
+    "darkMode": "switch",
+    "iconStyle": "thin",
+    "socialStyle": "brand",
+    "fx3d": [
+      "tilt",
+      "ring",
+      "depth",
+      "float"
+    ],
+    "sectionsV": 2,
+    "homeSections": [
+      "features",
+      "intro",
+      "categories",
+      "collections",
+      "rail",
+      "best",
+      "lookbook",
+      "b_perks",
+      "service",
+      "reviews",
+      "insta"
+    ],
+    "homeBlocks": [
+      {
+        "id": "perks",
+        "kind": "features",
+        "col": "",
+        "textAr": "فساتين السهرة | لكل مناسبة\nمقاسات كبيرة | تشكيلة Big size\nإليسا برايد | فساتين عرايس بتفصيل حسب الطلب\nبطاقات هدايا | تُستخدم أونلاين أو في المحل",
+        "textEn": "Evening dresses | For every occasion\nBig sizes | A full Big Size range\nElissa Bride | Wedding dresses made to order\nGift cards | Use online or in store"
+      }
+    ],
+    "sectionStyles": {
+      "best": {
+        "bg": "color",
+        "color": "#ede5da",
+        "pad": "l",
+        "align": "start"
+      },
+      "b_perks": {
+        "bg": "color",
+        "color": "#1e1e1e",
+        "pad": "m",
+        "align": "center"
+      },
+      "reviews": {
+        "bg": "color",
+        "color": "#ede5da",
+        "pad": "l",
+        "align": "center"
+      }
+    }
+  },
+  "categories": [
+    {
+      "slug": "dresses",
+      "ar": "فساتين",
+      "en": "Dresses"
+    },
+    {
+      "slug": "sets",
+      "ar": "أطقم",
+      "en": "Sets"
+    },
+    {
+      "slug": "jackets",
+      "ar": "جاكيتات",
+      "en": "Jackets"
+    },
+    {
+      "slug": "casual",
+      "ar": "كاجوال",
+      "en": "Casual"
+    }
+  ],
+  "products": [
+    {
+      "category": "dresses",
+      "ar": "فستان دانتيل طويل أوف شولدر",
+      "en": "Off-shoulder lace maxi dress",
+      "descAr": "فستان دانتيل بني طويل بأكمام شفافة وكتف مكشوف، لسهرات العيد.",
+      "descEn": "Long brown lace dress with sheer sleeves and an off-shoulder neckline, for holiday evenings.",
+      "price": 32000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "بني"
+      ],
+      "photos": [
+        {
+          "file": "lace-maxi.jpg",
+          "color": "بني"
+        }
+      ]
+    },
+    {
+      "category": "dresses",
+      "ar": "فستان بفيونكة أوف شولدر",
+      "en": "Off-shoulder dress with bow belt",
+      "descAr": "فستان ميدي بني بأكمام شيفون منفوخة وفيونكة على الخصر وبروش لامع.",
+      "descEn": "Brown midi dress with sheer puff sleeves, a bow at the waist and a jewelled brooch.",
+      "price": 29000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "بني"
+      ],
+      "photos": [
+        {
+          "file": "offshoulder-bow-dress.jpg",
+          "color": "بني"
+        }
+      ]
+    },
+    {
+      "category": "dresses",
+      "ar": "فستان ون شولدر مكشكش",
+      "en": "One-shoulder draped midi dress",
+      "descAr": "فستان أسود ميدي بكتف واحد وكم واسع وتطريز على الكتف.",
+      "descEn": "Black one-shoulder midi dress with a wide sleeve, draping and embroidery at the shoulder.",
+      "price": 29000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "one-shoulder-dress.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "dresses",
+      "ar": "فستان جلد ملفوف",
+      "en": "Faux-leather wrap dress",
+      "descAr": "فستان جلد قصير بقصة ملفوفة وأزرار ذهبية.",
+      "descEn": "Short faux-leather wrap dress with gold buttons.",
+      "price": 26000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "leather-wrap-dress.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "dresses",
+      "ar": "فستان جينز بحزام",
+      "en": "Belted denim dress",
+      "descAr": "فستان جينز داكن بأكمام واسعة وحزام جلد، متوفر بالمقاسات الكبيرة.",
+      "descEn": "Dark denim dress with flared sleeves and a leather belt, available in big sizes.",
+      "price": 24000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "colors": [
+        "كحلي"
+      ],
+      "photos": [
+        {
+          "file": "denim-dress.jpg",
+          "color": "كحلي"
+        }
+      ]
+    },
+    {
+      "category": "sets",
+      "ar": "طقم بليزر وتنورة تويد",
+      "en": "Tweed blazer and skirt set",
+      "descAr": "طقم أسود من بليزر تويد بأزرار ذهبية وجيوب، وتنورة قصيرة.",
+      "descEn": "Black tweed set: a blazer with gold buttons and pockets, and a short skirt.",
+      "price": 38000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "tweed-skirt-suit.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "sets",
+      "ar": "طقم بلوزة مطرّزة وتنورة تويد",
+      "en": "Rhinestone blouse and tweed skirt",
+      "descAr": "بلوزة سوداء بأكمام منفوخة وحواف ستراس، مع تنورة تويد قصيرة.",
+      "descEn": "Black blouse with puff sleeves and rhinestone trim, with a short tweed skirt.",
+      "price": 33000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "rhinestone-blouse-set.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "sets",
+      "ar": "طقم عسكري بنطلون واسع",
+      "en": "Military jacket and flared trousers set",
+      "descAr": "طقم بلون البرقوقي: جاكيت بأزرار ذهبية وبنطلون واسع من تحت.",
+      "descEn": "Plum set: a jacket with gold buttons and flared trousers.",
+      "price": 36000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "برقوقي"
+      ],
+      "photos": [
+        {
+          "file": "plum-military-suit.jpg",
+          "color": "برقوقي"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت سويد عسكري زيتي",
+      "en": "Olive suede military jacket",
+      "descAr": "جاكيت سويد زيتي قصير بتفاصيل عسكرية وأزرار مزخرفة.",
+      "descEn": "Short olive suede jacket with military details and ornate buttons.",
+      "price": 26000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "زيتي"
+      ],
+      "photos": [
+        {
+          "file": "military-jacket.jpg",
+          "color": "زيتي"
+        }
+      ]
+    },
+    {
+      "category": "casual",
+      "ar": "هودي فلوريدا مع جينز واسع",
+      "en": "Florida hoodie and wide-leg jeans",
+      "descAr": "هودي خمري بطبعة على الظهر مع جينز واسع رمادي غامق.",
+      "descEn": "Burgundy hoodie with a back print, with dark grey wide-leg jeans.",
+      "price": 19000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "خمري"
+      ],
+      "photos": [
+        {
+          "file": "hoodie-jeans.jpg",
+          "color": "خمري"
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "hero_image": "lace-maxi.jpg",
+    "hero_title": {
+      "ar": "إليسا\nستايل وفساتين",
+      "en": "Elissa:\nstyle and dresses"
+    },
+    "hero_subtitle": {
+      "ar": "فساتين سهرة، أطقم وقطع يومية، ومقاسات كبيرة. من بيت جالا لكل المناسبات.",
+      "en": "Evening dresses, sets and everyday pieces, in big sizes too. From Beit Jala, for every occasion."
+    },
+    "home_intro": {
+      "ar": "Elissa style ✨ Elissa dresses ✨ Elissa bride: كل اللي بتحتاجيه لإطلالتك، من سهرة العيد ليوم عرسك.",
+      "en": "Elissa style, Elissa dresses, Elissa Bride: everything for your look, from a holiday party to your wedding day."
+    },
+    "about_body": {
+      "ar": "إليسا بوتيك في بيت جالا.\n\nثلاث عوالم بمكان واحد: Elissa style للقطع اليومية والأطقم، Elissa dresses لفساتين السهرة والمناسبات، وElissa bride لفساتين العرايس بتفصيل حسب الطلب وبأرقى الخامات. وعنا تشكيلة مقاسات كبيرة.\n\nزورونا في بيت جالا، شارع السهل. Elissa bride في راس بيت جالا، مفرق الجمعية العربية، 300 م من الـ DCO.",
+      "en": "Elissa Botique in Beit Jala.\n\nThree worlds in one place: Elissa Style for everyday pieces and sets, Elissa Dresses for evening and occasion dresses, and Elissa Bride for wedding dresses made to order in the finest fabrics. We also carry a big-size range.\n\nVisit us in Beit Jala on Al-Sahel Street. Elissa Bride is at the top of Beit Jala, at the Arab Society junction, 300 m from the DCO."
+    },
+    "about_tagline": {
+      "ar": "فساتين، أطقم وفساتين عرايس في بيت جالا.",
+      "en": "Dresses, sets and bridal gowns in Beit Jala."
+    },
+    "about_image": "tweed-skirt-suit.jpg",
+    "announcement": {
+      "ar": "توصيل لجميع المناطق · الدفع عند الاستلام · Elissa bride: فساتين عرايس 2027",
+      "en": "Delivery to all areas · Cash on delivery · Elissa Bride: 2027 wedding dresses"
+    },
+    "lookbook_title": {
+      "ar": "تميّزي\nبكل مناسبة",
+      "en": "Stand out\nat every occasion"
+    },
+    "lookbook_body": {
+      "ar": "من الدانتيل للتويد: إطلالات سهرة مختارة لموسم الأعياد.",
+      "en": "From lace to tweed: evening looks chosen for the holiday season."
+    },
+    "lookbook_image": "offshoulder-bow-dress.jpg",
+    "service_title": {
+      "ar": "Elissa Bride\nعرايس 2027",
+      "en": "Elissa Bride:\nbrides of 2027"
+    },
+    "service_body": {
+      "ar": "فستان أحلامك يبدأ من صورتك.\nتفصيل حسب الطلب، خطوة بخطوة، وبأرقى الخامات.\nراس بيت جالا، مفرق الجمعية العربية، 300 م من الـ DCO.",
+      "en": "Your dream dress starts from your picture.\nMade to order, step by step, in the finest fabrics.\nTop of Beit Jala, Arab Society junction, 300 m from the DCO."
+    },
+    "service_image": "bride-poster.jpg"
+  },
+  "collections": [
+    {
+      "slug": "holiday-evenings",
+      "ar": "سهرات العيد",
+      "en": "Holiday evenings",
+      "descAr": "فساتين وأطقم لسهرات الميلاد ورأس السنة.",
+      "descEn": "Dresses and sets for Christmas and New Year's parties.",
+      "cover": "lace-maxi.jpg",
+      "products": [
+        "Off-shoulder lace maxi dress",
+        "Off-shoulder dress with bow belt",
+        "One-shoulder draped midi dress",
+        "Rhinestone blouse and tweed skirt",
+        "Tweed blazer and skirt set"
+      ],
+      "onHome": true
+    },
+    {
+      "slug": "big-size",
+      "ar": "مقاسات كبيرة",
+      "en": "Big sizes",
+      "descAr": "قطع بمقاسات كبيرة.",
+      "descEn": "Pieces in big sizes.",
+      "cover": "denim-dress.jpg",
+      "products": [
+        "Belted denim dress"
+      ],
+      "onHome": false
+    }
+  ]
+}

@@ -1,0 +1,516 @@
+{
+  "slug": "andrawos",
+  "autoUpdate": true,
+  "name": "Andrawos Bassous",
+  "defaultLocale": "ar",
+  "domains": [],
+  "ownerEmail": "owner@andrawos.local",
+  "logo": "logo.png",
+  "designVersion": 1,
+  "settings": {
+    "whatsapp": "",
+    "phone": "",
+    "instagram": "andrawos.co",
+    "addressAr": "بيت جالا – شارع معصرة الزيتون",
+    "addressEn": "Beit Jala, Olive Press Street (Ma'sarat Al-Zaytoun St.)",
+    "mapUrl": "https://maps.app.goo.gl/yJe9kDrK9ByUAL3n6",
+    "mapQuery": "Andrawos Bassous Luxury Clothing, Beit Jala",
+    "hoursAr": "الإثنين – السبت: 9:30 صباحاً – 9:00 مساءً\nالأحد: مغلق",
+    "hoursEn": "Mon – Sat: 9:30am – 9pm\nSunday: closed",
+    "seasonTextAr": "وصلت بضاعة جديدة للكريسماس! ميلاد مجيد من أندراوس بصّوص",
+    "seasonTextEn": "New pieces have arrived for Christmas! Merry Christmas from Andrawos Bassous",
+    "giftCardsOn": true,
+    "giftAmounts": [
+      10000,
+      20000,
+      30000,
+      50000
+    ],
+    "giftCustomMin": 5000,
+    "giftCustomMax": 200000,
+    "giftMonths": 12,
+    "creditsOn": true,
+    "creditEvery": 10000,
+    "creditRedeemN": 5,
+    "creditRedeemValue": 5000,
+    "giftShelf": [
+      {
+        "id": "xmas",
+        "nameAr": "بطاقة هدية الكريسماس",
+        "nameEn": "Christmas gift card",
+        "design": "festive",
+        "amount": 20000,
+        "on": true
+      },
+      {
+        "id": "gold",
+        "nameAr": "بطاقة أندراوس الذهبية",
+        "nameEn": "The Andrawos golden card",
+        "design": "foil",
+        "amount": 50000,
+        "on": true
+      },
+      {
+        "id": "any",
+        "nameAr": "بطاقة هدية بالمبلغ الذي تختاره",
+        "nameEn": "Gift card, any amount",
+        "design": "brand",
+        "amount": 0,
+        "on": true
+      }
+    ],
+    "season": "christmas-3",
+    "seasonUntil": "2027-01-08"
+  },
+  "zones": [
+    {
+      "cityAr": "بيت جالا، بيت لحم، بيت ساحور",
+      "cityEn": "Beit Jala, Bethlehem, Beit Sahour",
+      "fee": 1000
+    },
+    {
+      "cityAr": "الخليل",
+      "cityEn": "Hebron",
+      "fee": 2000
+    },
+    {
+      "cityAr": "رام الله والبيرة",
+      "cityEn": "Ramallah & Al-Bireh",
+      "fee": 2000
+    },
+    {
+      "cityAr": "القدس",
+      "cityEn": "Jerusalem",
+      "fee": 3000
+    },
+    {
+      "cityAr": "نابلس، جنين، طولكرم",
+      "cityEn": "Nablus, Jenin, Tulkarm",
+      "fee": 3000
+    },
+    {
+      "cityAr": "الداخل (أراضي 48)",
+      "cityEn": "Inside 1948 areas",
+      "fee": 7000
+    }
+  ],
+  "theme": {
+    "primary": "#1d3b2a",
+    "accent": "#7b2232",
+    "bg": "#f5f0e6",
+    "text": "#1f1f1a",
+    "fontHeading": "cormorant",
+    "fontBody": "jost",
+    "radius": "soft",
+    "heroStyle": "arch",
+    "fontArHeading": "amiri",
+    "fontArBody": "plexar",
+    "headerStyle": "line",
+    "logoPlace": "center",
+    "footerStyle": "dark",
+    "cardStyle": "plain",
+    "imageHover": "swap",
+    "buttonStyle": "solid",
+    "spacing": "airy",
+    "cardShape": "portrait",
+    "motion": "full",
+    "darkMode": "switch",
+    "iconStyle": "thin",
+    "socialStyle": "brand",
+    "fx3d": [
+      "tilt",
+      "ring",
+      "depth",
+      "float"
+    ],
+    "sectionsV": 2,
+    "homeSections": [
+      "features",
+      "intro",
+      "categories",
+      "collections",
+      "rail",
+      "best",
+      "lookbook",
+      "b_perks",
+      "service",
+      "reviews",
+      "insta"
+    ],
+    "homeBlocks": [
+      {
+        "id": "perks",
+        "kind": "features",
+        "col": "",
+        "textAr": "أناقة بريطانية | بروح الفروسية وتفاصيل أوروبية راقية\nتنسيق كامل | كل قطعة إلها حكاية، وكل تنسيق إله شخصية\nتوصيل | لجميع المناطق\nبطاقات هدايا | هدايا العيد للصبايا والشباب",
+        "textEn": "British elegance | With an equestrian spirit and refined European details\nThe full look | Every piece has a story, every outfit a personality\nDelivery | To all areas\nGift cards | Holiday gifts for him and her"
+      }
+    ],
+    "sectionStyles": {
+      "best": {
+        "bg": "color",
+        "color": "#ebe4d6",
+        "pad": "l",
+        "align": "start"
+      },
+      "b_perks": {
+        "bg": "color",
+        "color": "#1d3b2a",
+        "pad": "m",
+        "align": "center"
+      },
+      "reviews": {
+        "bg": "color",
+        "color": "#ebe4d6",
+        "pad": "l",
+        "align": "center"
+      }
+    }
+  },
+  "categories": [
+    {
+      "slug": "coats",
+      "ar": "معاطف",
+      "en": "Coats"
+    },
+    {
+      "slug": "jackets",
+      "ar": "جاكيتات",
+      "en": "Jackets"
+    },
+    {
+      "slug": "tailoring",
+      "ar": "بليزرات وصديريات",
+      "en": "Blazers & waistcoats"
+    },
+    {
+      "slug": "knitwear",
+      "ar": "تريكو",
+      "en": "Knitwear"
+    }
+  ],
+  "products": [
+    {
+      "category": "coats",
+      "ar": "معطف بحّار كريمي دبل بريست",
+      "en": "Cream double-breasted peacoat",
+      "descAr": "معطف كريمي دبل بريست بأزرار داكنة، فوق صديري بيج وكرافتة مقلّمة: طبقات فوق بعض بتعطي شكل شتوي غني.",
+      "descEn": "Cream double-breasted peacoat with dark buttons, layered over a camel gilet and a striped tie: layers that give a rich winter look.",
+      "price": 59000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "كريمي"
+      ],
+      "photos": [
+        {
+          "file": "cream-peacoat.jpg",
+          "color": "كريمي"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت أوفرشيرت صوف بني",
+      "en": "Brown wool overshirt jacket",
+      "descAr": "جاكيت صوف بني بجيوب أمامية، مع شال حرير منقوش: قطعة فخمة بتلبيقات أوروبية للعيد وفصل الشتاء.",
+      "descEn": "Brown wool overshirt jacket with chest pockets, worn with a patterned silk scarf: a refined piece with European styling for the holidays and winter.",
+      "price": 42000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "بني"
+      ],
+      "photos": [
+        {
+          "file": "overshirt-scarf.jpg",
+          "color": "بني"
+        }
+      ]
+    },
+    {
+      "category": "coats",
+      "ar": "معطف كحلي دبل بريست",
+      "en": "Navy double-breasted coat",
+      "descAr": "معطف كحلي طويل دبل بريست بأزرار ذهبية، مع حقيبة جلد كروس: كل قطعة إلها حكاية.",
+      "descEn": "Long navy double-breasted coat with brass buttons, worn with a leather crossbody bag: every piece has a story.",
+      "price": 62000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "كحلي"
+      ],
+      "photos": [
+        {
+          "file": "navy-coat-vest.jpg",
+          "color": "كحلي"
+        }
+      ]
+    },
+    {
+      "category": "coats",
+      "ar": "معطف كحلي بياقة فرو",
+      "en": "Navy coat with fur collar",
+      "descAr": "معطف كحلي بياقة فرو بنية وأزرار ذهبية، فوق قميص مقلّم وكرافتة: ألوان هادئة ومتناسقة، مناسب لأجواء الشتاء.",
+      "descEn": "Navy coat with a brown fur collar and brass buttons, over a striped shirt and tie: calm, coordinated colours for winter days.",
+      "price": 64000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "كحلي"
+      ],
+      "photos": [
+        {
+          "file": "navy-furcollar.jpg",
+          "color": "كحلي"
+        }
+      ]
+    },
+    {
+      "category": "coats",
+      "ar": "معطف بني بياقة فرو",
+      "en": "Brown overcoat with fur collar",
+      "descAr": "المعطف البني بياقة الفرو بيعطي دفا وفخامة، مع صديري أخضر غامق وسلسال ساعة ذهبي وقبعة مسطّحة بطابع بريطاني.",
+      "descEn": "The brown overcoat with a fur collar brings warmth and luxury, here with a dark green waistcoat, a gold watch chain and a flat cap for a British touch.",
+      "price": 65000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "بني"
+      ],
+      "photos": [
+        {
+          "file": "green-vest-cap.jpg",
+          "color": "بني"
+        }
+      ]
+    },
+    {
+      "category": "tailoring",
+      "ar": "بليزر هيرينغبون زيتي",
+      "en": "Olive herringbone blazer",
+      "descAr": "بليزر أخضر زيتي غامق بياقة عريضة، مع قميص أزرق فاتح وكرافتة مخططة بالأحمر والكحلي والذهبي ومنديل جيب منقوش.",
+      "descEn": "Dark olive blazer with wide peak lapels, styled with a light blue shirt, a red, navy and gold striped tie and a patterned pocket square.",
+      "price": 52000,
+      "sizes": [
+        "46",
+        "48",
+        "50",
+        "52",
+        "54"
+      ],
+      "colors": [
+        "زيتي"
+      ],
+      "photos": [
+        {
+          "file": "olive-blazer.jpg",
+          "color": "زيتي"
+        }
+      ]
+    },
+    {
+      "category": "tailoring",
+      "ar": "بليزر خمري هيرينغبون",
+      "en": "Burgundy herringbone blazer",
+      "descAr": "بليزر خمري بنقشة هيرينغبون، ينسّق مع كرافتة مقلّمة وحقيبة كروس صغيرة.",
+      "descEn": "Burgundy herringbone blazer that pairs well with a striped tie and a small crossbody bag.",
+      "price": 48000,
+      "sizes": [
+        "46",
+        "48",
+        "50",
+        "52",
+        "54"
+      ],
+      "colors": [
+        "خمري"
+      ],
+      "photos": [
+        {
+          "file": "burgundy-blazer.jpg",
+          "color": "خمري"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت صوف كحلي بأزرار نحاسية",
+      "en": "Navy wool shirt-jacket, brass buttons",
+      "descAr": "جاكيت قصير كحلي بأزرار نحاسية وجيوب أمامية، فوق صوف بني بقبة V وقميص كاروهات.",
+      "descEn": "Short navy wool jacket with brass buttons and chest pockets, over a brown V-neck knit and a check shirt.",
+      "price": 39000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "كحلي"
+      ],
+      "photos": [
+        {
+          "file": "navy-shirtjacket.jpg",
+          "color": "كحلي"
+        }
+      ]
+    },
+    {
+      "category": "jackets",
+      "ar": "جاكيت جلد بني",
+      "en": "Brown leather jacket",
+      "descAr": "جاكيت جلد بني بجيوب كبيرة، مع بلوزة تريكو كحلي مجدولة وكاب: جمال القطع والتلبيق عنّا.",
+      "descEn": "Brown leather jacket with large flap pockets, with a navy cable-knit jumper and a cap: great pieces, styled the right way.",
+      "price": 55000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "بني"
+      ],
+      "photos": [
+        {
+          "file": "leather-cable.jpg",
+          "color": "بني"
+        },
+        {
+          "file": "leather-furcoat.jpg",
+          "color": "بني"
+        }
+      ]
+    },
+    {
+      "category": "knitwear",
+      "ar": "بلوزة تريكو مجدولة",
+      "en": "Cable-knit crew-neck jumper",
+      "descAr": "بلوزة تريكو مجدولة بقبة دائرية، بالكريمي والكحلي والزهري: من هدايا العيد للصبايا والشباب.",
+      "descEn": "Cable-knit crew-neck jumper in cream, navy and pink: a holiday gift for him and her.",
+      "price": 22000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "كريمي"
+      ],
+      "photos": [
+        {
+          "file": "cable-knits.jpg",
+          "color": "كريمي"
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "hero_image": "wall.jpg",
+    "hero_title": {
+      "ar": "أناقة بريطانية\nبروح الفروسية",
+      "en": "British elegance\nwith an equestrian spirit"
+    },
+    "hero_subtitle": {
+      "ar": "أزياء كلاسيكية بتفاصيل أوروبية راقية، من محلنا في بيت جالا لباب بيتك.",
+      "en": "Classic clothing with refined European details, from our Beit Jala shop to your door."
+    },
+    "home_intro": {
+      "ar": "كولكشن الشتاء… قطع راقية ومميزة، ما بتتكرر. معاطف وبليزرات وتريكو بطابع بريطاني، وكل تنسيق إله شخصية.",
+      "en": "The winter collection: refined, distinctive pieces you won't see twice. Coats, blazers and knitwear with a British character, and every outfit has its own personality."
+    },
+    "about_body": {
+      "ar": "أندراوس بصّوص للملابس الفاخرة: أناقة بريطانية بروح الفروسية.\n\nنختار أزياء كلاسيكية بتفاصيل أوروبية راقية: معاطف دبل بريست، بليزرات هيرينغبون، صديريات، تريكو مجدول، كرافتات وإكسسوارات، وننسّقها مع بعض لإطلالة متكاملة.\n\nزورونا في بيت جالا، شارع معصرة الزيتون، أو اطلبوا أونلاين ونوصل لجميع المناطق.",
+      "en": "Andrawos Bassous Luxury Clothing: British elegance with an equestrian spirit.\n\nWe choose classic clothing with refined European details: double-breasted coats, herringbone blazers, waistcoats, cable knits, ties and accessories, and we style them together into a complete look.\n\nVisit us in Beit Jala on Olive Press Street, or order online and we deliver to all areas."
+    },
+    "about_tagline": {
+      "ar": "أزياء كلاسيكية بتفاصيل أوروبية راقية في بيت جالا.",
+      "en": "Classic clothing with refined European details, in Beit Jala."
+    },
+    "about_image": "cable-knits.jpg",
+    "announcement": {
+      "ar": "توصيل لجميع المناطق · الدفع عند الاستلام · وصلت بضاعة جديدة للكريسماس",
+      "en": "Delivery to all areas · Cash on delivery · New pieces in for Christmas"
+    },
+    "lookbook_title": {
+      "ar": "كل قطعة\nإلها حكاية",
+      "en": "Every piece\nhas a story"
+    },
+    "lookbook_body": {
+      "ar": "جاكيت جلد، تريكو كحلي ومعطف بياقة فرو: جمال القطع والتلبيق عنّا.",
+      "en": "A leather jacket, navy knit and a fur-collar coat: beautiful pieces, styled the right way."
+    },
+    "lookbook_image": "leather-furcoat.jpg",
+    "service_title": {
+      "ar": "نلبّسك الإطلالة\nكاملة",
+      "en": "We style\nthe full look"
+    },
+    "service_body": {
+      "ar": "من المعطف للكرافتة ومنديل الجيب، ننسّق إطلالتك كاملة.\nطبقات فوق بعض بتعطي شكل شتوي غني.\nزورونا بالمحل في بيت جالا.",
+      "en": "From the coat to the tie and pocket square, we put your whole look together.\nLayers that give a rich winter look.\nVisit us in our Beit Jala shop."
+    },
+    "service_image": "navy-coat-vest.jpg"
+  },
+  "collections": [
+    {
+      "slug": "winter",
+      "ar": "كولكشن الشتاء",
+      "en": "Winter collection",
+      "descAr": "قطع راقية ومميزة، ما بتتكرر.",
+      "descEn": "Refined, distinctive pieces you won't see twice.",
+      "cover": "navy-furcollar.jpg",
+      "products": [
+        "Navy coat with fur collar",
+        "Brown overcoat with fur collar",
+        "Navy double-breasted coat",
+        "Cream double-breasted peacoat",
+        "Brown leather jacket"
+      ],
+      "onHome": true
+    },
+    {
+      "slug": "christmas-gifts",
+      "ar": "هدايا العيد",
+      "en": "Holiday gifts",
+      "descAr": "هدايا العيد للصبايا والشباب.",
+      "descEn": "Holiday gifts for him and her.",
+      "cover": "cable-knits.jpg",
+      "products": [
+        "Cable-knit crew-neck jumper",
+        "Brown wool overshirt jacket",
+        "Navy wool shirt-jacket, brass buttons"
+      ],
+      "onHome": true
+    }
+  ]
+}

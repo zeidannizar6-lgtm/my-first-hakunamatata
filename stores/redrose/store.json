@@ -1,0 +1,478 @@
+{
+  "slug": "redrose",
+  "autoUpdate": true,
+  "name": "Frida Red Rose",
+  "defaultLocale": "ar",
+  "domains": [],
+  "ownerEmail": "owner@redrose.local",
+  "logo": "logo.png",
+  "designVersion": 1,
+  "settings": {
+    "whatsapp": "",
+    "phone": "",
+    "instagram": "fridaredrose_beitjala",
+    "addressAr": "بيت جالا – شارع السهل، بجانب بنك القدس",
+    "addressEn": "Beit Jala, Al-Sahel Street, next to Bank of Jerusalem",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Frida%20Red%20Rose%2C%20Al-Sahel%20Street%2C%20Beit%20Jala",
+    "mapQuery": "Frida Red Rose, Beit Jala",
+    "hoursAr": "الإثنين – السبت: 9:30 صباحاً – 9:00 مساءً\nالأحد: مغلق",
+    "hoursEn": "Mon – Sat: 9:30am – 9pm\nSunday: closed",
+    "seasonTextAr": "ميلاد مجيد من فريدا ريد روز 🎄 هدايا العيد عنا",
+    "seasonTextEn": "Merry Christmas from Frida Red Rose: your holiday gifts are here",
+    "giftCardsOn": true,
+    "giftAmounts": [
+      10000,
+      20000,
+      30000,
+      50000
+    ],
+    "giftCustomMin": 5000,
+    "giftCustomMax": 200000,
+    "giftMonths": 12,
+    "creditsOn": true,
+    "creditEvery": 10000,
+    "creditRedeemN": 5,
+    "creditRedeemValue": 5000,
+    "giftShelf": [
+      {
+        "id": "xmas",
+        "nameAr": "بطاقة هدية الكريسماس",
+        "nameEn": "Christmas gift card",
+        "design": "festive",
+        "amount": 20000,
+        "on": true
+      },
+      {
+        "id": "gold",
+        "nameAr": "بطاقة ريد روز الذهبية",
+        "nameEn": "The Red Rose golden card",
+        "design": "foil",
+        "amount": 50000,
+        "on": true
+      },
+      {
+        "id": "any",
+        "nameAr": "بطاقة هدية بالمبلغ الذي تختاره",
+        "nameEn": "Gift card, any amount",
+        "design": "brand",
+        "amount": 0,
+        "on": true
+      }
+    ],
+    "season": "christmas-3",
+    "seasonUntil": "2027-01-08"
+  },
+  "zones": [
+    {
+      "cityAr": "بيت جالا، بيت لحم، بيت ساحور",
+      "cityEn": "Beit Jala, Bethlehem, Beit Sahour",
+      "fee": 1000
+    },
+    {
+      "cityAr": "الخليل",
+      "cityEn": "Hebron",
+      "fee": 2000
+    },
+    {
+      "cityAr": "رام الله والبيرة",
+      "cityEn": "Ramallah & Al-Bireh",
+      "fee": 2000
+    },
+    {
+      "cityAr": "القدس",
+      "cityEn": "Jerusalem",
+      "fee": 3000
+    },
+    {
+      "cityAr": "نابلس، جنين، طولكرم",
+      "cityEn": "Nablus, Jenin, Tulkarm",
+      "fee": 3000
+    },
+    {
+      "cityAr": "الداخل (أراضي 48)",
+      "cityEn": "Inside 1948 areas",
+      "fee": 7000
+    }
+  ],
+  "theme": {
+    "primary": "#2a2a2a",
+    "accent": "#b3122c",
+    "bg": "#fbf5f2",
+    "text": "#2a2a2a",
+    "fontHeading": "playfair",
+    "fontBody": "manrope",
+    "radius": "round",
+    "heroStyle": "editorial",
+    "fontArHeading": "elmessiri",
+    "fontArBody": "tajawal",
+    "headerStyle": "float",
+    "logoPlace": "center",
+    "footerStyle": "light",
+    "cardStyle": "plain",
+    "imageHover": "swap",
+    "buttonStyle": "solid",
+    "spacing": "airy",
+    "cardShape": "portrait",
+    "motion": "full",
+    "darkMode": "switch",
+    "iconStyle": "thin",
+    "socialStyle": "brand",
+    "fx3d": [
+      "tilt",
+      "ring",
+      "depth",
+      "float"
+    ],
+    "sectionsV": 2,
+    "homeSections": [
+      "features",
+      "intro",
+      "categories",
+      "collections",
+      "rail",
+      "best",
+      "lookbook",
+      "b_perks",
+      "reviews",
+      "insta"
+    ],
+    "homeBlocks": [
+      {
+        "id": "perks",
+        "kind": "features",
+        "col": "",
+        "textAr": "منذ 2001 | عطور، مكياج، إكسسوارات ولانجري\nعطور أصلية | من أشهر الماركات العالمية\nتوصيل | متوفر لجميع المناطق\nبطاقات هدايا | أحلى هدية للعيد",
+        "textEn": "Since 2001 | Perfumes, makeup, accessories and lingerie\nGenuine perfumes | From the world's best-known houses\nDelivery | To all areas\nGift cards | The perfect holiday gift"
+      }
+    ],
+    "sectionStyles": {
+      "best": {
+        "bg": "color",
+        "color": "#f4e8e4",
+        "pad": "l",
+        "align": "start"
+      },
+      "b_perks": {
+        "bg": "color",
+        "color": "#2a2a2a",
+        "pad": "m",
+        "align": "center"
+      },
+      "reviews": {
+        "bg": "color",
+        "color": "#f4e8e4",
+        "pad": "l",
+        "align": "center"
+      }
+    }
+  },
+  "categories": [
+    {
+      "slug": "pajamas",
+      "ar": "بيجامات",
+      "en": "Pajamas"
+    },
+    {
+      "slug": "perfumes",
+      "ar": "عطور",
+      "en": "Perfumes"
+    },
+    {
+      "slug": "care",
+      "ar": "عناية",
+      "en": "Care"
+    }
+  ],
+  "products": [
+    {
+      "category": "pajamas",
+      "ar": "بيجاما بنقشة الفيونكات",
+      "en": "Bow-print pajama set",
+      "descAr": "بيجاما قميص وبنطلون بني بنقشة فيونكات بيضاء وحواف بيضاء.",
+      "descEn": "Brown shirt-and-trousers pajama set with a white bow print and white piping.",
+      "price": 12900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "بني"
+      ],
+      "photos": [
+        {
+          "file": "bow-pajama.jpg",
+          "color": "بني"
+        }
+      ]
+    },
+    {
+      "category": "pajamas",
+      "ar": "طقم بيت مضلّع",
+      "en": "Ribbed lounge set",
+      "descAr": "طقم بيت مضلّع ناعم بلون الخمري، بلوزة بأزرار وبنطلون رياضي.",
+      "descEn": "Soft ribbed lounge set in burgundy: a buttoned top and joggers.",
+      "price": 11900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "خمري"
+      ],
+      "photos": [
+        {
+          "file": "ribbed-loungeset.jpg",
+          "color": "خمري"
+        }
+      ]
+    },
+    {
+      "category": "pajamas",
+      "ar": "بيجاما زهرية بنقشة الحروف",
+      "en": "Pink letter-print pajama set",
+      "descAr": "بيجاما قميص وبنطلون زهري بنقشة حروف بيضاء.",
+      "descEn": "Pink shirt-and-trousers pajama set with a white letter print.",
+      "price": 12900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "زهري"
+      ],
+      "photos": [
+        {
+          "file": "letter-pajama.jpg",
+          "color": "زهري"
+        }
+      ]
+    },
+    {
+      "category": "pajamas",
+      "ar": "بيجاما بيج بحواف سوداء",
+      "en": "Taupe pajama set with black piping",
+      "descAr": "بيجاما ناعمة بلون التوب بحواف سوداء ورباط على الخصر.",
+      "descEn": "Soft taupe pajama set with black piping and a drawstring waist.",
+      "price": 12900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "توب"
+      ],
+      "photos": [
+        {
+          "file": "taupe-piped-pajama.jpg",
+          "color": "توب"
+        }
+      ]
+    },
+    {
+      "category": "pajamas",
+      "ar": "بيجاما مقلّمة بنقشة كرتونية",
+      "en": "Striped cartoon-print pajama set",
+      "descAr": "بيجاما قطنية بخطوط ناعمة ونقشة كرتونية مرحة.",
+      "descEn": "Cotton pajama set with fine stripes and a playful cartoon print.",
+      "price": 13900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "أوف وايت"
+      ],
+      "photos": [
+        {
+          "file": "cartoon-stripe-pajama.jpg",
+          "color": "أوف وايت"
+        }
+      ]
+    },
+    {
+      "category": "pajamas",
+      "ar": "بيجاما زرقاء مقلّمة",
+      "en": "Blue striped pajama set",
+      "descAr": "بيجاما مضلّعة بخطوط زرقاء وبيضاء، قميص وبنطلون واسع.",
+      "descEn": "Ribbed blue-and-white striped pajama set with a wide-leg trouser.",
+      "price": 12900,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "أزرق"
+      ],
+      "photos": [
+        {
+          "file": "blue-stripe-pajama.jpg",
+          "color": "أزرق"
+        }
+      ]
+    },
+    {
+      "category": "perfumes",
+      "ar": "فرساتشي ديلان بيربل – عطر نسائي",
+      "en": "Versace Dylan Purple, eau de parfum",
+      "descAr": "عطر نسائي فاكهي زهري بلمسات التفاح والفانيلا.",
+      "descEn": "A fruity floral women's fragrance with notes of apple and vanilla.",
+      "price": 42000,
+      "sizes": [
+        "100 ml"
+      ],
+      "colors": [],
+      "photos": [
+        {
+          "file": "versace-dylan-purple.jpg"
+        }
+      ]
+    },
+    {
+      "category": "perfumes",
+      "ar": "إيف سان لوران ليبر – عطر نسائي",
+      "en": "YSL Libre, eau de parfum",
+      "descAr": "عطر ليبر من إيف سان لوران، متوفر بأكثر من إصدار.",
+      "descEn": "Libre by Yves Saint Laurent, available in more than one edition.",
+      "price": 48000,
+      "sizes": [
+        "90 ml"
+      ],
+      "colors": [],
+      "photos": [
+        {
+          "file": "ysl-libre.jpg"
+        }
+      ]
+    },
+    {
+      "category": "perfumes",
+      "ar": "رابان مليون جولد – عطر",
+      "en": "Rabanne Million Gold, parfum",
+      "descAr": "مليون جولد من رابان بزجاجة الكريستال والذهب.",
+      "descEn": "Million Gold by Rabanne, in its crystal-and-gold bottle.",
+      "price": 46000,
+      "sizes": [
+        "90 ml"
+      ],
+      "colors": [],
+      "photos": [
+        {
+          "file": "rabanne-million-gold.jpg"
+        }
+      ]
+    },
+    {
+      "category": "care",
+      "ar": "سيروم ليليفيلد بالكولاجين النباتي",
+      "en": "Lilyfield Phyto Collagen serum",
+      "descAr": "سيروم لتنعيم التجاعيد بالكولاجين النباتي، يحسّن مرونة البشرة.",
+      "descEn": "Wrinkle-smoothing phyto collagen serum that improves skin elasticity.",
+      "price": 8900,
+      "sizes": [],
+      "colors": [],
+      "photos": [
+        {
+          "file": "lilyfield-serum.jpg"
+        }
+      ]
+    },
+    {
+      "category": "care",
+      "ar": "جل استحمام كوزمو بالرمان",
+      "en": "Cosmo pomegranate shower gel, 1 L",
+      "descAr": "جل استحمام منعش بالرمان مع الألوفيرا وفيتامين E، 1000 مل، pH 5.5.",
+      "descEn": "Refreshing pomegranate shower gel with aloe vera and vitamin E, 1000 ml, pH 5.5.",
+      "price": 2500,
+      "sizes": [
+        "1000 ml"
+      ],
+      "colors": [],
+      "photos": [
+        {
+          "file": "cosmo-pomegranate-gel.jpg"
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "hero_image": "bow-pajama.jpg",
+    "hero_title": {
+      "ar": "فريدا ريد روز\nمنذ 2001",
+      "en": "Frida Red Rose,\nsince 2001"
+    },
+    "hero_subtitle": {
+      "ar": "عطور، مكياج، إكسسوارات ولانجري وبيجامات، من بيت جالا لباب بيتك.",
+      "en": "Perfumes, makeup, accessories, lingerie and pajamas, from Beit Jala to your door."
+    },
+    "home_intro": {
+      "ar": "من سنة 2001 وإحنا معكم: أشهر العطور العالمية، العناية والمكياج، وتشكيلة بيجامات ناعمة للشتاء.",
+      "en": "With you since 2001: the world's best-known perfumes, care and makeup, and a soft pajama range for winter."
+    },
+    "about_body": {
+      "ar": "فريدا ريد روز، من سنة 2001.\n\nعطور، مكياج، إكسسوارات ولانجري، وتشكيلة بيجامات وأطقم بيت ناعمة. نختار أشهر الماركات العالمية ومنتجات العناية اللي بتحبوها.\n\nزورونا في بيت جالا، شارع السهل، بجانب بنك القدس. خدمة التوصيل متوفرة لجميع المناطق.",
+      "en": "Frida Red Rose, since 2001.\n\nPerfumes, makeup, accessories and lingerie, plus a range of soft pajamas and loungewear. We carry the world's best-known fragrance houses and the care products you love.\n\nVisit us in Beit Jala on Al-Sahel Street, next to Bank of Jerusalem. Delivery is available to all areas."
+    },
+    "about_tagline": {
+      "ar": "عطور، مكياج، إكسسوارات ولانجري منذ 2001.",
+      "en": "Perfumes, makeup, accessories and lingerie since 2001."
+    },
+    "about_image": "taupe-piped-pajama.jpg",
+    "announcement": {
+      "ar": "خدمة التوصيل متوفرة لجميع المناطق · الدفع عند الاستلام · هدايا العيد",
+      "en": "Delivery to all areas · Cash on delivery · Holiday gifts"
+    },
+    "lookbook_title": {
+      "ar": "هدية العيد\nبعطر",
+      "en": "A holiday gift,\nin a bottle"
+    },
+    "lookbook_body": {
+      "ar": "عطور أصلية من أشهر الماركات، أحلى هدية للميلاد ورأس السنة.",
+      "en": "Genuine perfumes from the best-known houses, the perfect gift for Christmas and New Year."
+    },
+    "lookbook_image": "ysl-libre.jpg"
+  },
+  "collections": [
+    {
+      "slug": "pajamas-winter",
+      "ar": "بيجامات الشتاء",
+      "en": "Winter pajamas",
+      "descAr": "بيجامات وأطقم بيت ناعمة ودافئة.",
+      "descEn": "Soft, warm pajamas and loungewear.",
+      "cover": "bow-pajama.jpg",
+      "products": [
+        "Bow-print pajama set",
+        "Ribbed lounge set",
+        "Pink letter-print pajama set",
+        "Taupe pajama set with black piping",
+        "Blue striped pajama set"
+      ],
+      "onHome": true
+    },
+    {
+      "slug": "gift-perfumes",
+      "ar": "عطور للهدايا",
+      "en": "Perfume gifts",
+      "descAr": "عطور أصلية لهدايا العيد.",
+      "descEn": "Genuine perfumes for holiday gifts.",
+      "cover": "versace-dylan-purple.jpg",
+      "products": [
+        "Versace Dylan Purple, eau de parfum",
+        "YSL Libre, eau de parfum",
+        "Rabanne Million Gold, parfum"
+      ],
+      "onHome": true
+    }
+  ]
+}

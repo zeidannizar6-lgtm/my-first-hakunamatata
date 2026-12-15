@@ -1,0 +1,571 @@
+{
+  "slug": "amigo",
+  "autoUpdate": true,
+  "name": "Amigo Stay-In Fashion",
+  "defaultLocale": "ar",
+  "domains": [],
+  "ownerEmail": "owner@amigo.local",
+  "logo": "logo.png",
+  "designVersion": 1,
+  "settings": {
+    "whatsapp": "",
+    "phone": "02-2777149",
+    "instagram": "amigo_99fashion",
+    "addressAr": "بيت جالا – شارع السهل",
+    "addressEn": "Beit Jala, Al-Sahel Street",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Amigo%20Stay%20In%20Fashion%2C%20Al-Sahel%20Street%2C%20Beit%20Jala",
+    "mapQuery": "Amigo Stay In Fashion, Beit Jala",
+    "hoursAr": "الإثنين – السبت: 9:30 صباحاً – 9:00 مساءً\nالأحد: مغلق",
+    "hoursEn": "Mon – Sat: 9:30am – 9pm\nSunday: closed",
+    "seasonTextAr": "كل عام وأنتم بخير، ميلاد مجيد 🌲 من أميغو",
+    "seasonTextEn": "Merry Christmas from Amigo: stay in fashion!",
+    "giftCardsOn": true,
+    "giftAmounts": [
+      10000,
+      20000,
+      30000,
+      50000
+    ],
+    "giftCustomMin": 5000,
+    "giftCustomMax": 200000,
+    "giftMonths": 12,
+    "creditsOn": true,
+    "creditEvery": 10000,
+    "creditRedeemN": 5,
+    "creditRedeemValue": 5000,
+    "giftShelf": [
+      {
+        "id": "xmas",
+        "nameAr": "بطاقة هدية الكريسماس",
+        "nameEn": "Christmas gift card",
+        "design": "festive",
+        "amount": 20000,
+        "on": true
+      },
+      {
+        "id": "gold",
+        "nameAr": "بطاقة أميغو الذهبية",
+        "nameEn": "The Amigo golden card",
+        "design": "foil",
+        "amount": 50000,
+        "on": true
+      },
+      {
+        "id": "any",
+        "nameAr": "بطاقة هدية بالمبلغ الذي تختاره",
+        "nameEn": "Gift card, any amount",
+        "design": "brand",
+        "amount": 0,
+        "on": true
+      }
+    ],
+    "season": "christmas-3",
+    "seasonUntil": "2027-01-08"
+  },
+  "zones": [
+    {
+      "cityAr": "بيت جالا، بيت لحم، بيت ساحور",
+      "cityEn": "Beit Jala, Bethlehem, Beit Sahour",
+      "fee": 1000
+    },
+    {
+      "cityAr": "الخليل",
+      "cityEn": "Hebron",
+      "fee": 2000
+    },
+    {
+      "cityAr": "رام الله والبيرة",
+      "cityEn": "Ramallah & Al-Bireh",
+      "fee": 2000
+    },
+    {
+      "cityAr": "القدس",
+      "cityEn": "Jerusalem",
+      "fee": 3000
+    },
+    {
+      "cityAr": "نابلس، جنين، طولكرم",
+      "cityEn": "Nablus, Jenin, Tulkarm",
+      "fee": 3000
+    },
+    {
+      "cityAr": "الداخل (أراضي 48)",
+      "cityEn": "Inside 1948 areas",
+      "fee": 7000
+    }
+  ],
+  "theme": {
+    "primary": "#141414",
+    "accent": "#e01b22",
+    "bg": "#faf7f5",
+    "text": "#141414",
+    "fontHeading": "playfair",
+    "fontBody": "dmsans",
+    "radius": "soft",
+    "heroStyle": "editorial",
+    "fontArHeading": "cairo",
+    "fontArBody": "plexar",
+    "headerStyle": "stack",
+    "logoPlace": "center",
+    "footerStyle": "dark",
+    "cardStyle": "plain",
+    "imageHover": "swap",
+    "buttonStyle": "solid",
+    "spacing": "airy",
+    "cardShape": "portrait",
+    "motion": "full",
+    "darkMode": "switch",
+    "iconStyle": "thin",
+    "socialStyle": "brand",
+    "fx3d": [
+      "tilt",
+      "ring",
+      "depth",
+      "float"
+    ],
+    "sectionsV": 2,
+    "homeSections": [
+      "features",
+      "intro",
+      "categories",
+      "collections",
+      "rail",
+      "best",
+      "lookbook",
+      "b_perks",
+      "service",
+      "reviews",
+      "insta"
+    ],
+    "homeBlocks": [
+      {
+        "id": "perks",
+        "kind": "features",
+        "col": "",
+        "textAr": "وكيل ليدي كومفورت | الوكيل الحصري في فلسطين منذ 45 عاماً\nماركات عالمية | تاماريس، ماركو توزي، فيا مارتي وغيرها\nتوصيل سريع | للضفة والقدس والداخل لباب البيت\nبطاقات هدايا | تُستخدم أونلاين أو في المحل",
+        "textEn": "Lady Comfort agent | Exclusive agent in Palestine for 45 years\nWorld brands | Tamaris, Marco Tozzi, Via Marte and more\nFast delivery | West Bank, Jerusalem and inside, to your door\nGift cards | Use online or in store"
+      }
+    ],
+    "sectionStyles": {
+      "best": {
+        "bg": "color",
+        "color": "#f1ebe7",
+        "pad": "l",
+        "align": "start"
+      },
+      "b_perks": {
+        "bg": "color",
+        "color": "#141414",
+        "pad": "m",
+        "align": "center"
+      },
+      "reviews": {
+        "bg": "color",
+        "color": "#f1ebe7",
+        "pad": "l",
+        "align": "center"
+      }
+    }
+  },
+  "categories": [
+    {
+      "slug": "women-shoes",
+      "ar": "أحذية نسائية",
+      "en": "Women's shoes"
+    },
+    {
+      "slug": "kids",
+      "ar": "أطفال",
+      "en": "Kids"
+    },
+    {
+      "slug": "clothing",
+      "ar": "ملابس",
+      "en": "Clothing"
+    }
+  ],
+  "products": [
+    {
+      "category": "women-shoes",
+      "ar": "بوت تشيلسي شمواه ماركو توزي",
+      "en": "Marco Tozzi suede Chelsea boots",
+      "descAr": "ماركة ألمانية عالمية بجلد طبيعي 100% وراحة طبية لكل خطوة. تصميم أنيق وعصري بمقاسات 36–42.",
+      "descEn": "German brand Marco Tozzi in 100% natural leather, with medical comfort in every step. Elegant and modern, sizes 36–42.",
+      "price": 19999,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "marcotozzi-chelsea.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "women-shoes",
+      "ar": "لوفر تاماريس بكعب وسلسلة",
+      "en": "Tamaris heeled loafers with chain",
+      "descAr": "من تاماريس، الماركة الألمانية رقم 1 في أوروبا: لوفر بكعب عريض وسلسلة ذهبية، من أريح الموديلات بالمحل. متوفر بالأسود والبني.",
+      "descEn": "From Tamaris, Germany's number-one brand in Europe: block-heel loafers with a gold chain, one of the most comfortable pairs in the shop. In black and brown.",
+      "price": 28900,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "tamaris-loafer.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "women-shoes",
+      "ar": "كندرة فيا مارتي رسمية",
+      "en": "Via Marte pointed pumps",
+      "descAr": "فخامة برازيلية بكل خطوة: كندرة رسمية بجلد طبيعي 100%، طبية ومريحة لسهرات العيد والمناسبات.",
+      "descEn": "Brazilian luxury in every step: dress pumps in 100% natural leather, cushioned for comfort through every party and occasion.",
+      "price": 24900,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "viamarte-pump.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "women-shoes",
+      "ar": "بوت جلد قصير بكعب عريض",
+      "en": "Leather ankle boots, block heel",
+      "descAr": "بوت جلد طبيعي بقصّة ويسترن ناعمة وكعب مريح، لكل يوم بالشتاء.",
+      "descEn": "Natural-leather ankle boots with a soft western shape and a comfortable heel, for every winter day.",
+      "price": 32900,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "tamaris-ankle.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "women-shoes",
+      "ar": "جزمة جلد طويلة",
+      "en": "Leather knee-high boots",
+      "descAr": "جزمة طويلة بجلد ناعم وسحّاب جانبي وكعب عريض، أناقة ألمانية للشتاء.",
+      "descEn": "Knee-high boots in smooth leather with a side zip and block heel: German elegance for winter.",
+      "price": 34900,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "knee-boots.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "women-shoes",
+      "ar": "بوت مدبّب خمري",
+      "en": "Burgundy pointed ankle boots",
+      "descAr": "بوت بلون الخمري ببوز مدبّب وكعب أنيق، يكمّل إطلالات السهرة.",
+      "descEn": "Burgundy ankle boots with a pointed toe and slim block heel, to finish an evening look.",
+      "price": 31900,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "colors": [
+        "خمري"
+      ],
+      "photos": [
+        {
+          "file": "burgundy-boot.jpg",
+          "color": "خمري"
+        }
+      ]
+    },
+    {
+      "category": "women-shoes",
+      "ar": "بوت شمواه بإبزيم",
+      "en": "Suede ankle boots with buckle",
+      "descAr": "بوت شمواه بلون التوب مع حزام وإبزيم وسحّاب جانبي، مريح وأنيق.",
+      "descEn": "Taupe suede ankle boots with a buckled strap and side zip: comfortable and polished.",
+      "price": 29900,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "colors": [
+        "توب"
+      ],
+      "photos": [
+        {
+          "file": "tamaris-buckle.jpg",
+          "color": "توب"
+        }
+      ]
+    },
+    {
+      "category": "women-shoes",
+      "ar": "بوت طبي ليدي كومفورت – تشيليني",
+      "en": "Lady Comfort Cellini medical ankle boots",
+      "descAr": "وصلت التشكيلة الجديدة من ليدي كومفورت: جزم شتوية طبية تجمع بين الأناقة والراحة الفائقة والجودة العالية.",
+      "descEn": "The new Lady Comfort collection has arrived: medical winter boots that bring together elegance, real comfort and high quality.",
+      "price": 27900,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "colors": [
+        "أسود"
+      ],
+      "photos": [
+        {
+          "file": "cellini-boot.jpg",
+          "color": "أسود"
+        }
+      ]
+    },
+    {
+      "category": "kids",
+      "ar": "بوت أطفال TERA بالقلوب",
+      "en": "TERA kids' winter boots with hearts",
+      "descAr": "جزم شتوية طبية للأطفال من الماركة المميزة TERA: دفا وراحة وجودة، عشان خطوات صغاركم تضل مرتاحة حتى بأيام المطر والبرد. متوفر من 25 لـ 36.",
+      "descEn": "Medical winter boots for kids from TERA: warm, comfortable and well made, so little feet stay happy through rain and cold. Sizes 25 to 36.",
+      "price": 15900,
+      "sizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "colors": [
+        "بيج"
+      ],
+      "photos": [
+        {
+          "file": "tera-kids-boot.jpg",
+          "color": "بيج"
+        }
+      ]
+    },
+    {
+      "category": "kids",
+      "ar": "بوت رياضي عالي للأطفال",
+      "en": "Kids' high-top sneakers",
+      "descAr": "كولكشن جديد لأطفالكم بموديلات بتجنن، متوفر من 20 لـ 36.",
+      "descEn": "A new kids' collection in great styles, available from size 20 to 36.",
+      "price": 13900,
+      "sizes": [
+        "20",
+        "22",
+        "24",
+        "26",
+        "28",
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "كحلي"
+      ],
+      "photos": [
+        {
+          "file": "kids-sneaker.jpg",
+          "color": "كحلي"
+        }
+      ]
+    },
+    {
+      "category": "kids",
+      "ar": "حذاء كلين البرازيلي",
+      "en": "KLIN boat shoes",
+      "descAr": "حذاء بقصة المراكب من ماركة كلين البرازيلية، خفيف ومريح لكل يوم.",
+      "descEn": "Boat shoes from Brazilian brand KLIN, light and comfortable for every day.",
+      "price": 14900,
+      "sizes": [
+        "28",
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "بيج"
+      ],
+      "photos": [
+        {
+          "file": "klin-boatshoe.jpg",
+          "color": "بيج"
+        }
+      ]
+    },
+    {
+      "category": "clothing",
+      "ar": "بلوزة تريكو بأزرار",
+      "en": "Buttoned knit top, free size",
+      "descAr": "بلوزة تريكو ناعمة بقبة V وأزرار لامعة، فري سايز ومتوفرة بـ 9 ألوان.",
+      "descEn": "Soft knit top with a V-neck and shiny buttons, one size, in 9 colours.",
+      "price": 8900,
+      "sizes": [
+        "Free size"
+      ],
+      "colors": [
+        "كحلي"
+      ],
+      "photos": [
+        {
+          "file": "trendy-sweater.jpg",
+          "color": "كحلي"
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "hero_image": "marcotozzi-chelsea.jpg",
+    "hero_title": {
+      "ar": "أميغو\nعنوان الأناقة",
+      "en": "Amigo:\nstay in fashion"
+    },
+    "hero_subtitle": {
+      "ar": "أحدث الموديلات بأفضل الأسعار: أحذية وملابس للرجال والنساء والأطفال، من بيت جالا لباب بيتك.",
+      "en": "The latest trends at the best prices: shoes and clothing for men, women and kids, from Beit Jala to your door."
+    },
+    "home_intro": {
+      "ar": "أميغو دائماً معكم بأقوى وأفخم وأرقى الموديلات، وكل يوم في جديد. ماركات ألمانية وبرازيلية وإيطالية مختارة بعناية، وبضاعة مضمونة.",
+      "en": "Amigo brings you the finest styles, with something new every day: carefully chosen German, Brazilian and Italian brands, and quality you can count on."
+    },
+    "about_body": {
+      "ar": "أميغو، عنوان الموديلات الراقية والبضاعة المضمونة.\n\nبمحلنا في بيت جالا، شارع السهل، بتلاقوا أحدث الموديلات بأفضل الأسعار: أحذية نسائية من تاماريس وماركو توزي وفيا مارتي، أحذية أطفال طبية، شنط وملابس، وتشكيلة جديدة كل أسبوع. وإحنا الوكيل الحصري لليدي كومفورت في فلسطين منذ 45 عاماً.\n\nزبائننا بيجونا من كل المدن، من حيفا والناصرة وشفا عمرو لكل الضفة، وبنوصل لباب البيت. تلفون: 2777149.",
+      "en": "Amigo: the address for fine styles and quality you can trust.\n\nIn our Beit Jala shop on Al-Sahel Street you'll find the latest styles at the best prices: women's shoes from Tamaris, Marco Tozzi and Via Marte, medical shoes for kids, bags and clothing, with new arrivals every week. We have been the exclusive Lady Comfort agent in Palestine for 45 years.\n\nOur customers come from every city, from Haifa, Nazareth and Shefa-'Amr to the whole West Bank, and we deliver to your door. Phone: 02-2777149."
+    },
+    "about_tagline": {
+      "ar": "أحدث الموديلات. أفضل الأسعار. للرجال والنساء والأطفال.",
+      "en": "Latest trends. Best prices. Men, women and kids."
+    },
+    "about_image": "tamaris-buckle.jpg",
+    "announcement": {
+      "ar": "توصيل سريع للضفة والقدس والداخل · الدفع عند الاستلام · وصل جديد كل أسبوع",
+      "en": "Fast delivery to the West Bank, Jerusalem and inside · Cash on delivery · New arrivals weekly"
+    },
+    "lookbook_title": {
+      "ar": "الشتاء\nبأناقة وراحة",
+      "en": "Winter, in style\nand comfort"
+    },
+    "lookbook_body": {
+      "ar": "جزم وبوتات بجلد طبيعي وراحة طبية، من ماركات عالمية مختارة.",
+      "en": "Boots in natural leather with medical comfort, from hand-picked world brands."
+    },
+    "lookbook_image": "knee-boots.jpg",
+    "service_title": {
+      "ar": "ليدي كومفورت\nالوكيل الحصري",
+      "en": "Lady Comfort,\nour exclusive brand"
+    },
+    "service_body": {
+      "ar": "أميغو الوكيل الحصري لليدي كومفورت في فلسطين منذ 45 عاماً.\nجزم شتوية طبية تجمع بين الأناقة والراحة الفائقة.\nزورونا لتجربوها بالمحل.",
+      "en": "Amigo has been the exclusive Lady Comfort agent in Palestine for 45 years.\nMedical winter boots that combine elegance with real comfort.\nVisit us to try them on."
+    },
+    "service_image": "cellini-boot.jpg"
+  },
+  "collections": [
+    {
+      "slug": "winter-boots",
+      "ar": "بوتات الشتاء",
+      "en": "Winter boots",
+      "descAr": "بوتات وجزم بجلد طبيعي للشتاء.",
+      "descEn": "Natural-leather boots for winter.",
+      "cover": "knee-boots.jpg",
+      "products": [
+        "Leather knee-high boots",
+        "Burgundy pointed ankle boots",
+        "Suede ankle boots with buckle",
+        "Leather ankle boots, block heel",
+        "Marco Tozzi suede Chelsea boots"
+      ],
+      "onHome": true
+    },
+    {
+      "slug": "christmas",
+      "ar": "سهرات العيد",
+      "en": "Holiday nights",
+      "descAr": "كنادر وبوتات لسهرات الميلاد ورأس السنة.",
+      "descEn": "Pumps and boots for Christmas and New Year's parties.",
+      "cover": "viamarte-pump.jpg",
+      "products": [
+        "Via Marte pointed pumps",
+        "Tamaris heeled loafers with chain",
+        "Burgundy pointed ankle boots"
+      ],
+      "onHome": true
+    }
+  ]
+}
