@@ -98,7 +98,7 @@ export function storeList(ctx: OpCtx, s: SessionInfo): Response {
       <dl class="o-nums">
         <div><dt>Sales this month</dt><dd>${money(sales.sales)}</dd></div>
         <div><dt>Orders this month</dt><dd>${sales.orders}${newOrders ? html` <span class="a-badge" title="New orders waiting">${newOrders} new</span>` : ""}</dd></div>
-        <div><dt>Visitors this month</dt><dd>${visits.toLocaleString("en")}</dd></div>
+        <div><dt>Visitors this month</dt><dd>${visits.toLocaleString("en")} <form class="o-inline" method="post" action="/stores/${st.id}/impersonate">${csrfField(s)}<input type="hidden" name="next" value="/admin/visitors"><button class="a-link" type="submit">See each visit</button></form></dd></div>
         <div><dt>Products</dt><dd>${products}</dd></div>
       </dl>
       <div class="o-store-actions">

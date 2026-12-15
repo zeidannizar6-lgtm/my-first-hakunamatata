@@ -783,3 +783,4 @@ body > .a-top nav.a-top-actions { gap: .3rem .8rem; }
 .a-heroes { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
 .a-heroes .a-choice-art svg { width: 72px; height: 48px; }
 .more-btn { margin-top: .6rem; }
+.o-inline { display: inline; } .o-inline .a-link { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: .85rem; color: var(--accent); }

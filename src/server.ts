@@ -5,9 +5,11 @@ import { syncAllStoreFolders, ensureStoreFiles } from "./stores/folder";
 import { previewPage } from "./pages/admin/preview";
 import { isOpen } from "./stores/billing";
 import { stockHistoryPage } from "./pages/admin/stock-history";
+import { visitorsPage, visitorsCsv } from "./pages/admin/visitors";
 import { reportsPage, ordersCsv, productsCsv, customersCsv, customersPage } from "./pages/admin/reports";
 import { pausedPage, panelPausedPage } from "./render/layout";
 import { classifyVisit, pageKind, recordVisit, startVisitFlusher } from "./reports/visits";
+import { logVisit } from "./reports/visit-log";
 import type { Database } from "bun:sqlite";
 import nodePath, { dirname, join, resolve } from "node:path";
 import { mkdirSync } from "node:fs";
@@ -186,6 +188,8 @@ export function storeRouter(): Router {
     .post("/admin/settings/test-alert", alertsTest)
     .get("/admin/api/pulse", pulse)
     .get("/admin/reports", reportsPage)
+    .get("/admin/visitors", visitorsPage)
+    .get("/admin/visitors.csv", visitorsCsv)
     .get("/admin/reports/orders.csv", ordersCsv)
     .get("/admin/reports/products.csv", productsCsv)
     .get("/admin/reports/customers.csv", customersCsv)
@@ -219,7 +223,10 @@ function countVisit(db: Database, ctx: Ctx, req: Request) {
     const kind = pageKind(ctx.url.pathname);
     if (!kind || /(?:^|;\s*)sid=/.test(req.headers.get("cookie") ?? "")) return;
     const info = classifyVisit(req);
-    if (info) recordVisit(db, ctx.store.id, kind, info, kind === "product" ? Number(ctx.params.id) : undefined);
+    if (!info) return;
+    const productId = kind === "product" ? Number(ctx.params.id) : undefined;
+    recordVisit(db, ctx.store.id, kind, info, productId);
+    logVisit(db, ctx.store.id, req, info, ctx.url.pathname + ctx.url.search, productId);
   } catch (e) {
     console.error("Visit not counted:", (e as Error).message);
   }
